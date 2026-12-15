@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the zero-base zkfmi.com site (6 root pages x EN/JA = 12 HTML pages).
+"""Build the zero-base zkfmi.com site (3 root pages x EN/JA = 6 HTML pages).
 
 Zero external dependencies beyond the Python standard library.
 """
@@ -17,7 +17,7 @@ NAV_TOP = [
     ("Overview", "概要", "index.html"),
     ("Technology", "技術・仕組み", "technology.html"),
     ("Regulatory", "規制・安全設計", "regulatory.html"),
-    ("60-Day Pilot", "60日パイロット", "index.html#pilot"),
+    ("Pilot", "パイロット", "index.html#pilot"),
 ]
 
 UI = {
@@ -27,7 +27,7 @@ UI = {
         "search_dialog": "Search zkFMI", "search_placeholder": "Search pages and sections…",
         "search_hint": "Type to search titles, headings and text. Esc closes.",
         "switch_label": "日本語", "switch_title": "日本語版を読む", "switch_lang": "ja",
-        "tagline": "Confidential clearing and netting software for financial institutions. Funds stay in your vault.",
+        "tagline": "Modular, privacy-preserving financial market infrastructure software. Assets and signing keys stay in your own vaults.",
         "meta": "zkfmi.com · MIT License · No protocol token.",
         "ecosystem_h": "Ecosystem",
         "ecosystem_links": [
@@ -36,7 +36,7 @@ UI = {
             ("https://github.com/zkFMI", "GitHub: 9 Open-Source Repositories"),
         ],
         "pages_h": "Pages",
-        "disclaimer": "Nothing on this site is legal, regulatory, or investment advice; zkFMI is open-source software (MIT License) with no protocol token that never holds client funds or signing keys. All 60-day pilots run strictly on anonymized historical data and testnets, and independent third-party security audits plus jurisdiction-specific legal sign-off are required before routing live funds.",
+        "disclaimer": "Nothing on this site is legal, regulatory, or investment advice; zkFMI is open-source software (MIT License) with no protocol token that never holds client funds or signing keys. All pilots run strictly on anonymized data and testnets, and independent third-party security audits plus jurisdiction-specific legal sign-off are required before routing live funds.",
         "analytics_note_raw": " · analytics: privacy-preserving, no cookies",
         "analytics_note": " · analytics by Plausible: no cookies, no personal data",
     },
@@ -46,7 +46,7 @@ UI = {
         "search_dialog": "zkFMI を検索", "search_placeholder": "ページ・見出しを検索…",
         "search_hint": "キーワードで検索します。Esc で閉じます。",
         "switch_label": "EN", "switch_title": "Read in English", "switch_lang": "en",
-        "tagline": "金融機関・事業会社のための秘匿清算・ネッティング基盤。資金と秘密鍵は常に自社のカストディ口座にとどまります。",
+        "tagline": "取引・清算・決済をモジュール化した秘匿金融インフラ基盤。資産と秘密鍵は常に自社の口座・カストディにとどまります。",
         "meta": "zkfmi.com · MIT ライセンス · 独自トークンなし。",
         "ecosystem_h": "エコシステム",
         "ecosystem_links": [
@@ -55,7 +55,7 @@ UI = {
             ("https://github.com/zkFMI", "GitHub: 9 つのオープンソースリポジトリ"),
         ],
         "pages_h": "ページ",
-        "disclaimer": "本サイトの記載は法的・規制・投資助言ではありません。zkFMI は独自トークンを持たないオープンソースソフトウェア（MIT ライセンス）であり、顧客の資金や秘密鍵を預かることはありません。60 日間のパイロットは匿名化された過去データとテストネット上でのみ実施し、本番資金での運用前には独立第三者機関によるセキュリティ監査および各法域での法的確認を完了させます。",
+        "disclaimer": "本サイトの記載は法的・規制・投資助言ではありません。zkFMI は独自トークンを持たないオープンソースソフトウェア（MIT ライセンス）であり、顧客の資金や秘密鍵を預かることはありません。すべてのパイロットは匿名化されたデータとテストネット上でのみ実施し、本番資金での運用前には独立第三者機関によるセキュリティ監査および各法域での法的確認を完了させます。",
         "analytics_note_raw": " · 解析: プライバシー保護・cookie なし",
         "analytics_note": " · 解析は Plausible（cookie なし・個人データなし）",
     },
