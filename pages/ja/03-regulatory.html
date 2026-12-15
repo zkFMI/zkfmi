@@ -1,6 +1,6 @@
 ---
-title: 規制・安全設計：カストディや資金仲介に踏み込まない純粋なソフトウェア
-description: 資金も秘密鍵も預からない技術サービス提供者（TSP）として、スイス FINMA GwV 第4条1項(b)、EU MiCA・PSD2 第3条(j)/(n)、AMLR、DORA、BIS-IOSCO PFMI に整合する設計。
+title: 規制・安全設計：資産保管も資金仲介も行わない純粋なソフトウェア
+description: 資金も秘密鍵も預からない技術サービス提供者（TSP）として、FINMA GwV 第4条1項(b)、EU MiCA・PSD2 第3条(j)/(n)、AMLR、DORA、BIS-IOSCO PFMI に整合。
 path: regulatory.html
 section: page
 ---
@@ -8,71 +8,71 @@ section: page
   <div class="wrap">
     <div class="eyebrow">REGULATORY &amp; COMPLIANCE ARCHITECTURE</div>
     <h1>計算ソフトウェアに徹し、資産保管も資金仲介も一切行わない。</h1>
-    <p class="lede">金融規制上のライセンス要否は、「誰が資産を支配し、誰が送金を実行するか」という明確な基準で決まります。zkFMI は差引計算と暗号証明だけを担う純粋なソフトウェアとして設計されており、資金の保管と送金の最終承認は常に 100% 規制下の金融機関・カストディアン・事業会社自身の手に残ります。</p>
+    <p class="lede">zkFMI は計算と証明のみを担い、資産の保管と送金承認は常に 100% 規制下の金融機関・事業会社の手に残ります。</p>
   </div>
 </section>
 
 <div class="wrap page-body">
-  <h2 id="safeguards">コードレベルで検証できる 4 つの安全設計</h2>
+  <h2 id="safeguards">検証できる 4 つの安全設計</h2>
   <div class="grid two">
     <div class="card proved">
       <div class="tag">安全設計 01</div>
       <h3>秘密鍵を一切預からない</h3>
-      <p>秘密鍵、MPC 署名シェア、送金の委任権限を zkFMI が預かることは一切ありません。システムが出力するのは未署名の清算・決済データと数学的証明のみです。</p>
+      <p>秘密鍵・MPC シェア・送金委任は一切不要。未署名の決済データと暗号証明のみを出力します。</p>
     </div>
     <div class="card proved">
       <div class="tag">安全設計 02</div>
-      <h3>顧客資金を一瞬たりとも滞留させない</h3>
-      <p>現金、証券、USDC や EURC は決済が実行される瞬間まで自社の銀行・振替口座・カストディにとどまります。共同預託口座や流動性プールは存在せず、決済ルーターも残高を一切保持できない仕様です。</p>
+      <h3>資金を滞留させない</h3>
+      <p>現金・証券・USDC/EURC は自社の銀行・原簿・カストディにとどまり、ルーター残高は常時ゼロです。</p>
     </div>
     <div class="card proved">
       <div class="tag">安全設計 03</div>
-      <h3>運営者による介入・改変ができない設計</h3>
-      <p>オンチェーンの決済コントラクトには、運営者用の管理者キー、凍結スイッチ、ロジック変更用のバックドアがありません。zkFMI は規制下の金融機関自身が運用する純粋なソフトウェア群であり、運営者主導の取引市場やカストディではありません。</p>
+      <h3>介入・改変バックドアなし</h3>
+      <p>管理者キー・凍結スイッチ・書き換え権限を排した、金融機関自身が運用する純粋ソフトウェアです。</p>
     </div>
     <div class="card proved">
       <div class="tag">安全設計 04</div>
-      <h3>全送金を自社カストディが個別承認</h3>
-      <p>各参加者のカストディ環境（Taurus、Sygnum、Fireblocks、Safe）が社内ルールに照らして自社の差引支払額を個別に確認・署名します。全員の送金が同時に完了するか、1 円も動かないかのどちらかしか起こりません。</p>
+      <h3>自社カストディが個別承認</h3>
+      <p>各口座（Taurus・Sygnum・Fireblocks・Safe）が社内ルールで個別署名し、全員同時または未実行で確定します。</p>
     </div>
   </div>
 
-  <h2 id="jurisdictions">主要法域の金融規制・国際基準との整合性</h2>
+  <h2 id="jurisdictions">主要法域・国際基準との整合性</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>法域・規制フレームワーク</th><th>設計上の整合性</th></tr></thead>
+    <thead><tr><th>規制フレームワーク</th><th>設計上の整合性</th></tr></thead>
     <tbody>
       <tr>
-        <td><strong>スイス：FINMA AMLA・GwV 第 4 条 1 項 (b)</strong></td>
-        <td>zkFMI も決済コントラクト（<code>StablecoinNettingRouter.sol</code>）も、顧客資産に対する処分支配権（<em>Verfügungsmacht</em>）を一切取得しません。資産の保管と署名権限が FINMA 監督下の銀行・カストディアン（Sygnum や Taurus 導入機関など）に完全に帰属するため、<strong>GwV（AMLO）第 4 条 1 項 (b)</strong> に整合する純粋な技術インフラとして機能します。</td>
+        <td><strong>スイス：FINMA GwV 第 4 条 1 項 (b)</strong></td>
+        <td>zkFMI も <code>StablecoinNettingRouter.sol</code> も処分支配権（<em>Verfügungsmacht</em>）を持たず、資産は FINMA 監督下の銀行・カストディ（Sygnum・Taurus 等）に帰属します。</td>
       </tr>
       <tr>
-        <td><strong>EU：2026 年 3 月以降の MiCA・PSD2 第 3 条 (j) / (n)</strong></td>
-        <td>2026 年 3 月 2 日の EBA 移行期間終了以降、EEA 内で電子マネートークン（USDC・EURC）の送金を仲介するには MiCA CASP と PSD2 PI/EMI の二重認可が必要です。zkFMI は資金を一切占有せず支払指図の代行も行わないため、<strong>PSD2 第 3 条 (j)</strong> の技術サービス提供者（TSP）適用除外の範囲にとどまります（企業グループ内の財務相殺はさらに <strong>第 3 条 (n)</strong> にも整合します）。</td>
+        <td><strong>EU：MiCA・PSD2 第 3 条 (j) / (n)</strong></td>
+        <td>2026 年 3 月の EBA 移行後も資金占有・支払代行を行わず、<strong>PSD2 第 3 条 (j)</strong> の技術サービス提供者（TSP）適用除外（グループ財務は<strong>第 3 条 (n)</strong>）に整合します。</td>
       </tr>
       <tr>
-        <td><strong>EU：AMLR 第 75 条・第 79 条および DORA</strong></td>
-        <td>匿名口座や匿名暗号資産を禁じる <strong>AMLR 第 79 条</strong>を遵守し、法人確認（KYB）済みの機関ウォレット間で公式 Circle USDC・EURC のみを決済します。<strong>第 75 条</strong>に沿った明確な会計・監査用記録と監督当局への必要範囲での開示機能を備えるほか、特定 TEE チップへの非依存・複数 RPC ノードによる確定確認・NIST 耐量子暗号の採用により <strong>DORA</strong> の ICT レジリエンス要件にも対応します。</td>
+        <td><strong>EU：AMLR 第 75・79 条 · DORA</strong></td>
+        <td>KYB 済み口座間の公式 Circle USDC/EURC 決済と監査記録に対応（<strong>第 75・79 条</strong>）。TEE 不使用・複数 RPC 確定・耐量子暗号で <strong>DORA</strong> 要件を支援します。</td>
       </tr>
       <tr>
-        <td><strong>エストニア・EEA 当局とのイノベーション連携</strong></td>
-        <td>エストニア金融監督庁の <strong>Finantsinspektsioon Innovation Hub</strong> での監督範囲の確認や、<strong>Accelerate Estonia</strong> および <strong>EIS 応用研究プログラム（RUP）</strong>を通じた越境企業財務・決済事業者（PSP）の運転資金圧縮に関する官民共同実証に適した構成です。</td>
+        <td><strong>エストニア・EEA 当局連携</strong></td>
+        <td><strong>Finantsinspektsioon Innovation Hub</strong> での監督範囲確認や、<strong>Accelerate Estonia</strong>・<strong>EIS 応用研究プログラム（RUP）</strong>との共同実証に適合します。</td>
       </tr>
       <tr>
         <td><strong>国際基準：BIS-IOSCO PFMI</strong></td>
-        <td>多者間ネッティングによる信用・流動性エクスポージャーの圧縮（<strong>原則 4・7</strong>）、証券と資金の同時受渡による元本リスク排除（<strong>原則 12</strong>）、単一チップ障害や量子解読リスクを排したオペレーショナル・レジリエンス（<strong>原則 17</strong>）に直接対応しています。</td>
+        <td>信用・流動性リスク圧縮（<strong>原則 4・7</strong>）、同時受渡 DvP（<strong>原則 12</strong>）、単一チップ障害・量子リスク排除（<strong>原則 17</strong>）に対応します。</td>
       </tr>
     </tbody>
   </table></div>
 
   <div class="gate-box">
-    <h3>透明性と実運用に向けた確認プロセス</h3>
-    <p>zkFMI は独自トークンを持たないオープンソースソフトウェアであり、顧客の資金や秘密鍵を預かることはありません。すべてのパイロットは匿名化されたデータとテストネット上でのみ実施し、本番資金での運用前には独立第三者機関によるセキュリティ監査および各法域での法的確認を完了させます。</p>
+    <h3>透明性と本番稼働前の監査方針</h3>
+    <p>独自トークンなし・資金不保持のオープンソースソフトウェアです。検証は匿名データとテストネット限定で、本番運用前に第三者セキュリティ監査と法的確認を完了させます。</p>
   </div>
 
   <div class="cta-band">
     <div>
       <h3>法務・リスク管理・財務チームとパイロットを検討する</h3>
-      <p>モジュール単位のサンドボックス検証と、コンプライアンス部門向けの規制整理チェックリストから開始できます。</p>
+      <p>モジュール単位のサンドボックス検証と規制チェックリストから開始できます。</p>
     </div>
     <a class="btn primary" href="index.html#pilot">パイロットを見る →</a>
   </div>

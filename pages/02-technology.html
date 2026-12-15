@@ -1,90 +1,89 @@
 ---
-title: Technology: Modular FMI Architecture & Post-Quantum Cryptography
-description: How zkFMI turns proven BOJ-NET, JSCC, and JASDEC market rules into four confidential software layers powered by Zero-TEE MPC and NIST post-quantum cryptography.
+title: Technology: Modular FMI Stack & Post-Quantum Cryptography
+description: Modular BOJ-NET, JSCC, and JASDEC mechanics built on Zero-TEE Umbraind MPC, Bulletproofs, VOLE-in-the-Head proofs, and NIST ML-DSA-65 / ML-KEM-768 across 9 open-source repos.
 path: technology.html
 section: page
 ---
 <section class="page-hero">
   <div class="wrap">
     <div class="eyebrow">TECHNOLOGY · ARCHITECTURE &amp; CRYPTOGRAPHY</div>
-    <h1>Modular Market Infrastructure. Zero Hardware Enclaves. Quantum-Ready Today.</h1>
-    <p class="lede">zkFMI separates eligibility checks, private market execution, clearing, and final settlement into independent software layers connected by mathematical proofs, removing both single-vendor chip risk (TEE/SGX) and future quantum decryption risk.</p>
+    <h1>Modular Market Infrastructure. Zero Enclaves. Quantum-Ready.</h1>
+    <p class="lede">Four independent layers linked by mathematical proofs: no single-vendor TEE chips, no future quantum decryption risk.</p>
   </div>
 </section>
 
 <div class="wrap page-body">
-  <h2 id="heritage">Proven market rules as software modules</h2>
-  <p>Instead of hard-coding a single closed network, zkFMI packages established central-bank, clearinghouse, and securities-depository mechanics from Japan's systemic financial infrastructure as reusable building blocks.</p>
+  <h2 id="heritage">Market rules as reusable modules</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Market Rule &amp; Benchmark</th><th>What the Module Does</th><th>Built-In Safeguard</th></tr></thead>
+    <thead><tr><th>Module &amp; Benchmark</th><th>Function</th><th>Cryptographic Safeguard</th></tr></thead>
     <tbody>
-      <tr><td><strong>Liquidity-Saving Netting</strong> (BOJ-NET)</td><td>Offsets multi-party payment loops and settles remaining net balances together</td><td>Mathematically proves total inflows equal total outflows across every asset</td></tr>
-      <tr><td><strong>Central Clearing &amp; Default Protection</strong> (JSCC)</td><td>Automates trade novation, initial and variation margin, collateral haircuts, and default waterfalls</td><td>Verifies margin coverage and loss-sharing order without exposing underlying positions</td></tr>
-      <tr><td><strong>Atomic Securities Delivery</strong> (JASDEC)</td><td>Executes BIS Delivery-versus-Payment (Models 1, 2, and 3) and syncs with external registers</td><td>Cash and securities move together or not at all, backed by a 96-byte register check</td></tr>
-      <tr><td><strong>Configurable Policy DSL</strong></td><td>Expresses approval rules, margin thresholds, and settlement schedules in readable policy files</td><td>Validates rule compliance automatically before execution without custom chain forks</td></tr>
+      <tr><td><strong>Liquidity-Saving Netting</strong> (BOJ-NET)</td><td>Offsets multi-party loops and settles net balances</td><td>Proves inflows equal outflows per asset</td></tr>
+      <tr><td><strong>Central Clearing</strong> (JSCC)</td><td>Novation, margin, haircuts, default waterfalls</td><td>Verifies margin and waterfall privately</td></tr>
+      <tr><td><strong>Atomic Delivery</strong> (JASDEC)</td><td>BIS DvP (Models 1, 2, 3) &amp; register sync</td><td>Cash and securities move together (96 B proof)</td></tr>
+      <tr><td><strong>Policy DSL</strong></td><td>Readable rules for approvals, margins, schedules</td><td>Validates rules before execution, no chain forks</td></tr>
     </tbody>
   </table></div>
 
   <h2 id="spine">Four layers, one private record</h2>
-  <p>Amounts and prices are sealed into encrypted commitments at the edge. Each layer verifies that the math and policy rules hold without exposing raw trade sizes or prices to operators.</p>
+  <p>Amounts and prices stay encrypted end to end; each layer verifies only the proofs.</p>
   {{chart:fmi_spine}}
 
   <h2 id="crypto">Three cryptographic building blocks</h2>
   <div class="three">
     <div class="card hidden">
-      <div class="tag">Block 1 · Zero Enclaves</div>
-      <h3>Distributed Compute Without TEEs (Umbraind MPC)</h3>
-      <p>Instead of decrypting payables inside an Intel SGX or TDX chip, Umbraind splits encrypted inputs across 3 or 7 independent servers. Netting and order matching run directly on encrypted shares so no single machine ever sees the trade graph.</p>
+      <div class="tag">01 · Zero Enclaves</div>
+      <h3>Umbraind MPC</h3>
+      <p>Splits encrypted inputs across 3 or 7 independent servers. No SGX/TDX chip ever decrypts the trade graph.</p>
     </div>
     <div class="card proved">
-      <div class="tag">Block 2 · Private Verification</div>
-      <h3>Bulletproofs &amp; Post-Quantum Hash Proofs</h3>
-      <p>Every settlement proves mathematically that balances match, amounts are non-negative, and participants meet compliance rules without revealing underlying numbers. Fast Bulletproofs handle high-speed DvP checks, while hash-based post-quantum proofs (VOLE-in-the-Head) protect long-term balance and eligibility records.</p>
+      <div class="tag">02 · Private Proofs</div>
+      <h3>Bulletproofs &amp; VOLEitH</h3>
+      <p>Fast Bulletproofs for DvP balance checks paired with post-quantum hash proofs (VOLE-in-the-Head) for long-term records.</p>
     </div>
     <div class="card checked">
-      <div class="tag">Block 3 · Quantum Resistance</div>
-      <h3>NIST ML-DSA-65 &amp; ML-KEM-768</h3>
-      <p>All 9 repositories combine classical cryptography with NIST post-quantum standards: FIPS 204 hybrid signatures (Ed25519 + ML-DSA-65) and FIPS 203 hybrid key exchange (X25519 + ML-KEM-768). Both layers must verify on every connection.</p>
+      <div class="tag">03 · Quantum Resistance</div>
+      <h3>ML-DSA-65 &amp; ML-KEM-768</h3>
+      <p>NIST FIPS 204 hybrid signatures (Ed25519 + ML-DSA-65) and FIPS 203 key exchange (X25519 + ML-KEM-768) across all 9 repos.</p>
     </div>
   </div>
 
-  <h2 id="benchmarks">Verified performance &amp; production hardening</h2>
-  <p>Every figure below is measured with open-source Rust benchmark tools published in <a href="https://github.com/zkFMI/zkpi" rel="noopener">zkpi</a> and <a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener">zkfmi-crypto</a>. On the EVM rail, signature parameters are verified live against all 7 official Circle USDC and EURC contracts across Ethereum, Avalanche, Base, Fuji, and Sepolia, backed by multi-RPC finality verification and crash-safe two-step accounting recovery.</p>
+  <h2 id="benchmarks">Verified performance</h2>
+  <p>Measured with open-source Rust benchmarks in <a href="https://github.com/zkFMI/zkpi" rel="noopener">zkpi</a> and <a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener">zkfmi-crypto</a>. EVM rail verified across all 7 official Circle USDC/EURC contracts (Ethereum, Avalanche, Base, Fuji, Sepolia).</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Operation</th><th class="num">Measured Result</th><th>What Is Being Measured</th></tr></thead>
+    <thead><tr><th>Operation</th><th class="num">Result</th><th>Scope</th></tr></thead>
     <tbody>
-      <tr><td>DvP proof verification</td><td class="num">7.0 ms</td><td>Verifying a private 64-bit delivery-versus-payment proof on one CPU core</td></tr>
-      <tr><td>Settlement message size</td><td class="num">3,424 B</td><td>Complete network size of a proof-carrying settlement instruction</td></tr>
-      <tr><td>Verification throughput</td><td class="num">217 / s</td><td>Private settlements verified per second on one server (8 worker threads)</td></tr>
-      <tr><td>External register check</td><td class="num">96 B</td><td>Fixed-size proof confirming balances match an external securities register</td></tr>
-      <tr><td>Clearing novation</td><td class="num">0.53 µs</td><td>Updating encrypted clearinghouse positions for a single novated trade</td></tr>
-      <tr><td>Hybrid PQ signature</td><td class="num">0.36 ms sign / 0.17 ms verify</td><td>Ed25519 + ML-DSA-65 on one x86-64 core (hybrid key exchange: 88.1 µs / 79.6 µs)</td></tr>
+      <tr><td>DvP proof verification</td><td class="num">7.0 ms</td><td>64-bit private DvP proof on 1 CPU core</td></tr>
+      <tr><td>Settlement message</td><td class="num">3,424 B</td><td>Full proof-carrying instruction</td></tr>
+      <tr><td>Throughput</td><td class="num">217 / s</td><td>Private settlements verified on 1 server (8 threads)</td></tr>
+      <tr><td>Register check</td><td class="num">96 B</td><td>External securities register balance proof</td></tr>
+      <tr><td>Clearing novation</td><td class="num">0.53 µs</td><td>Encrypted clearinghouse position update</td></tr>
+      <tr><td>Hybrid PQ signature</td><td class="num">0.36 ms / 0.17 ms</td><td>Ed25519 + ML-DSA-65 sign/verify (KEM: 88.1 / 79.6 µs)</td></tr>
     </tbody>
   </table></div>
 
   <h2 id="application">Built on zkFMI</h2>
   <div class="spotlight">
     <div>
-      <div class="tag">BUILT ON ZKFMI · RECURRING RECEIVABLES</div>
-      <h3>Aethel: Confidential Receivables &amp; Cash-Flow Financing</h3>
-      <p>Lets independent credit underwriters, guarantors, funders, and servicers finance recurring payment contracts across B2B invoices, payroll streams, and B2C obligations while settling across USDC/EURC vaults, the zkFMI ledger, or existing bank accounts, without Aethel ever holding cash.</p>
+      <div class="tag">RECURRING RECEIVABLES</div>
+      <h3>Aethel: Confidential Receivables Financing</h3>
+      <p>Finances recurring B2B, payroll, and B2C contracts across independent roles while settling via USDC/EURC vaults, zkFMI, or banks.</p>
     </div>
     <a class="btn primary" href="https://aethel.fi/" rel="noopener">Visit aethel.fi ↗</a>
   </div>
 
-  <h2 id="repos">Open-source codebase (9 repositories)</h2>
+  <h2 id="repos">Open-source repositories (9)</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Repository</th><th>What It Does</th></tr></thead>
+    <thead><tr><th>Repository</th><th>Role</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener"><code>zkfmi-crypto</code></a></td><td>Post-quantum hybrid signatures, key exchange, encrypted channels, and hash-based zero-knowledge proofs.</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/Umbraind" rel="noopener"><code>Umbraind</code></a></td><td>Distributed multi-party computation runtime that calculates across independent servers without hardware enclaves.</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/zkpi" rel="noopener"><code>zkpi</code></a></td><td>Private payment instructions with mathematical balance proofs, committee approvals, and policy rule DSL.</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/defmi" rel="noopener"><code>defmi</code></a></td><td>Confidential multi-asset settlement ledger supporting atomic DvP, external register checks, and a dedicated Avalanche L1 VM.</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/deccp" rel="noopener"><code>deccp</code></a></td><td>Multilateral clearing and margin engine plus the zero-balance EVM USDC/EURC settlement router and finality verifier.</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/dekyx" rel="noopener"><code>dekyx</code></a></td><td>Privacy-preserving institutional KYB and eligibility checks that confirm compliance without linking trades together.</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/qomm" rel="noopener"><code>qomm</code></a></td><td>Confidential request-for-quote (RFQ) venue with verifiable proof that clients received fair best-execution pricing.</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/oclob" rel="noopener"><code>oclob</code></a></td><td>Confidential limit order book that matches encrypted buy and sell orders by price and time via multi-party compute.</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/aethel" rel="noopener"><code>aethel</code></a></td><td>Lifecycle orchestration for financing, guaranteeing, and settling recurring payment contracts across stablecoin and bank rails.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener"><code>zkfmi-crypto</code></a></td><td>Post-quantum hybrid signatures, KEM, encrypted channels, hash ZK proofs.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/Umbraind" rel="noopener"><code>Umbraind</code></a></td><td>Zero-TEE distributed multi-party computation runtime.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/zkpi" rel="noopener"><code>zkpi</code></a></td><td>Private payment instructions, balance proofs, approvals, policy DSL.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/defmi" rel="noopener"><code>defmi</code></a></td><td>Multi-asset DvP settlement ledger, register sync, Avalanche L1 VM.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/deccp" rel="noopener"><code>deccp</code></a></td><td>Multilateral clearing, margin engine, zero-balance USDC/EURC router.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/dekyx" rel="noopener"><code>dekyx</code></a></td><td>Unlinkable institutional KYB and eligibility proofs.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/qomm" rel="noopener"><code>qomm</code></a></td><td>Confidential RFQ venue with verifiable best execution.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/oclob" rel="noopener"><code>oclob</code></a></td><td>Encrypted price-time limit order book via MPC.</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/aethel" rel="noopener"><code>aethel</code></a></td><td>Recurring B2B, payroll, and B2C receivables orchestration.</td></tr>
     </tbody>
   </table></div>
 </div>
