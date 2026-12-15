@@ -10,8 +10,6 @@
   --fg-3: #707a87;
   --accent: #5cd6ba;      /* single signature accent */
   --accent-fg: #0b0d10;   /* high-contrast text on accent */
-  --accent-2: #9aa4b2;    /* neutral secondary tone */
-  --accent-3: #b4becb;    /* neutral tertiary tone */
   --danger: #d9827a;
   --glow: rgba(92, 214, 186, 0.08);
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -24,7 +22,7 @@
   :root:not([data-theme="dark"]) {
     --bg: #ffffff; --bg-2: #f7f8fa; --bg-3: #eef1f4; --line: #e2e6ec; --line-2: #cbd2dc;
     --fg: #111418; --fg-2: #4a525d; --fg-3: #737d8c;
-    --accent: #0d6e5a; --accent-fg: #ffffff; --accent-2: #4a525d; --accent-3: #363e49; --danger: #9e3a33;
+    --accent: #0d6e5a; --accent-fg: #ffffff; --danger: #9e3a33;
     --glow: rgba(13, 110, 90, 0.05);
     color-scheme: light;
   }
@@ -32,14 +30,14 @@
 :root[data-theme="light"] {
   --bg: #ffffff; --bg-2: #f7f8fa; --bg-3: #eef1f4; --line: #e2e6ec; --line-2: #cbd2dc;
   --fg: #111418; --fg-2: #4a525d; --fg-3: #737d8c;
-  --accent: #0d6e5a; --accent-fg: #ffffff; --accent-2: #4a525d; --accent-3: #363e49; --danger: #9e3a33;
+  --accent: #0d6e5a; --accent-fg: #ffffff; --danger: #9e3a33;
   --glow: rgba(13, 110, 90, 0.05);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --bg: #0b0d10; --bg-2: #12151a; --bg-3: #191e25; --line: #232a33; --line-2: #323b47;
   --fg: #eceff3; --fg-2: #a3acb7; --fg-3: #707a87;
-  --accent: #5cd6ba; --accent-fg: #0b0d10; --accent-2: #9aa4b2; --accent-3: #b4becb; --danger: #d9827a;
+  --accent: #5cd6ba; --accent-fg: #0b0d10; --danger: #d9827a;
   --glow: rgba(92, 214, 186, 0.08);
   color-scheme: dark;
 }
@@ -123,7 +121,7 @@ body.ja h1, body.ja h2, body.ja h3 { letter-spacing: 0; }
 .search-results .st { font-weight: 600; font-size: 0.95rem; }
 .search-results .st small { color: var(--accent); font-weight: 500; margin-left: 0.4rem; }
 .search-results .sx { color: var(--fg-3); font-size: 0.82rem; display: block; margin-top: 0.1rem; }
-.search-results mark { background: color-mix(in srgb, var(--accent-2) 40%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+.search-results mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
 .search-hint { margin: 0; padding: 0.5rem 1.1rem; font-size: 0.75rem; color: var(--fg-3); border-top: 1px solid var(--line); }
 
 /* landing */
@@ -226,7 +224,7 @@ html.toc-closed .toc { border-left-color: transparent; }
 @media (max-width: 600px) { .kv { grid-template-columns: 1fr; gap: 0.1rem; } .kv dd { margin-bottom: 0.5rem; } }
 .pill { display: inline-block; font-family: var(--mono); font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--fg-2); vertical-align: middle; white-space: nowrap; }
 .pill.ok { border-color: var(--accent); color: var(--accent); }
-.pill.part { border-color: var(--accent-2); color: var(--accent-2); }
+.pill.part { border-color: var(--line-2); color: var(--fg-2); }
 .pill.no { border-color: var(--danger); color: var(--danger); }
 .next { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
 .fig { margin: 1.4rem 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 0.8rem 0.6rem; }
