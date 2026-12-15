@@ -1,0 +1,79 @@
+---
+title: Regulatory Alignment: Pure Software, Never a Custodian
+description: How zkFMI stays cleanly within technical software provider boundaries across Swiss FINMA GwV Art. 4(1)(b), EU MiCA and PSD2 Art. 3(j)/3(n), AMLR, DORA, and BIS-IOSCO PFMI.
+path: regulatory.html
+section: page
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">REGULATORY &amp; COMPLIANCE ARCHITECTURE</div>
+    <h1>Pure Calculation Software. Never a Custodian, Intermediary, or Exchange.</h1>
+    <p class="lede">Financial licensing hinges on a simple question: who controls the money and initiates transfers? zkFMI is engineered from the contract level up as pure calculation software, so regulated banks, custodians, and corporate treasuries retain 100% control of their funds and approvals at every step.</p>
+  </div>
+</section>
+
+<div class="wrap page-body">
+  <h2 id="safeguards">Four verifiable safeguards</h2>
+  <div class="grid two">
+    <div class="card proved">
+      <div class="tag">Safeguard 01</div>
+      <h3>Never Holds Your Keys</h3>
+      <p>zkFMI never touches private keys, MPC signing shares, or delegated wallet credentials. It returns only an unsigned net payment schedule and a mathematical balance proof for your vault to verify.</p>
+    </div>
+    <div class="card proved">
+      <div class="tag">Safeguard 02</div>
+      <h3>Never Holds Your Funds</h3>
+      <p>Client USDC and EURC remain inside their own regulated vaults until settlement executes. There are no omnibus accounts or liquidity pools, and the settlement router cannot hold a balance.</p>
+    </div>
+    <div class="card proved">
+      <div class="tag">Safeguard 03</div>
+      <h3>No Admin Backdoors</h3>
+      <p>The on-chain settlement router is deployed without owner keys, pause switches, or upgrade backdoors. In stablecoin netting, it settles only pre-agreed invoices rather than running an order book or trading venue.</p>
+    </div>
+    <div class="card proved">
+      <div class="tag">Safeguard 04</div>
+      <h3>Your Custodian Approves Every Transfer</h3>
+      <p>Each participant's regulated custody vault (Taurus, Sygnum, Fireblocks, or Safe) checks internal policy rules and signs its single outbound net payment. Either every leg settles together in one step, or nothing moves.</p>
+    </div>
+  </div>
+
+  <h2 id="jurisdictions">Regulatory alignment</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Jurisdiction &amp; Framework</th><th>How zkFMI Aligns</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Switzerland: FINMA AMLA &amp; GwV Art. 4(1)(b)</strong></td>
+        <td>Neither zkFMI nor <code>StablecoinNettingRouter.sol</code> ever acquires power of disposal (<em>Verfügungsmacht</em>) over client assets. Because funds and signing authority remain exclusively with FINMA-regulated banks and custodians (such as Sygnum or institutions running Taurus), zkFMI operates as pure technical software infrastructure consistent with <strong>GwV (AMLO) Art. 4(1)(b)</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>EU: MiCA &amp; PSD2 Art. 3(j) / 3(n) After March 2026</strong></td>
+        <td>Since the EBA transition period ended on 2 March 2026, intermediating e-money token (USDC/EURC) transfers in the EEA requires dual MiCA CASP and PSD2 PI/EMI authorization. Because zkFMI never enters into possession of funds or initiates transfers on a payer's behalf, it remains within the <strong>PSD2 Art. 3(j)</strong> Technical Service Provider (TSP) exclusion, with intra-group corporate treasury netting further aligned with <strong>Art. 3(n)</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>EU: AMLR Art. 75 &amp; Art. 79 · DORA</strong></td>
+        <td>Complies with <strong>AMLR Art. 79</strong> (no anonymous accounts or privacy coins): net settlements execute in official Circle USDC and EURC between KYB-verified institutional wallets, with clear accounting records and selective supervisory disclosure aligned with <strong>Art. 75</strong>. Supports <strong>DORA</strong> ICT resilience by avoiding single-vendor TEE chips, verifying finality across multiple RPC providers, and using NIST hybrid post-quantum cryptography.</td>
+      </tr>
+      <tr>
+        <td><strong>Estonia &amp; EEA Supervisory Innovation</strong></td>
+        <td>Structured for transparent supervisory scoping with the <strong>Estonian Finantsinspektsioon Innovation Hub</strong> and public-private R&amp;D collaboration via <strong>Accelerate Estonia</strong> and the <strong>EIS Applied Research Programme (RUP)</strong> on cross-border corporate treasury and PSP liquidity savings.</td>
+      </tr>
+      <tr>
+        <td><strong>Global: BIS-IOSCO PFMI</strong></td>
+        <td>Supports <strong>Principles 4 and 7</strong> (reducing credit and liquidity exposure through multilateral netting), <strong>Principle 12</strong> (atomic exchange-of-value DvP settlement), and <strong>Principle 17</strong> (operational resilience without single-vendor hardware failure points, hardened against quantum decryption).</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="gate-box">
+    <h3>Software Transparency &amp; Production Readiness</h3>
+    <p>zkFMI is open-source software with no protocol token, and it never holds client funds or signing keys. All 60-day pilots run strictly on anonymized historical data and testnets; independent third-party security audits and jurisdiction-specific legal review are required before routing live funds.</p>
+  </div>
+
+  <div class="cta-band">
+    <div>
+      <h3>Ready to evaluate zkFMI with your legal and treasury teams?</h3>
+      <p>Start with an anonymized 30-day CSV diagnostic and a technical-provider compliance checklist.</p>
+    </div>
+    <a class="btn primary" href="index.html#pilot">View 60-Day Pilot →</a>
+  </div>
+</div>
