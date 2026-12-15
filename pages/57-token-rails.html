@@ -1,0 +1,48 @@
+---
+title: Target architecture with token settlement
+path: docs/token-rails.html
+section: docs
+description: A target architecture when stablecoin, deposit-token and security-token rails can be integrated. Shared business definitions remain useful before and after those connections exist.
+---
+<h1>Target architecture with token settlement</h1>
+<p class="lede">A target architecture when stablecoin, deposit-token and security-token rails can be integrated. Shared business definitions remain useful before and after those connections exist.</p>
+<h2 id="fuji">Start on Fuji without buying tokens</h2>
+<p>Fuji is Avalanche's public test network. Use chain ID <code>43113</code> and RPC <code>https://api.avax-test.network/ext/bc/C/rpc</code>. Test USDC is the payment asset; test AVAX pays network fees. Both are valueless test assets. The same SDK signs, submits and reconciles transfers on Fuji and mainnet, while binding the network to each instruction and receipt.</p>
+<ol><li>Create a dedicated test wallet with the command below. It prints the public address and stores the secret in a new private file. Keep that file outside source control.</li><li>Open the <a href="https://faucet.circle.com/">Circle faucet</a>, select Avalanche Fuji, enter the public address and request test USDC.</li><li>Open the <a href="https://core.app/tools/testnet-faucet/">Core faucet</a>, select Fuji (C-Chain) and AVAX, then enter the same address and the public coupon <code>avalanche-academy</code>. Complete the human verification and request test AVAX. The <a href="https://build.avax.network/academy/avalanche-l1/avalanche-fundamentals/04-creating-an-l1/02a-claim-testnet-tokens">official Academy instructions</a> publish this coupon; availability and limits can change.</li><li>Read the accepted on-chain balances before sending. A faucet submission alone does not confirm receipt.</li></ol>
+<pre><code>zkfmi-workflow wallet-create 43113 fuji-wallet.key.json
+zkfmi-workflow wallet-status https://api.avax-test.network/ext/bc/C/rpc YOUR_PUBLIC_ADDRESS
+zkfmi-workflow asset https://api.avax-test.network/ext/bc/C/rpc 0x5425890298aed601595a70ab815c96711a31bc65</code></pre>
+<p>Fuji's official USDC contract is <code>0x5425890298aed601595a70ab815c96711a31bc65</code> (<code>name() == "USD Coin"</code>, six decimals); Ethereum Sepolia's official USDC contract is <code>0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</code> (<code>name() == "USDC"</code>, six decimals). Both are distinct from mainnet USDC. In addition to the manual web faucets, <code>deccp/contracts/scripts/deploy_and_run_testnet.sh</code> automates ephemeral test key creation, Circle's official programmatic faucet API (<code>CIRCLE_API_KEY</code> -> <code>POST https://api.circle.com/v1/faucet/drips</code>), router deployment, EIP-3009 atomic net settlement and multi-RPC <code>finalized</code> verification. BENJI's published contract list does not identify a public Fuji contract or faucet; issuer-provided test access remains a dependency for that security leg.</p>
+<h2 id="avalanche">Selected assets: Avalanche USDC and BENJI</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Selection</th><th>Use and conditions</th></tr></thead><tbody>
+<tr><td>Network</td><td>Avalanche C-Chain, chain ID 43114</td><td>A separate canonical ledger from the business DeFMI L1</td></tr>
+<tr><td>Cash asset</td><td>Circle native USDC, six decimals</td><td>USD residual intercompany payments; distinct from USDC.e</td></tr>
+<tr><td>Security asset</td><td>Franklin OnChain U.S. Government Money Fund BENJI, eighteen decimals</td><td>Fund-share transfer and treasury investment, subject to investor, transfer-agent and issuer conditions</td></tr>
+<tr><td>Jurisdictional case</td><td>U.S. registered-fund framework and issuer terms</td><td>USDC payments and BENJI holding/transfer require distinct eligibility checks</td></tr>
+</tbody></table></div>
+<p>USDC: <code>0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e</code>. BENJI: <code>0xe08b4c1005603427420e64252a8b120cace4d122</code>. Sources: <a href="https://developers.circle.com/stablecoins/usdc-contract-addresses">Circle's official contracts</a>, <a href="https://digitalassets.franklintempleton.com/benji/benji-contracts/">BENJI's official contracts</a> and <a href="https://www.franklintempleton.com/investments/options/money-market-funds/products/29386/SINGLCLASS/franklin-on-chain-u-s-government-money-fund/FOBXX">issuer fund information</a>.</p>
+<pre><code>zkfmi-workflow asset https://api.avax.network/ext/bc/C/rpc 0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e
+zkfmi-workflow asset https://api.avax.network/ext/bc/C/rpc 0xe08b4c1005603427420e64252a8b120cace4d122</code></pre>
+<p>The SDK reads asset code, implementation targets and precision at a finalized block, including BENJI's published related modules. Transfer preflight calls the actual contract with the sender. Matching names, a shared chain or two separate transfer receipts do not establish atomic DvP.</p><p>For Circle <strong>USDC and EURC multilateral netting</strong>, <code>deccp-evm-settlement</code>, <code>StablecoinNettingRouter.sol</code> and <code>aethel-rail-evm-stablecoin</code> now implement atomic, Zero-TVL all-or-nothing execution across Ethereum (<code>1</code>), Avalanche C-Chain (<code>43114</code>), Base (<code>8453</code>), Fuji (<code>43113</code>) and Sepolia (<code>11155111</code>), with all 7 official on-chain <code>DOMAIN_SEPARATOR()</code> digests verified byte-for-byte. Atomic cross-asset locking/release between USDC and BENJI remains unimplemented and needs issuer-permitted accounts and conditional transfers on both legs. Follow the <a href="workflow-operations.html">operating procedure</a> and <a href="workflow-capabilities.html">current implementation status</a>.</p><h2 id="cases">Three target flows</h2>
+<div class="table-wrap"><table><thead><tr><th>Flow</th><th>Business decision</th><th>Asset action</th></tr></thead><tbody><tr><td>Intercompany net settlement</td><td>Approve eligible claims, net in each unit, authorize net payers</td><td>Reserve and transfer stablecoins for the resulting payment instructions</td></tr><tr><td>Security delivery versus payment</td><td>Check holder eligibility, transfer restriction, order terms and available inventory</td><td>Consume the security and cash reservations under one supported atomic boundary</td></tr><tr><td>Currency payment versus payment</td><td>Bind an agreed FX rate, quote validity and both payer authorities</td><td>Condition the two currency releases on the configured cross-domain protocol</td></tr></tbody></table></div>
+<h2 id="flow">Where the technologies participate</h2>
+<pre class="mermaid" data-natural-size>
+flowchart TD
+  A["ERP / venue / public authority"] --> B["DSL + SDK<br/>terms and approvals"]
+  B --> C["DeKYX<br/>participant eligibility"]
+  C --> D["MPC<br/>joint private computation where required"]
+  D --> E["zkPI<br/>installed application proof relation"]
+  E --> F["DeFMI<br/>proof verification and reservations"]
+  F --> G["Cash + security in one state<br/>atomic commit"]
+  F --> H["Independent domains<br/>verified conditional release"]
+  G --> I["Canonical receipts / reconciliation / scoped audit"]
+  H --> I
+</pre>
+<p class="muted">Wide diagrams scroll horizontally on narrow screens.</p>
+<p>These are target connections. The existing DeFMI note and application-reservation paths provide concrete integration surfaces; the USDC/BENJI connector described above covers individual transfers, while atomic settlement requires additional asset control and verification. Do not describe a generic RPC call or a committee-signed external report as proof that a token moved.</p>
+<h2 id="binding">Bind the entire asset identity</h2>
+<p>An adapter must identify the chain and network, contract or native asset, issuer, denomination and decimals, asset-rights definition, holder eligibility, custody model, freeze/redemption controls, finality verifier, expiry rule and policy version. Two assets labelled JPY are not interchangeable merely because their display labels match.</p>
+<p>Use one operation identity for both legs and bind amounts, beneficiaries, reservations, verifier versions and policy digests into the approved statement. The cash instrument can be a stablecoin, a tokenized bank deposit or another agreed settlement asset; the issuer’s liability and redemption rules remain part of the design.</p>
+<h2 id="atomicity">State exactly where atomicity holds</h2>
+<div class="table-wrap"><table><thead><tr><th>Topology</th><th>Required condition</th><th>Failure handling</th></tr></thead><tbody><tr><td>Both assets in one canonical DeFMI state</td><td>One transaction verifies and consumes both reservations</td><td>Any failed validation rejects the whole candidate state</td></tr><tr><td>Assets on independent chains</td><td>Installed finality verification and a compatible conditional-release protocol</td><td>Reorg, timeout, frozen asset and one-leg completion remain explicit protocol states</td></tr><tr><td>A bank or registry has no conditional API</td><td>An explicitly accepted external trust and exposure model</td><td>Use reconciliation and designed compensation; do not claim technical atomic DvP</td></tr></tbody></table></div>
+<p>Continue to <a href="jurisdictions.html">national and jurisdictional deployment</a> for policy autonomy, local data and cross-border finality. Real issuer agreements and external adapters are prerequisites, not existing product integrations.</p>

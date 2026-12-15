@@ -67,7 +67,11 @@
       var vb = (s.getAttribute('viewBox') || '').split(/\s+/).map(Number);
       var w = vb[2] || 0, cw = s.parentElement.clientWidth - 32;
       if (w > cw * 1.3) { s.style.maxWidth = 'none'; s.style.width = Math.round(Math.max(cw, w * 0.8)) + 'px'; }
-      else { s.style.maxWidth = ''; s.style.width = '100%'; }
+      else {
+        s.style.maxWidth = '';
+        s.style.width = s.parentElement.hasAttribute('data-natural-size')
+          ? Math.min(cw, w) + 'px' : '100%';
+      }
     });
   }
   function renderMermaid(rerender) {

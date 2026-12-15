@@ -10,7 +10,7 @@ section: top
       <div class="eyebrow">zkfmi.com · 研究スタック · Rust · MIT · トークンなし</div>
       <h1><em>読めないもの</em>を<br>決済する市場基盤。</h1>
       <p class="lede">zkFMI は金融市場基盤のためのプロトコル群です。市場は注文を見ず、決済層は金額を見ません。それでも、価格が提示された中で最良だったこと、そして取引の両脚（受渡しと支払い）が同時に動いたことは、誰でも検証できます。掲載する数値にはすべて裏付けとなる計測記録（artifact）があります。限界はすべて文書に書いてあります。</p>
-<p class="src">2026-09-12 · <a href="docs/defmi.html#note-settlement">note 決済と秘匿範囲</a> · <a href="docs/post-quantum.html#proof-switch">PQC 研究の現在地</a> · <a href="docs/status.html#latest">最新の実行証跡と限界</a></p>
+<p class="src">2026-12-15 · <a href="docs/post-quantum.html">全 9 リポジトリ耐量子実装</a> · <a href="docs/deccp.html#evm-stablecoin">非カストディ EVM USDC/EURC 相殺</a> · <a href="docs/status.html#latest">最新の実行証跡と限界</a></p>
       <div class="cta">
         <a class="btn primary" href="docs/architecture.html">全体構成</a>
         <a class="btn" href="docs/zkpi.html">wire 形式を読む</a>
@@ -130,15 +130,15 @@ section: top
 <section class="block">
   <div class="wrap">
     <h2>構成要素</h2>
-    <p>プロトコルの核は指図と台帳です。その脇に資格と清算があります。市場と業務システムはその上に載り、どれも指図を出す側として入れ替えられます。コードは zkFMI 組織の下の 8 つのリポジトリに分かれています。状態は共有せず、明示したポート（入出力の口）だけでつないでいます。</p>
+    <p>プロトコルの核は指図と台帳です。その脇に資格と清算があります。市場と業務システムはその上に載り、どれも指図を出す側として入れ替えられます。コードは zkFMI 組織の下の 9 つのリポジトリ（<code>zkfmi-crypto</code> と <code>Umbraind</code> を含む）に分かれています。状態は共有せず、明示したポート（入出力の口）だけでつないでいます。</p>
     <div class="grid">
       <a class="card proved" href="docs/zkpi.html"><div class="tag">指図</div><h3>zkPI</h3><p>ゼロ知識証明付きの決済指図。市場の判断を、その判断の元になった入力を見せずに証明できる形にしたもの。中身は、金額・価格・資産の commitment、nullifier（二重使用を防ぐ使用済みの印）、期限、FROST による定足数署名、閾値範囲証明 2 本。wire 上では 9,726 バイト。</p></a>
       <a class="card proved" href="docs/defmi.html"><div class="tag">決済</div><h3>DeFMI</h3><p>分散型の金融市場基盤。commitment にした残高の上での DvP と PvP、ring 署名付きの note、asset tag、ネッティング、デフォルト・ウォーターフォール、正本台帳との照合。専用の非 EVM Avalanche L1 として動く。</p></a>
-      <a class="card checked" href="docs/dekyx.html"><div class="tag">資格</div><h3>DeKYX</h3><p>分散型の Know Your X。ある行為に必要な資格だけを、匿名の提示で証明する。提示は相手（audience）、行為、nonce、期限に結び付ける。scope（用途の範囲）別の nullifier、署名付きの失効一覧、鍵の交代。scope ごとに仮名だが、発行者から見た連結不能性はまだない。</p></a>
-      <a class="card checked" href="docs/deccp.html"><div class="tag">清算</div><h3>DeCCP</h3><p>分散型の清算機関（CCP）。閾値署名で管理する清算簿、gross-gross から net-net までの清算サイクル、証拠金、中身を隠した保証枠、決定的に決まる損失ウォーターフォール。状態を進めるのは、その提案そのものに対する DeFMI の受領証があるときだけ。更改（novation）は 1 取引あたり 0.53 µs。</p></a>
+      <a class="card checked" href="docs/dekyx.html"><div class="tag">資格</div><h3>DeKYX</h3><p>分散型の Know Your X。ある行為に必要な資格だけを、匿名の提示で証明する。提示は相手（audience）、行為、nonce、期限に結び付ける。scope（用途の範囲）別の nullifier、署名付きの失効一覧、鍵の交代に加え、非連結コホート Merkle VOLE-in-the-Head 耐量子提示を備える。</p></a>
+      <a class="card checked" href="docs/deccp.html"><div class="tag">清算</div><h3>DeCCP</h3><p>分散型の清算機関（CCP）。閾値署名で管理する清算簿、gross-gross から net-net までの清算サイクル、証拠金、秘匿保証枠、損失ウォーターフォールに加え、非カストディ・Zero-TVL の EVM ステーブルコイン相殺ルーター（Ethereum・Avalanche・Base 上の Circle USDC/EURC）を備える。更改（novation）は 1 取引あたり 0.53 µs。</p></a>
       <a class="card hidden" href="docs/qomm.html"><div class="tag">市場</div><h3>QOMM</h3><p>依頼を見ないマーケットメイキング。メイカー（値付けする側）16 社の値付け規則を、誰も見ない依頼に MP-SPDZ の中で適用する。最良の見積が最小値であることを証明し、開かずに決済する。公開する値には差分プライバシーをかける。</p></a>
       <a class="card hidden" href="docs/oclob.html"><div class="tag">市場</div><h3>OCLOB</h3><p>注文を見ない連続指値板。注文は参加者の側で分割し、暗号化して 7 ノードへ送る。照合の前に、5-of-7 の委員会が受付順を確定する。価格・時間優先の照合は MPC の中で行う。公開する板は価格帯別の合計だけ。</p></a>
-      <a class="card checked" href="docs/aethel.html"><div class="tag">業務システム</div><h3>Aethel</h3><p>プログラムできる支払ストリームの債権化。署名された支払ストリームを、資金調達に使える債権にする。与信判断、保証、資金、サービシングは、独立した提供者が scope を限った capability（権限の札）を通じて供給する。決済は型付きの zkPI を発行して行う。</p></a>
+      <a class="card checked" href="docs/aethel.html"><div class="tag">業務システム</div><h3>Aethel</h3><p>プログラムできる支払ストリームの債権化。署名された支払ストリームを、資金調達に使える債権にする。与信判断、保証、資金、サービシングは、独立した提供者が scope を限った capability（権限の札）を通じて供給する。決済は zkFMI・attested レール・非カストディ EVM ステーブルコインレールの 3 系統（14 crate）に対応する。</p></a>
       <a class="card" href="docs/use-cases.html"><div class="tag">業務システム</div><h3>他の業務システム</h3><p>zkPI と DeFMI は QOMM の部品ではない。ファンドの申込・解約、担保・証拠金の請求、二通貨 PvP、発行と利払、債権、環境証書。移転を決める主体なら誰でも指図を出せる。</p></a>
     </div>
   </div>
@@ -180,8 +180,8 @@ section: top
         <p>検証者は、非公開の MP-SPDZ の実行記録を再生しません。share（秘密の分割片）から証明への受け渡しは、二つの手当てで閉じています。MPC の体を commitment の群の位数に合わせること、そして参加者ごとに入力を検査することです。それでも委員会への信頼は残ります。その信頼境界は暗黙にせず、wire 仕様に明記しています。</p>
       </div>
       <div class="card">
-        <h3>耐量子化は、意図して半分まで</h3>
-        <p>署名と鍵交換は、古典方式と耐量子方式を組み合わせたハイブリッドへ移行中です。署名は Ed25519 + ML-DSA-65、鍵交換は X25519 + ML-KEM-768 で、どちらも両方の方式を必須とし、片方だけへの降格は拒否します。1 台のホストで受入済みで、2026-09-07 以降は 8 リポジトリすべての <code>main</code> に入っています。ゼロ知識の関係式は離散対数のままです。群を使わずに何度でも開ける commitment ができるまでは変えません。<a href="docs/post-quantum.html">現状</a>。</p>
+        <h3>全 9 リポジトリ横断の耐量子実装</h3>
+        <p>Ed25519 + ML-DSA-65 ハイブリッド署名、X25519 + ML-KEM-768 トランスポート、VOLE-in-the-Head ハッシュベース証明、非連結コホート Merkle の DeKYX 提示、DeCCP の耐量子保存則証明、および Umbraind の ML-DSA-65 TLS 検証を 2026-12-13 までに全 9 リポジトリの <code>main</code> へ実装しました。従来の ristretto255 経路も保持しています。独立した第三者の暗号監査は未実施です。<a href="docs/post-quantum.html">現状</a>。</p>
       </div>
       <div class="card">
         <h3>匿名性は他人の通信量</h3>

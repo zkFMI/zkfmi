@@ -53,11 +53,11 @@ flowchart LR
 <ul>
   <li><strong>決済層は取引の中身を判断しない。</strong>DeFMI が確かめるのは算術だけである。金額の総和が保たれているか、負の値がないか、数量 × 価格 = 金額という積の関係が成り立つか、全部の脚が同時に確定するか、同じ指図が二度使われていないか。価格が妥当か、銘柄が正しいかは指図の発行元が判断する。その判断は定足数署名（一定数以上のノードが揃って作る署名）に載って運ばれる。DeFMI に同じ判断をやり直させるには平文を渡す必要がある。この構成は、まさにそれを避けるためにある。</li>
   <li><strong>外へ出るのは指図だけである。</strong>依頼、値付け規則、負けた見積は、指図の発行元の外に出ない。市場が公開するのは、commitment にした指図、nullifier（同じ指図の二度使いを防ぐ使用済み印）、期限、署名である。</li>
-  <li><strong>指図の発行元はどれも入れ替えられる。</strong>最初に作ったのは QOMM だが、ファンド管理者、担保エンジン、銀行の制裁リスト照会も同じ型の指図を発行できる。<a href="use-cases.html">業務システムのページ</a>では、それらを実現しやすい順に並べている。</li>
+  <li><strong>指図の発行元はどれも入れ替えられる。</strong>最初に作ったのは QOMM だが、ファンド管理者、担保エンジン、銀行の制裁リスト照会も同じ型の指図を発行できる。<a href="use-cases.html">業務システムのページ</a>では、企業の業務と、トークン接続・法域の理想構成を扱う。</li>
 </ul>
 
 <h2 id="flow">一件の決済を端から端まで</h2>
-<p>ここでは二つの発行元について流れを追う。一つ目は RFQ 市場（見積依頼の市場）である。これまでに作った中で最も完全な経路で、すべての証明を通るので選んだ。二つ目はファンド管理者である。MPC もオークションも使わないが、同じ型の指図で同じ決済層に到達する。<a href="use-cases.html">業務システムのページ</a>は、これを最初の製品に位置づけている。OCLOB は、一つ目の経路の値付けの段を注文の照合に置き換えたものである。指図より後の段はすべて共通である。</p>
+<p>ここでは二つの発行元について流れを追う。一つ目は RFQ 市場（見積依頼の市場）である。これまでに作った中で最も完全な経路で、すべての証明を通るので選んだ。二つ目はファンド管理者である。MPC もオークションも使わないが、同じ型の指図で同じ決済層に到達する。これらは zkFMI 基盤の応用例である。<a href="build-applications.html">業務の構築ガイド</a>では、外部の資産接続を必要としないグループ会社間の相殺から始める。OCLOB は、一つ目の経路の値付けの段を注文の照合に置き換えたものである。指図より後の段はすべて共通である。</p>
 <h3>RFQ 市場を通る経路</h3>
 <pre class="mermaid">
 sequenceDiagram
@@ -116,7 +116,7 @@ sequenceDiagram
 </tbody></table></div>
 
 <h2 id="repos">リポジトリと crate</h2>
-<p>リポジトリは 8 つあり、各 crate の所有者は一つである。2026-09-08 から、共通の証明と委員会サービスを QOMM 専用のモジュールから分離した。表には実際のパッケージ名を示す。依存関係は zkfmi-crypto ← zkpi ← defmi ← qomm の順で、循環しない。OCLOB と Aethel も共通部分を使うが、QOMM には依存しない。リポジトリ間の依存先は変更不能な Git の rev（コミット）で固定する。</p>
+<p>リポジトリは 9 つあり、各 crate の所有者は一つである。2026-09-08 から、共通の証明と委員会サービスを QOMM 専用のモジュールから分離した。2026 年 12 月には、全リポジトリ横断の耐量子経路（<code>Umbraind</code> の ML-DSA-65 TLS 強化と VOLE-in-the-Head 証明を含む）と非カストディ EVM ステーブルコインレール（<code>deccp-evm-settlement</code>、<code>StablecoinNettingRouter.sol</code>、<code>aethel-rail-evm-stablecoin</code>）を <code>main</code> へ統合した。依存関係は循環せず、変更不能な Git の rev で固定する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>リポジトリ</th><th>役割</th><th>主な crate（層の名前）</th><th>依存先</th></tr></thead>
 <tbody>
@@ -125,9 +125,10 @@ sequenceDiagram
 <tr><td><a href="https://github.com/zkFMI/qomm">qomm</a></td><td>依頼を見ない RFQ 市場</td><td><code>qomm-law</code>、<code>qomm-proofs</code>、<code>qomm-transport</code>、<code>qomm-demo</code>、<code>qomm-harness</code></td><td>zkfmi-crypto、zkpi、defmi、deccp-core、dekyx-core</td></tr>
 <tr><td><a href="https://github.com/zkFMI/oclob">oclob</a></td><td>注文を見ない板</td><td><code>oclob-core</code>、<code>oclob-edge</code>、<code>oclob-node</code>、<code>oclob-ordering</code>、<code>oclob-mpc</code>、<code>oclob-settlement</code></td><td>zkfmi-crypto、dekyx、zkPI/DeFMI SDK、MP-SPDZ</td></tr>
 <tr><td><a href="https://github.com/zkFMI/dekyx">dekyx</a></td><td>資格のクレデンシャル</td><td><code>dekyx-core</code></td><td>zkfmi-crypto（それ以外はポート経由のみ）</td></tr>
-<tr><td><a href="https://github.com/zkFMI/deccp">deccp</a></td><td>清算の状態機械</td><td><code>deccp-core</code></td><td>zkfmi-crypto（それ以外はポート経由のみ）</td></tr>
-<tr><td><a href="https://github.com/zkFMI/aethel">aethel</a></td><td>債権</td><td><code>aethel-core</code> と、同じ並びの crate 11 個。アダプタ <code>aethel-deccp</code>、<code>aethel-dekyx</code>、<code>aethel-zkpi</code>、<code>aethel-defmi-host</code> を含む</td><td>zkfmi-crypto、zkpi、defmi、dekyx、deccp</td></tr>
-<tr><td><a href="https://github.com/zkFMI/zkfmi-crypto">zkfmi-crypto</a></td><td>共通プリミティブと耐量子化への移行</td><td><code>zkfmi-crypto</code>（単一パッケージ）</td><td>なし</td></tr>
+<tr><td><a href="https://github.com/zkFMI/deccp">deccp</a></td><td>清算の状態機械と EVM ステーブルコイン相殺</td><td><code>deccp-core</code>、<code>deccp-evm-settlement</code>、<code>StablecoinNettingRouter.sol</code></td><td>zkfmi-crypto（core はポート経由のみ。EVM crate はマルチ RPC finality 検証を追加）</td></tr>
+<tr><td><a href="https://github.com/zkFMI/aethel">aethel</a></td><td>債権（14 crate、決済レール 3 系統）</td><td><code>aethel-core</code> と同じ並びの crate 13 個。<code>aethel-rail-attested</code>、<code>aethel-rail-evm-stablecoin</code>、<code>aethel-deccp</code>、<code>aethel-dekyx</code>、<code>aethel-zkpi</code>、<code>aethel-defmi-host</code> を含む</td><td>zkfmi-crypto、zkpi、defmi、dekyx、deccp</td></tr>
+<tr><td><a href="https://github.com/zkFMI/zkfmi-crypto">zkfmi-crypto</a></td><td>共通プリミティブ、ハイブリッド耐量子、VOLE-in-the-Head 証明、耐量子通信路</td><td><code>zkfmi-crypto</code>（単一パッケージ）</td><td>なし</td></tr>
+<tr><td><a href="https://github.com/zkFMI/Umbraind">Umbraind</a></td><td>分散 3PC/7PC MPC ランタイムと耐量子 TLS トランスポート</td><td><code>Umbraind</code>（ML-DSA-65 TLS 検証、SAN/IPv6 強化）</td><td>OpenSSL 3.5+ / PQC プロバイダ</td></tr>
 </tbody></table></div>
 <p><code>zkpi-proofs</code> には決済にも使う閾値証明と quote proof を残し、<code>zkpi-committee</code> には証明サービス、承認、受取人向けの暗号化、状態を永続化する実行処理を残す。規則・方針・状態・流動性の監査と、市場の受付・配置用アダプタは QOMM が持つ。zkPI に残る <code>qomm-</code> という接頭辞は歴史的な名前である。<code>defmi-avalanche-vm</code> パッケージが生成するバイナリは、起動スクリプトに合わせて <code>qomm-avalanche-vm</code> のままである。</p>
 
@@ -173,7 +174,8 @@ flowchart TB
 <p>MPC が計算に使う体（数の集合）は、わざと commitment の群の位数に合わせている。MPC が commitment 群の位数と同じ素数を法として動くので、シェアに対する commitment は線形の式になり、監査人はその式を自分で再計算して確かめられる。この一致のおかげで、監査できるようにする代価は通信量が 2.00× になることだけで済む。同じ一致が、このスタックを格子ではなく離散対数の仮定の上に留めている理由でもある。この引き換えの両面がなぜ同時に成り立つかは、<a href="prior-art.html">先行研究のページ</a>で説明する。</p>
 
 <h2 id="execution">実行環境</h2>
-<p>実際に配置する先は、EVM を使わない専用の Avalanche L1 である。AvalancheGo が外側でコンセンサスを担い、RPCChainVM プロトコル 45 を通して Rust 製の VM を起動する。VM は、資産の登録、口座の開設、事前承認済みの予約、複数の脚を同時に確定する決済を、VM 自身の状態遷移として持つ。受入の経路には Solidity も EVM バイトコードもプリコンパイルも含まれない。</p>
-<p>EVM と Solana を採らなかった理由は、推測ではなく計測の記録として残している。EVM バイトコードで ed25519 のスカラー乗算を 1 回行うと 302,401 gas かかった。Solana のランタイムには曲線演算の syscall はあるが、スカラー体の演算の syscall がない。そのため Groth–Kohlweiss の検証器が行うスカラー体上の多項式評価が、crowd（匿名集合の大きさ）64 で計算量の上限を超える。数値の表は <a href="zkpi.html#where">zkPI のページ</a>にある。</p>
+<p>主となる秘匿台帳の実行先は、EVM を使わない専用の Avalanche L1 である。AvalancheGo が外側でコンセンサスを担い、RPCChainVM プロトコル 45 を通して Rust 製の VM を起動する。VM は、資産の登録、口座の開設、事前承認済みの予約、複数の脚を同時に確定する決済を、VM 自身の状態遷移として持つ。この秘匿台帳の中には Solidity を置かない。</p>
+<p>秘匿ゼロ知識検証に EVM と Solana を採らなかった理由は、推測ではなく計測の記録として残している。EVM バイトコードで ed25519 のスカラー乗算を 1 回行うと 302,401 gas かかった。Solana のランタイムには曲線演算の syscall はあるが、スカラー体の演算の syscall がない。そのため Groth–Kohlweiss の検証器が行うスカラー体上の多項式評価が、crowd（匿名集合の大きさ）64 で計算量の上限を超える。数値の表は <a href="zkpi.html#where">zkPI のページ</a>にある。</p>
+<p>既存のパブリック EVM チェーン（Ethereum、Avalanche C-Chain、Base）上の機関向けステーブルコイン決済には、Phase 1 として選択可能な<strong>非カストディ・Zero-TVL EVM レール</strong>（<code>StablecoinNettingRouter.sol</code>、<code>deccp-evm-settlement</code>、<code>aethel-rail-evm-stablecoin</code>）を追加した。秘匿ネッティング・MPC・耐量子証明はすべてオフチェーンの Rust 側にとどめ、不変ルーターは事前署名済みの純額 Circle USDC/EURC 移転（EIP-3009 <code>v/r/s</code>、EIP-712、または Circle <code>FiatTokenV2_2</code> ERC-1271/Safe）だけを、管理者鍵ゼロかつ <code>routerBalanceAfter == routerBalanceBefore</code> の条件で実行する。詳細は <a href="deccp.html#evm-stablecoin">DeCCP の EVM ステーブルコイン決済</a>を参照。</p>
 
 <div class="next"><a href="index.html">← ドキュメント一覧</a><a href="principles.html">この研究の進め方 →</a></div>

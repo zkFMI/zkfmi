@@ -1,0 +1,41 @@
+---
+title: SDK と操作ツールの使い方
+path: docs/workflow-sdk.html
+section: docs
+description: 要求の内容を確定し、必要な業務承認を集め、送信した後で受理された結果を読む。復旧のために署名済みの要求を保管する。
+---
+<h1>SDK と操作ツールの使い方</h1>
+<p class="lede">要求の内容を確定し、必要な業務承認を集め、送信した後で受理された結果を読む。復旧のために署名済みの要求を保管する。</p>
+<h2 id="prepare">受理済みの版から要求を作る</h2>
+<pre><code>{
+  &quot;request_id&quot;: &quot;net-001&quot;, &quot;case_id&quot;: &quot;cycle-001&quot;,
+  &quot;transition&quot;: &quot;net&quot;, &quot;inputs&quot;: {},
+  &quot;command&quot;: {
+    &quot;kind&quot;: &quot;net&quot;,
+    &quot;obligation_ids&quot;: [&quot;invoice-ab&quot;, &quot;invoice-bc&quot;, &quot;invoice-ca&quot;]
+  }
+}</code></pre>
+<pre><code>zkfmi-workflow prepare &quot;$RPC&quot; deployment.json operation.json request.json
+zkfmi-workflow sign deployment.json request.json a a.key.json approved-a.json
+zkfmi-workflow sign deployment.json approved-a.json b b.key.json approved-ab.json
+zkfmi-workflow sign deployment.json approved-ab.json c c.key.json approved-abc.json
+zkfmi-workflow submit &quot;$RPC&quot; deployment.json approved-abc.json
+zkfmi-workflow query &quot;$RPC&quot; &quot;$DOMAIN&quot; receipt net-001</code></pre>
+<p>作成時に VM の配置ダイジェストと版を読み取る。署名時は要求を編集せず承認を追加する。全署名者が同じ要求ダイジェストを確認する。実際の運用では各社で別々に署名する。CLI は鍵ファイルの権限と登録済みの鍵との一致を検査し、SDK は Signer インターフェースを受け付ける。出力時は既存のファイルを上書きしない。</p>
+<h2 id="rust">Rust SDK を使う</h2>
+<pre><code>use zkpi_defmi_sdk::workflow::{Request, SignedRequest};
+
+// request was prepared against the canonical deployment and revision.
+let mut signed = SignedRequest { request, signatures: Default::default() };
+signed.approve(&amp;deployment, &quot;a&quot;.into(), &amp;company_a_signing_key)?;
+signed.approve(&amp;deployment, &quot;b&quot;.into(), &amp;company_b_signing_key)?;
+signed.approve(&amp;deployment, &quot;c&quot;.into(), &amp;company_c_signing_key)?;
+let params = signed.rpc_params()?;
+// JSON-RPC method: defmivm.issueApplication
+// Read back: defmivm.application {&quot;domain&quot;:&quot;your-domain&quot;,&quot;query&quot;:&quot;receipt&quot;,&quot;id&quot;:&quot;net-001&quot;}</code></pre>
+<p>SDK は <code>Deployment</code>、<code>Request</code>、<code>SignedRequest</code>、<code>Ledger</code>、<code>Obligation</code>、<code>Batch</code>、<code>Receipt</code> を <code>zkpi_defmi_sdk::workflow</code> に公開する。手元での台帳評価は拒否理由の説明に使える。確定の確認には、受理した VM の状態を読み戻す。</p>
+<h2 id="retry">業務操作を変えずに再送する</h2>
+<div class="table-wrap"><table><thead><tr><th>観測した状態</th><th>対応</th></tr></thead><tbody><tr><td>一致する受領証がある</td><td>元の受領証を返す。別の操作を新規に作らない</td></tr><tr><td>送信が時間切れになった</td><td>要求 ID で照会し、未解決なら同じ署名済みの内容を再送する</td></tr><tr><td>業務状態の版が古い</td><td>現在の状態を読み、実行内容を再評価し、新しい要求について承認を集め直す</td></tr><tr><td>同じ ID に異なるダイジェスト</td><td>衝突を拒否する。原本との対応付けを調べる</td></tr><tr><td>配置ダイジェストが異なる</td><td>チェーン、領域名、プログラム、承認者の設定を確認する</td></tr></tbody></table></div>
+<p>現在の業務経路は、一つの業務の版番号で変更を直列化する。同時に承認された操作の衝突を明示できる一方、処理量には制約がある。性能改善のために版の確認を外さない。独立した方針領域の分割や、より細かな並行制御には、それぞれの受入証跡が必要となる。</p>
+<h2 id="readback">読み戻しで確認できること</h2>
+<p>受領証は、要求ダイジェスト、業務の版、案件、状態、結果状態のダイジェストを束縛する。照会には DeFMI の状態ルートも含む。これは設定した RPC 接続先から得る証跡であり、独立して検証する軽量クライアントの確定証明ではない。配置を評価するときは、独立した検証ノード間で受理したルートと結果を比較する。</p>

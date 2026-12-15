@@ -6,7 +6,7 @@ section: docs
 ---
 <h1>DeCCP: decentralized central counterparty</h1>
 <p class="lede">"Central" describes the logical role: obligations are accepted, netted, guaranteed and resolved through one authoritative clearing state. "Decentralized" describes control: material changes require a threshold of independent authorities, and settlement is verified against DeFMI rather than trusted to one operator. The crates do not custody assets and are not, by themselves, a licensed clearing house.</p>
-<p class="src">source: deccp/README.md, defmi/DEFMI.md §4.2 · crate deccp-core (the only workspace member); the Aethel adapter is <code>aethel-deccp</code> in the aethel repository</p>
+<p class="src">source: deccp/README.md, defmi/DEFMI.md §4.2 · crates <code>deccp-core</code> and <code>deccp-evm-settlement</code> + Foundry <code>StablecoinNettingRouter.sol</code>; the Aethel adapter is <code>aethel-deccp</code> in the aethel repository</p>
 
 <h2 id="flow">Clearing flow</h2>
 <pre class="mermaid">
@@ -74,6 +74,14 @@ flowchart TB
     A["aethel-deccp (aethel repo)<br/>optional guarantee adapter"] --> CORE
 </pre>
 <p><code>deccp-core</code> has no dependency on Aethel, DeKYX, zkPI or DeFMI crates. A deployment can replace the credential scheme or the settlement network without weakening DeCCP's internal invariants.</p>
+
+<h2 id="evm-stablecoin">Non-custodial EVM stablecoin settlement</h2>
+<p>Alongside native DeFMI settlement, the <code>deccp-evm-settlement</code> crate and immutable Solidity contract <code>StablecoinNettingRouter.sol</code> settle netted Circle USDC and EURC cycles directly between participants' existing custody vaults (Taurus, Sygnum, Fireblocks, Safe) on Ethereum (<code>eip155:1</code>), Avalanche C-Chain (<code>eip155:43114</code>), Base (<code>eip155:8453</code>), Avalanche Fuji (<code>eip155:43113</code>) and Ethereum Sepolia (<code>eip155:11155111</code>).</p>
+<ul>
+  <li><strong>Zero-TVL immutable router:</strong> zero owner, admin, pause or upgrade keys; enforces <code>routerBalanceAfter == routerBalanceBefore</code> and atomic all-or-nothing revert across three modes: Mode 1 Circle EIP-3009 <code>v/r/s</code> (no prior <code>approve</code>), Mode 2 EIP-712 <code>RouterLegAuth</code> + <code>transferFrom</code>, and Mode 3 Circle <code>FiatTokenV2_2</code> variable-length <code>bytes signature</code> for native ERC-1271/Safe multisigs.</li>
+  <li><strong>Formal 100% offset:</strong> cycles that net to zero outbound transfers settle formally via <code>ZeroTransferOffsetSettlement</code> (hybrid-PQ quorum signatures + PQC conservation proof) without emitting dummy on-chain transactions.</li>
+  <li><strong>Finality and live verification:</strong> parallel multi-RPC M-of-N quorum + 2-epoch <code>finalized</code> verification dual-checks <code>CycleSettled</code> and token <code>Transfer</code> logs. Rust EIP-712 <code>DOMAIN_SEPARATOR()</code> digests match all 7 live official Circle USDC/EURC on-chain contracts byte-for-byte (including Sepolia's <code>name() == "USDC"</code>). Verified end-to-end on live local EVM (Anvil <code>chain_id=43114</code>) and remediated across a 15-point internal security and invariant review; independent third-party audit is required before routing production client funds.</li>
+</ul>
 
 <h2 id="not">What DeCCP does not do</h2>
 <ul>

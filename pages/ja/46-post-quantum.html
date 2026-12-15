@@ -5,8 +5,20 @@ path: docs/post-quantum.html
 section: docs
 ---
 <h1>耐量子化への移行</h1>
-<p class="lede">2026-09-12 時点では、署名・鍵交換のハイブリッド実装と、commitment・証明・決済状態まで対象にする PQC 研究を区別する。新規ネットワーク上で限定した証明と状態更新を実行したが、実用 note と市場全体の PQC 化は未完成である。既存台帳の移行は対象にせず、既存環境を保持する。</p>
-<p class="src"><a href="https://github.com/zkFMI/zkfmi-crypto/blob/9f95ffc0bb3206517ffadb70223f2ebbcad5e908/docs/PQC_PROOF_SWITCH_STATUS.md">証明・新規ネットワークの実装記録</a> · <a href="https://github.com/zkFMI/defmi/blob/606224fc48fec93958c271ef899bdc6c306f1a67/docs/PQC_NOTES_RESEARCH.md">PQC note の実装範囲</a> · 2026-09-12</p>
+<p class="lede">2026-12-15 時点で、ハイブリッド署名・鍵交換、VOLE-in-the-Head ハッシュベース証明、耐量子通信路暗号、非連結コホート Merkle の DeKYX 提示、DeCCP の耐量子保存則証明、および Umbraind の ML-DSA-65 TLS 検証を含む全 9 リポジトリの耐量子経路が <code>main</code> に実装済みである。既存台帳向けの古典 ristretto255 経路も保持しており、本番配備の前には独立第三者の暗号監査が必須である。</p>
+<p class="src">2026-12-15 · <code>zkfmi-crypto</code>（<code>a7b96a4</code>） · <code>dekyx</code>（<code>1989f76</code>） · <code>deccp</code>（<code>d7fc91b</code>） · <code>Umbraind</code>（<code>baa9b71</code>） · 過去記録: <a href="https://github.com/zkFMI/zkfmi-crypto/blob/9f95ffc0bb3206517ffadb70223f2ebbcad5e908/docs/PQC_PROOF_SWITCH_STATUS.md">2026-09-12 証明記録</a> · <a href="https://github.com/zkFMI/defmi/blob/606224fc48fec93958c271ef899bdc6c306f1a67/docs/PQC_NOTES_RESEARCH.md">2026-09-12 note 境界</a></p>
+
+<h2 id="full-pqc-2026-12">更新: 2026-12-13 — 全 9 リポジトリ耐量子実装</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>リポジトリ</th><th>コミット</th><th>実装した耐量子機能</th></tr></thead>
+<tbody>
+<tr><td><code>zkfmi-crypto</code></td><td><code>a7b96a4</code></td><td>VOLE-in-the-Head ハッシュベース証明、耐量子認証付き通信路暗号、分散証明器、ハイブリッド <code>Ed25519+ML-DSA-65</code> と <code>X25519MLKEM768</code></td></tr>
+<tr><td><code>dekyx</code></td><td><code>1989f76</code></td><td>非連結コホート Merkle VOLE-in-the-Head 提示と <code>PqcDeKyxVerifier</code></td></tr>
+<tr><td><code>deccp</code></td><td><code>d7fc91b</code></td><td>正規コンテキストに束縛した耐量子担保カバー・ネッティング保存則証明、および EVM レールのハイブリッド耐量子 <code>ZeroTransferOffsetSettlement</code></td></tr>
+<tr><td><code>zkpi</code> · <code>defmi</code> · <code>qomm</code> · <code>oclob</code></td><td><code>f690488</code> · <code>9fcba78</code> · <code>ddd4ade</code> · <code>f0bd55a</code></td><td>耐量子依存の固定統一、flock 検証付き nullifier ジャーナル、明示的 fail-closed な OCLOB <code>--mode peer|coordinator</code></td></tr>
+<tr><td><code>aethel</code></td><td><code>e671a28</code></td><td>zkFMI レールと <code>aethel-rail-evm-stablecoin</code> にわたるハイブリッド耐量子権限束縛</td></tr>
+<tr><td><code>Umbraind</code></td><td><code>baa9b71</code></td><td>既定 HTTPS ML-DSA-65 検証、厳格な SAN ホスト名/IP 検証、IPv6 角括弧処理と安全なクリーンアップ</td></tr>
+</tbody></table></div>
 
 <h2 id="proof-switch">加法準同型の代わりに、秘密の計算関係を証明する</h2>
 <p>PQC note の方針は、秘密の数量と乱数を SHA-512 で commitment にし、その開封関係と決済の計算を証明することである。ハッシュ自体に加法準同型性はない。説明用に <code>C0 = H(v0 || r0)</code>、<code>C1 = H(v1 || r1)</code>、<code>C2 = H(v2 || r2)</code> と書けば、秘密の入力についてこれらの等式、<code>v0 = v1 + v2</code>、数量の範囲を同時に証明する。実際の形式はドメイン、配備方針、資産、所有権も結び付ける。</p>

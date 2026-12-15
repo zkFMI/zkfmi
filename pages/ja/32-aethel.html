@@ -6,7 +6,7 @@ section: docs
 ---
 <h1>Aethel: プログラム可能な支払ストリームの債権化</h1>
 <p class="lede">支払ストリームそのものが債権になる。Aethel は、貸し手、格付けモデル、保証人、売買の場のどれも固定して作り込まない。提供者は明示された権限（capability）を通じて参加し、自分が責任を負う artifact（署名付きの成果物）に署名する。提供者は、ストリームの支払の意味を変えずに、入れ替えたり組み合わせたりできる。Aethel が記録するのは商業上の意味とライフサイクルである。正本の資産とその決済は DeFMI に残る。</p>
-<p class="src">出典: aethel/README.md · 12 の crate、中心は aethel-core · 研究実装、監査未実施</p>
+<p class="src">出典: aethel/README.md · 14 の crate、中心は aethel-core、決済レール 3 系統 · 研究実装、監査未実施</p>
 
 <h2 id="flow">全体の流れ</h2>
 <pre class="mermaid">
@@ -47,18 +47,24 @@ flowchart LR
 <p>シリーズは、与信判断や保証を受け入れる前に、DeKYX の匿名提示を要求できる。提示は、Aethel のドメイン、行為、未署名の artifact の言明、nonce、期限に厳密に束縛される。したがって、ある判断のために作った証明を、別の判断に使い回すことはできない。Aethel が保存するのは、検証済みの subject line（提示された主体を表す一行）への束縛だけである。保証額は秘匿したままにできる。その場合、Aethel と DeCCP は平文の金額ではなく、commitment（値を隠したまま固定する暗号学的な封印）、状態のダイジェスト、識別子、検証済みの遷移受領証を交換する。</p>
 
 <h2 id="settlement">決済</h2>
-<p>発行や請求で資産が動くときは、ホストが型付きの zkPI を作成し、DeFMI に決済を求める。Aethel が最終状態を変えるのは、ホストが決済の証拠を検証した後だけである。配置によっては、保証を受け入れた時点で DeCCP に留保（hold）を予約できる。その留保を発行時に束縛し、債務が終了した時点で解放するか消費する。</p>
+<p>発行や請求で資産が動くときは、ホストが Aethel の <code>SettlementRail</code> ポート経由で決済を行う。ワークスペースには 3 系統のレールを同梱する。<strong>zkFMI レール</strong>（<code>aethel-defmi-host</code>、<code>aethel-zkpi</code>、<code>aethel-deccp</code>、<code>aethel-dekyx</code>）、<strong>attested レール</strong>（<code>aethel-rail-attested</code>、zkFMI に依存しないオペレーター署名記録）、および<strong>非カストディ EVM ステーブルコインレール</strong>（<code>aethel-rail-evm-stablecoin</code>、<code>StablecoinNettingRouter.sol</code> 経由の Circle USDC/EURC 決済、ハイブリッド Ed25519+ML-DSA-65 権限束縛、2 段階コミット、<code>EvmStablecoinRailSnapshot</code> クラッシュ復旧）である。Aethel が最終状態を変えるのは、レールが決済の証拠を検証した後だけである。</p>
 
 <h2 id="layout">crate 構成</h2>
 <pre><code>crates/
-├── aethel-types/              shared identifiers, digests, time and signature checks
-├── aethel-provider-sdk/       provider capabilities and signed artifacts
-├── aethel-core/               stream, receivable, guarantee and issuance semantics
-├── aethel-tokenization/       supply caps and external-ledger mint/burn intents
-├── aethel-distribution/       circulation admission, venue fills and settlement binding
-├── aethel-obligation-wallet/  bounded pre-authorisation and payment retry queue
-├── aethel-servicing/          payment evidence, delinquency, cure and default evidence
-└── aethel/                    composition boundary and end-to-end tests</code></pre>
+├── aethel-types/                shared identifiers, digests, time and signature checks
+├── aethel-provider-sdk/         provider capabilities and signed artifacts
+├── aethel-core/                 stream, receivable, guarantee and issuance semantics
+├── aethel-tokenization/         supply caps and external-ledger mint/burn intents
+├── aethel-distribution/         circulation admission, venue fills and settlement binding
+├── aethel-obligation-wallet/    bounded pre-authorisation and payment retry queue
+├── aethel-servicing/            payment evidence, delinquency, cure and default evidence
+├── aethel-rail-attested/        operator-signed settlement rail (no zkFMI crate deps)
+├── aethel-rail-evm-stablecoin/  non-custodial Circle USDC/EURC EVM rail + crash recovery
+├── aethel-deccp/                DeCCP guarantee hold / claim adapter
+├── aethel-dekyx/                DeKYX qualification port adapter
+├── aethel-zkpi/                 zkPI instruction adapter
+├── aethel-defmi-host/           zkFMI settlement host composition
+└── aethel/                      composition boundary and end-to-end tests</code></pre>
 <p>正本の一覧は <code>cargo metadata --locked --no-deps</code> の出力である。構成図は、その crate が出荷済みであることの証拠にはならない。</p>
 
 <h2 id="limits">現在の限界</h2>

@@ -1,0 +1,35 @@
+---
+title: Build an application with zkFMI
+path: docs/build-applications.html
+section: docs
+description: Define who can change which rights, obligations and balances. Run the workflow on its own ledger, connect existing business systems, and add asset settlement when the required rails are available.
+---
+<h1>Build an application with zkFMI</h1>
+<p class="lede">Define who can change which rights, obligations and balances. Run the workflow on its own ledger, connect existing business systems, and add asset settlement when the required rails are available.</p>
+<h2 id="choose">Choose the first boundary</h2>
+<div class="table-wrap"><table><thead><tr><th>Use</th><th>Canonical state in zkFMI</th><th>External system</th></tr></thead><tbody><tr><td>Department budgets</td><td>Available, reserved and consumed allocation</td><td>ERP holds journals and accounting policy</td></tr><tr><td>Intercompany clearing</td><td>Agreed obligations, assignment to a clearing cycle, net positions and confirmation status</td><td>ERP holds invoice originals; the bank holds actual cash movements</td></tr><tr><td>Token settlement</td><td>Authorization, reservation and the configured settlement state</td><td>Asset issuer, custodian and the connected chain</td></tr><tr><td>National or cross-jurisdiction infrastructure</td><td>Common instruction and verification interfaces, with each domain owning its policy and state</td><td>Payment systems, securities registries and supervisory authorities</td></tr></tbody></table></div>
+<p>Begin with <a href="group-netting.html">the intercompany netting walkthrough</a>. Read <a href="token-rails.html">the token-connected target</a> and <a href="jurisdictions.html">the national and jurisdictional target</a> as architecture designs, not existing integrations.</p>
+<h2 id="layers">How the pieces fit</h2>
+<pre class="mermaid" data-natural-size>
+flowchart TD
+  A["Business rules / approved invoices"] --> B["DSL<br/>check states, units and approval roles"]
+  B --> C["SDK<br/>bind the request and collect signatures"]
+  C --> D["DeFMI VM<br/>verify and apply the transition"]
+  D --> E["AvalancheGo<br/>agree and persist canonical state"]
+  E --> F["SDK / outbox<br/>export net payment instructions"]
+  F --> G["Bank / ERP connector<br/>perform external operation"]
+  G --> H["SDK<br/>submit matching result evidence"]
+  H --> D
+  classDef definition fill:#e8f1ff,color:#173354,stroke:#668bc2
+  classDef execution fill:#e3f5ef,color:#184333,stroke:#6b9f8b
+  class B,C,F,H definition
+  class D,E execution
+</pre>
+<p class="muted">Wide diagrams scroll horizontally on narrow screens.</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Responsibility</th><th>Do not infer</th></tr></thead><tbody><tr><td>DSL</td><td>Phases, permitted actions, units, bounds and approval roles</td><td>A declaration alone does not install a private circuit</td></tr><tr><td>SDK</td><td>Bind the exact request to the deployment; collect approvals; compare canonical receipts</td><td>A valid signature does not prove an invoice or bank report is true</td></tr><tr><td>VM</td><td>Apply allowed transitions atomically and persist accepted application state</td><td>Internal finality does not settle an external bank payment</td></tr><tr><td>MPC / ZK</td><td>Existing private execution and note-settlement paths have their own verifiers and trust boundaries</td><td>The visible-state workflow host does not use these paths automatically</td></tr></tbody></table></div>
+<h2 id="profiles">Select an implemented privacy boundary</h2>
+<p>The new workflow definition uses <code>validator_visible</code>: validators and authorized RPC readers can see parties and amounts. Deploy it only where that disclosure is intended. Secret workflow definitions are rejected by this backend. Existing QOMM/OCLOB and confidential-note paths retain their own MPC and proof requirements.</p>
+<p>For hidden intercompany invoices, the next implementation is a private claim relation and distributed netting backend bound to the same application identity. Signing a plaintext calculation is not that implementation. See <a href="workflow-capabilities.html">the capability and gap matrix</a>.</p>
+<h2 id="ownership">Keep one owner for each state</h2>
+<p>For a sidechain-like deployment, give the business its own participant set, application state and operating policy. Agree which instructions and evidence cross into the ERP, banking or asset network, and who recognizes finality at each boundary. An external asset connection can be added after the business ledger is useful on its own.</p>
+<p>Use an application instance per agreed policy boundary. An ERP adapter may import an approved claim and later consume a confirmed result; it must not independently rewrite zkFMI’s clearing assignment. Likewise, a workflow must not rewrite a bank balance. A single administrator with no cross-party approval or confidentiality problem may be better served by an ordinary database.</p>

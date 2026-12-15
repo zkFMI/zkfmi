@@ -1,0 +1,17 @@
+---
+title: Capabilities and integration status
+path: docs/workflow-capabilities.html
+section: docs
+description: Distinguish implemented source paths, observed external results and acceptance using authorized operating accounts.
+---
+<h1>Capabilities and integration status</h1>
+<p class="lede">Distinguish implemented source paths, observed external results and acceptance using authorized operating accounts.</p>
+<h2 id="matrix">Current status</h2><div class="table-wrap"><table><thead><tr><th>Area</th><th>Implemented path</th><th>Remaining work or acceptance</th></tr></thead><tbody>
+<tr><td>Definition and netting</td><td>Standard VM configuration, entity consent, claim registration, single-unit netting, dispatch and closure</td><td>End-to-end real ERP and authorized company data</td></tr>
+<tr><td>Crypto and updates</td><td>Canonical crypto policy, hybrid approvals, key revocation/rotation, version updates and explicit balance-preserving migration</td><td>Independent company custody and recovery operations</td></tr>
+<tr><td>USDC / EURC and BENJI</td><td>Immutable Zero-TVL <code>StablecoinNettingRouter.sol</code> + <code>deccp-evm-settlement</code> + <code>aethel-rail-evm-stablecoin</code> (EIP-3009, EIP-712, ERC-1271/Safe, 100% offset, 7 live Circle <code>DOMAIN_SEPARATOR()</code> matches, live Anvil E2E) plus Avalanche USDC/BENJI contract discovery and preflight</td><td>Independent third-party smart-contract audit before production capital; funded public testnet run (<code>CIRCLE_API_KEY</code> or funded deployer key); BENJI issuer eligibility and atomic USDC–BENJI DvP</td></tr>
+<tr><td>External observation</td><td>Mainnet USDC/BENJI contract discovery and read-only matching of an existing USDC Transfer receipt</td><td>These observations do not establish a zkFMI-originated payment or BENJI transfer</td></tr>
+<tr><td>Lifecycle</td><td>Unassigned disputes/cancellation, closed-batch archive and retained claim/payment replay protection</td><td>Transaction replacement, actual refunds, automated monitoring and organizational archive/recovery procedures</td></tr>
+<tr><td>Private netting</td><td>Existing MPC/ZK components</td><td>Generic hidden-invoice relation and operational proof path are not integrated. Research proofs are not production support</td></tr>
+<tr><td>DvP and jurisdictions</td><td>Existing reservations, financial notes, cross-domain primitives and target designs</td><td>Atomic release of actual external assets, issuer integration, credentials/revocation/finality and supervisory federation</td></tr>
+</tbody></table></div><h2 id="priorities">Accept the actual path</h2><p>The separate VM and synthetic bank-file substitute have been removed. Verify the operating standard VM, SDK, external service and persisted state. Source implementation, development checks, mainnet RPC reads and authorized-account completion are different milestones. Signatures or individual transfers cannot substitute for unfinished private netting or atomic settlement.</p>

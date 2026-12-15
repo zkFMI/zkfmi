@@ -65,6 +65,16 @@ NAV_DOCS = [
         ("Aethel — receivables", "Aethel — 債権化", "docs/aethel.html"),
         ("Applications beyond venues", "市場以外の業務システム", "docs/use-cases.html"),
     ]),
+    ("Build with zkFMI", "zkFMI で業務を作る", [
+        ("Application guide", "業務の構築ガイド", "docs/build-applications.html"),
+        ("Intercompany netting", "グループ会社間の相殺", "docs/group-netting.html"),
+        ("Workflow DSL", "業務 DSL", "docs/workflow-dsl.html"),
+        ("SDK and commands", "SDK と操作コマンド", "docs/workflow-sdk.html"),
+        ("Connectors and recovery", "接続・照合・復旧", "docs/workflow-operations.html"),
+        ("Token-connected target", "トークン接続の理想構成", "docs/token-rails.html"),
+        ("Nations and jurisdictions", "国家・法域の理想構成", "docs/jurisdictions.html"),
+        ("Capabilities and gaps", "機能と不足", "docs/workflow-capabilities.html"),
+    ]),
     ("Deep dives (RFQ venue)", "深掘り（見積市場）", [
         ("Binding computed to committed", "計算結果を commitment に束縛する", "docs/binding.html"),
         ("Audit machinery", "監査の仕組み", "docs/audit.html"),
@@ -84,15 +94,16 @@ NAV_DOCS = [
 ]
 
 REPOS = [
-    ("defmi", "606224f", "2026-09-12"),
-    ("zkpi", "fc95790", "2026-09-12"),
-    ("qomm", "857279d", "2026-09-12"),
-    ("oclob", "df0a742", "2026-09-12"),
-    ("dekyx", "9518393", "2026-09-12"),
-    ("deccp", "c64c16c", "2026-09-12"),
-    ("aethel", "e7b14c9", "2026-09-12"),
-    ("zkfmi-crypto", "9f95ffc", "2026-09-12"),
-    ("zkfmi", "site", "2026-09-12"),
+    ("defmi", "9fcba78", "2026-12-10"),
+    ("zkpi", "f690488", "2026-12-12"),
+    ("qomm", "ddd4ade", "2026-12-12"),
+    ("oclob", "f0bd55a", "2026-12-13"),
+    ("dekyx", "1989f76", "2026-12-12"),
+    ("deccp", "d7fc91b", "2026-12-13"),
+    ("aethel", "e671a28", "2026-12-13"),
+    ("zkfmi-crypto", "a7b96a4", "2026-12-12"),
+    ("Umbraind", "baa9b71", "2026-12-13"),
+    ("zkfmi", "site", "2026-12-15"),
 ]
 
 UI = {
@@ -296,12 +307,12 @@ def expand_charts(body, chart_map):
 
 def search_entries(meta, body, out_path):
     """One entry per h2 section plus one for the page. `u` is relative to the site root."""
-    entries = [{"t": meta["title"], "h": "", "u": out_path, "x": strip_tags(re.sub(r'<h2.*', '', body, flags=re.S))[:1500]}]
+    entries = [{"t": meta["title"], "h": "", "u": out_path, "x": htmlmod.unescape(strip_tags(re.sub(r'<h2.*', '', body, flags=re.S)))[:1500]}]
     parts = re.split(r'(<h2 id="[^"]+">.*?</h2>)', body)
     for i in range(1, len(parts), 2):
         m = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', parts[i])
-        text = strip_tags(parts[i + 1] if i + 1 < len(parts) else "")
-        entries.append({"t": meta["title"], "h": strip_tags(m.group(2)), "u": f"{out_path}#{m.group(1)}", "x": text[:3000]})
+        text = htmlmod.unescape(strip_tags(parts[i + 1] if i + 1 < len(parts) else ""))
+        entries.append({"t": meta["title"], "h": htmlmod.unescape(strip_tags(m.group(2))), "u": f"{out_path}#{m.group(1)}", "x": text[:3000]})
     return entries
 
 def url_for(out_path):

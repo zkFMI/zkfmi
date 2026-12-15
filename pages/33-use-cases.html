@@ -5,16 +5,11 @@ path: docs/use-cases.html
 section: docs
 ---
 <h1>Applications beyond venues</h1>
-<p class="lede">QOMM is one instruction source: a venue that decides a price and issues an instruction. Any other business system that decides who may move what, under which conditions, can put that decision on a zkPI and let DeFMI settle it without reading the inputs. No secret quoting, no MPC pricing, no maker and taker required.</p>
+<p class="lede">zkFMI is a common execution and verification foundation for internal budgets, intercompany obligations, asset settlement and national or cross-jurisdiction infrastructure. External cash and securities rails depend on the application. QOMM and OCLOB are examples built on the foundation.</p>
+<h2 id="build">Practical guides</h2><p>Start with <a href="build-applications.html">the application guide</a>, then <a href="group-netting.html">intercompany netting</a>, <a href="workflow-dsl.html">the DSL</a>, <a href="workflow-sdk.html">the SDK</a> and <a href="workflow-operations.html">connectors and recovery</a>. The <a href="token-rails.html">token-connected target</a> and <a href="jurisdictions.html">national and jurisdictional target</a> explicitly distinguish their current implementation boundaries.</p>
 <p class="src">source: defmi/doc/ja/DEFMI_ZKPI_USE_CASES.md (survey dated 2026-08-30)</p>
 
-<h2 id="when">When the shape fits</h2>
-<p>Three conditions together make a business a fit.</p>
-<ol>
-  <li>Before settlement, eligibility, limits, collateral or contract terms must be checked.</li>
-  <li>The personal data, holdings, amounts or internal decisions used in that check must not be shown to every settlement participant.</li>
-  <li>Once conditions are met, neither leg may execute alone and no instruction may be used twice.</li>
-</ol>
+<h2 id="when">Conditions to define</h2><p>Define authority, canonical state, replay protection and required confidentiality. Add atomicity of both legs when the application requires DvP. The following diagram and list show financial-institution examples with asset settlement.</p>
 <pre class="mermaid">
 flowchart LR
     F["fund administrator<br/>eligibility and units"]
@@ -29,7 +24,7 @@ flowchart LR
     D --> A["cash, deposits, securities, units, collateral<br/>two rights updated together"]
 </pre>
 
-<h2 id="ranked">Ranked</h2>
+<h2 id="ranked">Examples with asset settlement</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>use</th><th>who issues the zkPI</th><th>nearest prior art</th><th>the difference to test</th></tr></thead>
 <tbody>
@@ -43,7 +38,7 @@ flowchart LR
 <tr><td>8</td><td>Environmental and commodity certificates: issue and retire</td><td>registry operator</td><td>carbon registries</td><td>retirement as a one-time nullifier; holder hidden</td></tr>
 <tr><td>9</td><td>Insurance claims and benefit payouts</td><td>insurer and adjudicator</td><td>parametric insurance</td><td>claim conditions proved, claimant data withheld</td></tr>
 </tbody></table></div>
-<p>The first is the most practical product: two things move together, which is DeFMI's DvP unchanged, with few roles. The second is the strongest research topic: coverage proofs over a secret portfolio. The third is the largest long-term business.</p>
+<p>This list is not a market ranking or implementation priority. The first reference workflow is intercompany netting, extended according to the required external rails and confidentiality boundary.</p>
 
 <h2 id="cross">Two cross-border scenarios that must not be confused</h2>
 <ul>

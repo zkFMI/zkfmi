@@ -1,0 +1,26 @@
+---
+title: 業務 DSL リファレンス
+path: docs/workflow-dsl.html
+section: docs
+description: 状態、単位、権限、相殺操作を検査する決定的な定義形式。既存の価格ルール言語は、従来の実行経路で引き続き利用できる。
+---
+<h1>業務 DSL リファレンス</h1>
+<p class="lede">状態、単位、権限、相殺操作を検査する決定的な定義形式。既存の価格ルール言語は、従来の実行経路で引き続き利用できる。</p>
+<h2 id="compile">コンパイルして確認する</h2>
+<pre><code>cargo run --manifest-path zkpi/rust/Cargo.toml -p zkfmi-dsl -- check defmi/examples/group-netting/workflow.json
+cargo run --manifest-path zkpi/rust/Cargo.toml -p zkfmi-dsl -- compile defmi/examples/group-netting/workflow.json &gt; checked.json
+cargo run --manifest-path zkpi/rust/Cargo.toml -p zkfmi-dsl -- graph defmi/examples/group-netting/workflow.json &gt; workflow.mmd</code></pre>
+<p>JSON を正規化して検査した後、版を含むダイジェストを導出する。処理図も同じ定義から生成する。その結果を専用の業務 VM ホストに設定する。この版は任意の Rust ソース、新しい暗号証明方式、秘密の MPC 回路を生成するものではない。</p>
+<h2 id="fields">定義の主要フィールド</h2>
+<div class="table-wrap"><table><thead><tr><th>フィールド</th><th>意味</th></tr></thead><tbody><tr><td>format / application / version</td><td>形式、業務識別子、規則の版</td></tr><tr><td>visibility</td><td>validator_visible を実装。未対応の秘匿方式は拒否する</td></tr><tr><td>initial_phase / phases</td><td>初期状態と到達可能な状態。初期状態への逆戻りは禁止する</td></tr><tr><td>roles</td><td>役割ごとに必要な異なる署名鍵の数。SDK が当事者の承認も確認する</td></tr><tr><td>resources</td><td>単位を持つ値。共有または案件ごとの値とし、案件ごとの初期値はゼロ</td></tr><tr><td>transitions</td><td>前後の状態、役割、範囲を持つ入力、総量を保存する移動、または相殺操作</td></tr></tbody></table></div>
+<h2 id="clearing">相殺の操作</h2>
+<pre><code>&quot;net&quot;: {
+  &quot;from&quot;: &quot;new&quot;, &quot;to&quot;: &quot;netted&quot;,
+  &quot;roles&quot;: [&quot;treasury&quot;], &quot;inputs&quot;: {}, &quot;moves&quot;: [],
+  &quot;clearing&quot;: {&quot;kind&quot;: &quot;net_obligations&quot;, &quot;unit&quot;: &quot;jpy&quot;}
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>強制する動作</th></tr></thead><tbody><tr><td>record_obligation</td><td>正の金額、異なる既知の当事者、原本ダイジェスト、請求の重複防止、両当事者の承認</td></tr><tr><td>net_obligations</td><td>同じ単位、未割当の債務、全当事者の承認、差引残高を保存する決定的な計算</td></tr><tr><td>dispatch_payments</td><td>設定した経路と、差額支払に対する債務者の承認</td></tr><tr><td>record_payment_result</td><td>支払 ID、当事者、単位、金額、経路の一致。設定したアダプタ役割による承認</td></tr><tr><td>close_batch</td><td>すべての支払で成功結果を確認。再度の完了処理は拒否</td></tr></tbody></table></div>
+<h2 id="bounds">上限と拒否する条件</h2>
+<p>定義は 1 MiB、64 状態、64 資源、32 役割、128 遷移を上限とする。一つの遷移の入力は最大 32 個、移動は最大 64 個となる。相殺バッチには 1–1,000 件の債務を含める。金額入力は最小単位の符号なし整数とし、上限は 9,007,199,254,740,991 とする。各計算で桁あふれと不足を検査する。</p>
+<p>未知のフィールド、JSON の重複キー、未知の役割、到達できない状態、単位の異なる移動、未対応の秘匿方式はエラーとなる。相殺操作に資源移動や別の外部操作を混在させられない。現在のホストは、資源用の外部アダプタが未実装であるため、その操作を拒否する。</p>
+<h2 id="change">方針・鍵・状態を更新する</h2><p>設定変更は旧配置ダイジェストと正本の状態ルートに束縛したガバナンス承認で実行する。鍵の更新は旧鍵・新鍵の相互署名、世代、用途、主体を検証し、失効した鍵の業務承認は拒否する。プログラム変更には上位の版が必要となる。</p><p>明示的な <code>migration</code> は旧資源名と状態名を新しい名前へ対応付ける。単位、共有・案件の区分、初期総量を変更できず、保存済みの残高も検証する。新しい資源はゼロから始める。移行内容も承認ダイジェストに含まれる。</p><p><code>control_obligation</code> は未割当債権の紛争・取消、<code>bind_token_transaction</code> は支払者による送金ハッシュの固定、<code>archive_batch</code> は完了済み内容の保管を実行する。各操作は同じSDK・VMの正本経路を通る。</p>

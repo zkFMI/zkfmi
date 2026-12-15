@@ -1,0 +1,31 @@
+---
+title: Intercompany claims and netting
+path: docs/group-netting.html
+section: docs
+description: Register claims agreed by the affected companies, net in one unit, and manage residual payment instructions and external outcomes in the standard DeFMI VM.
+---
+<h1>Intercompany claims and netting</h1>
+<p class="lede">Register claims agreed by the affected companies, net in one unit, and manage residual payment instructions and external outcomes in the standard DeFMI VM.</p>
+<h2 id="scope">A workflow that works without tokens</h2><p>Each ERP retains the source invoice and acceptance evidence. Both parties approve the debtor, creditor, unit, amount and document digest. The ledger rejects duplicate source claims and double assignment, preserving each company's net position. Recording or netting a claim does not by itself establish an external asset transfer or legal discharge.</p>
+<h2 id="flow">Processing stages and technologies</h2>
+<pre class="mermaid" data-natural-size>
+flowchart TD
+ A["Company ERP / invoice evidence"] --> B["SDK / company signing keys<br/>both-party consent"]
+ B --> C["DSL<br/>roles, phases and units"]
+ C --> D["Standard DeFMI VM + AvalancheGo<br/>registration, netting and canonical state"]
+ D --> E["Residual payment instructions"]
+ E --> F["External banking / accounting"]
+ E --> G["Avalanche C-Chain<br/>actual USDC / BENJI contracts"]
+ F --> H["Read and reconcile outcomes"]
+ G --> H
+ H --> I["Approved results in DeFMI<br/>completion, archive and audit"]
+</pre>
+<p>Amounts in this workflow are visible to validators. A generic private-invoice MPC/ZK netting relation is not integrated into this path. Existing financial proof components and signatures are not substitutes for that missing relation.</p>
+<h2 id="run">Use the standard VM</h2><p>Enroll the definition, company key records, roles, entity quorums and crypto policy in the operating L1's canonical state. Configuration updates require native governance approval. There is no separate workflow VM or startup-file replacement.</p>
+<pre><code>zkfmi-workflow check deployment.json
+zkfmi-workflow configure &quot;$RPC&quot; approved-configuration.json
+zkfmi-workflow query &quot;$RPC&quot; &quot;$DOMAIN&quot; configuration
+zkfmi-workflow query &quot;$RPC&quot; &quot;$DOMAIN&quot; summary</code></pre>
+<p><code>examples/group-netting/workflow.json</code> defines the business transitions. Operating parties, keys, units and rails are deployment approval inputs. Follow the <a href="workflow-sdk.html">SDK cookbook</a> to prepare and sign requests.</p>
+<h2 id="amounts">Read the residual position</h2><p>For the arithmetic example A→B 100,000 JPY, B→C 80,000 JPY and C→A 60,000 JPY, A pays 40,000 JPY, while B and C receive 20,000 JPY each. Gross obligations are 240,000 JPY and net instructions total 40,000 JPY. This is an arithmetic illustration, not a measured customer saving.</p>
+<h2 id="exceptions">Disputes, cancellation and completion</h2><p>Unassigned claims can be disputed or cancelled with both-party and configured role approval. Disputed and cancelled claims cannot be netted; cancellation is terminal. Assigned claims cannot be rewritten. Partial external completion keeps the batch open. Real refunds and reverse trades cannot be replaced with toggling a success flag.</p><p>Closed batches can be archived against an approved snapshot digest. Canonical tombstones retain case identities, source-document identities and payment-reference replay protection. Continue to <a href="workflow-operations.html">operations</a> or <a href="token-rails.html">connected-token designs</a>.</p>

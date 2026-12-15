@@ -6,7 +6,7 @@ section: docs
 ---
 <h1>DeCCP: 分散型清算機関</h1>
 <p class="lede">名前の「Central（中央）」は論理上の役割を指す。債務の受入、ネッティング、保証、処理は、すべて一つの正式な清算状態を通して行う。「Decentralized（分散）」は統制の仕組みを指す。重要な変更には、独立した権限者のうち閾値以上の承認が要る。決済は一人の運営者を信じるのではなく、DeFMI に照らして検証する。これらの crate は資産を預からない。crate だけで認可を受けた清算機関になるわけでもない。</p>
-<p class="src">出典: deccp/README.md、defmi/DEFMI.md §4.2 · crate: deccp-core（ワークスペースの唯一のメンバー）。Aethel 向けアダプタは aethel リポジトリ側の <code>aethel-deccp</code></p>
+<p class="src">出典: deccp/README.md、defmi/DEFMI.md §4.2 · crate: <code>deccp-core</code> と <code>deccp-evm-settlement</code> + Foundry の <code>StablecoinNettingRouter.sol</code>。Aethel 向けアダプタは aethel リポジトリ側の <code>aethel-deccp</code></p>
 
 <h2 id="flow">清算の流れ</h2>
 <pre class="mermaid">
@@ -74,6 +74,14 @@ flowchart TB
     A["aethel-deccp（aethel リポジトリ）<br/>任意の保証アダプタ"] --> CORE
 </pre>
 <p><code>deccp-core</code> は Aethel、DeKYX、zkPI、DeFMI のどの crate にも依存しない。配置側は、クレデンシャル方式や決済ネットワークを置き換えても、DeCCP 内部の不変条件を弱めずに済む。</p>
+
+<h2 id="evm-stablecoin">非カストディ型 EVM ステーブルコイン決済</h2>
+<p>ネイティブの DeFMI 決済に加え、<code>deccp-evm-settlement</code> crate と不変 Solidity コントラクト <code>StablecoinNettingRouter.sol</code> により、ネッティング済みの Circle USDC/EURC サイクルを参加者既存のカストディ Vault（Taurus、Sygnum、Fireblocks、Safe）間で直接決済できる。対象ネットワークは Ethereum（<code>eip155:1</code>）、Avalanche C-Chain（<code>eip155:43114</code>）、Base（<code>eip155:8453</code>）、Avalanche Fuji（<code>eip155:43113</code>）、Ethereum Sepolia（<code>eip155:11155111</code>）である。</p>
+<ul>
+  <li><strong>Zero-TVL 不変ルーター:</strong> オーナー・管理者・停止・アップグレード鍵を一切持たず、<code>routerBalanceAfter == routerBalanceBefore</code> と全件同時確定／全件ロールバックを強制する。署名方式は Mode 1 の Circle EIP-3009 <code>v/r/s</code>（事前 <code>approve</code> 不要）、Mode 2 の EIP-712 <code>RouterLegAuth</code> + <code>transferFrom</code>、Mode 3 の Circle <code>FiatTokenV2_2</code> 可変長 <code>bytes signature</code>（ERC-1271/Safe マルチシグ対応）の 3 系統を備える。</li>
+  <li><strong>完全相殺（100% 相殺）の正式確定:</strong> 純額送金が 0 件になるサイクルは、ダミーのオンチェーン送金を出さず、<code>ZeroTransferOffsetSettlement</code>（ハイブリッド耐量子定足数署名＋耐量子保存則証明）で正式に確定する。</li>
+  <li><strong>finality 検証と実測:</strong> 並列マルチ RPC の M-of-N 定足数と 2-epoch <code>finalized</code> 検証により、<code>CycleSettled</code> とトークン <code>Transfer</code> ログを二重照合する。Rust 側の EIP-712 <code>DOMAIN_SEPARATOR()</code> は Circle 公式 7 コントラクトのオンチェーン値（Sepolia の <code>name() == "USDC"</code> を含む）とバイト単位で完全一致を確認済み。ライブのローカル EVM（Anvil <code>chain_id=43114</code>）で通し検証し、15 項目の内部セキュリティ・不変条件レビューを全件修正した。本番資金を流す前には独立第三者監査が必須である。</li>
+</ul>
 
 <h2 id="not">DeCCP がしないこと</h2>
 <ul>

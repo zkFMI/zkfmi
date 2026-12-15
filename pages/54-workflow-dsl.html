@@ -1,0 +1,26 @@
+---
+title: Workflow DSL reference
+path: docs/workflow-dsl.html
+section: docs
+description: A checked, deterministic definition for phases, units, authorization and clearing actions. The existing pricing-rule language remains available for its original execution path.
+---
+<h1>Workflow DSL reference</h1>
+<p class="lede">A checked, deterministic definition for phases, units, authorization and clearing actions. The existing pricing-rule language remains available for its original execution path.</p>
+<h2 id="compile">Compile and inspect</h2>
+<pre><code>cargo run --manifest-path zkpi/rust/Cargo.toml -p zkfmi-dsl -- check defmi/examples/group-netting/workflow.json
+cargo run --manifest-path zkpi/rust/Cargo.toml -p zkfmi-dsl -- compile defmi/examples/group-netting/workflow.json &gt; checked.json
+cargo run --manifest-path zkpi/rust/Cargo.toml -p zkfmi-dsl -- graph defmi/examples/group-netting/workflow.json &gt; workflow.mmd</code></pre>
+<p>Compilation normalizes the JSON and checks it before deriving a versioned digest. The graph is derived from the same definition. The result is enrolled in the standard DeFMI VM; this version does not generate arbitrary Rust source, a new cryptographic proof system or a private MPC circuit.</p>
+<h2 id="fields">Top-level contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td>format / application / version</td><td>Wire contract, application identity and rule version</td></tr><tr><td>visibility</td><td>validator_visible is implemented; unsupported privacy modes fail closed</td></tr><tr><td>initial_phase / phases</td><td>Initial state and reachable states; returning to the initial phase is forbidden</td></tr><tr><td>roles</td><td>Required distinct signing keys per role; entity consent is additionally checked by the SDK</td></tr><tr><td>resources</td><td>Named units with shared or case scope; case resources start at zero</td></tr><tr><td>transitions</td><td>Source/target phase, roles, bounded inputs, balanced moves or a clearing action</td></tr></tbody></table></div>
+<h2 id="clearing">Clearing actions</h2>
+<pre><code>&quot;net&quot;: {
+  &quot;from&quot;: &quot;new&quot;, &quot;to&quot;: &quot;netted&quot;,
+  &quot;roles&quot;: [&quot;treasury&quot;], &quot;inputs&quot;: {}, &quot;moves&quot;: [],
+  &quot;clearing&quot;: {&quot;kind&quot;: &quot;net_obligations&quot;, &quot;unit&quot;: &quot;jpy&quot;}
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>Enforced behavior</th></tr></thead><tbody><tr><td>record_obligation</td><td>Positive amount, known distinct parties, source digest, unique claim and both-party consent</td></tr><tr><td>net_obligations</td><td>One unit, unassigned obligations, all-party consent and deterministic conserved net positions</td></tr><tr><td>dispatch_payments</td><td>Configured channel and debtor approval for the actual net amount</td></tr><tr><td>record_payment_result</td><td>Matching payment ID, parties, unit, amount and channel; configured adapter-role approval</td></tr><tr><td>close_batch</td><td>Every payment confirmed successful; repeated close rejected</td></tr></tbody></table></div>
+<h2 id="bounds">Bounds and rejection behavior</h2>
+<p>Definitions are bounded to 1 MiB, 64 phases, 64 resources, 32 roles and 128 transitions. Each transition has at most 32 inputs and 64 moves. A netting batch contains 1–1,000 obligations. Amount inputs are unsigned integer minor units up to 9,007,199,254,740,991. Every arithmetic operation checks overflow and underflow.</p>
+<p>Unknown fields, duplicate JSON members, unknown roles, unreachable phases, mixed-unit moves and unsupported privacy modes are errors. A clearing action cannot be mixed with resource moves or a second external action. The current host rejects resource-external actions because that adapter is not installed.</p>
+<h2 id="change">Update policy, keys and state</h2><p>Configuration changes require native governance approval bound to the previous deployment digest and canonical parent root. Key rotation verifies old/new cross-signatures, generation, purpose and identity. Revoked business keys cannot approve requests. Program changes require a higher version.</p><p>An explicit <code>migration</code> maps old resource and phase names to new names. Units, scope and initial supply cannot change; stored balances remain validated. New resources start at zero. The migration is included in the approved configuration digest.</p><p><code>control_obligation</code> manages unassigned disputes/cancellation, <code>bind_token_transaction</code> fixes the payer-approved transaction hash, and <code>archive_batch</code> archives closed contents. All run through the same SDK and canonical VM path.</p>

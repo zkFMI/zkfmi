@@ -6,7 +6,7 @@ section: docs
 ---
 <h1>今後の計画</h1>
 <p class="lede">現状文書、用途調査、ポジションペーパーの未解決の問いから項目を集め、順に並べた。日付は書いていない。約束した日付が一つもないからである。項目は、いつ起きうるかではなく、何に依存するかで分けた。</p>
-<div class="note">更新: 2026-09-12。非 PQC の note は現在 Triptych 系の所属証明と加法準同型 commitment を使う。資産 ID 秘匿の native 経路を実行し、新規ネットワークのハッシュ・符号ベースの PQC 証明研究も進めている。実用 PQC note と全市場経路の完成は別の未解決課題である。以下の過去の測定は元の方式と環境に属する。 <a href="defmi.html#confidential-assets">note の実行証跡</a> · <a href="post-quantum.html#proof-switch">PQC の現在地</a></div>
+<div class="note">更新: 2026-12-15。耐量子経路（VOLE-in-the-Head ハッシュベース証明、耐量子通信路、非連結コホート Merkle の DeKYX 提示、DeCCP の耐量子保存則証明、Umbraind の ML-DSA-65 TLS）と、Phase 1 の非カストディ・Zero-TVL EVM ステーブルコイン相殺レール（<code>StablecoinNettingRouter.sol</code>、<code>deccp-evm-settlement</code>、<code>aethel-rail-evm-stablecoin</code>）を全 9 リポジトリの <code>main</code> に実装した。本番資金を扱う前には独立第三者監査が必須である。<a href="post-quantum.html">耐量子実装の現状</a> · <a href="deccp.html#evm-stablecoin">EVM ステーブルコインレール</a></div>
 
 <h2 id="done">完了し、受入済みのもの</h2>
 <ul class="timeline">
@@ -15,7 +15,8 @@ section: docs
   <li class="done"><h4>OCLOB から L1 への分散経路、ホスト 1 台</h4><p>参加者側での注文の分割、7 コンテナへの暗号化した直接配送、5-of-7 の到着証明書、MPC による照合、メイカー予約とテイカー予約、再起動とリプレイの検査を含む DvP。</p></li>
   <li class="done"><h4>束縛と説明責任の仕組み</h4><p>MPC の体を commitment の群の位数に合わせた構成（matched field）、通信量は 2.00×。参加者ごとの健全な入力検査。誤った share の位置を特定するデコーダをエンジンに組み込んだ。n=9 での頑健な復元を 2 台の計算機で計測した。</p></li>
   <li class="done"><h4>記録に残る 2 回のレビュー</h4><p>健全性の指摘は修正して文書化した。撤回した主張は一覧にした。外れた予測もそのまま残した。</p></li>
-  <li class="done"><h4>耐量子化の統合を main に載せる</h4><p>8 リポジトリすべてで、Ed25519 + ML-DSA-65 のハイブリッド署名と X25519 + ML-KEM-768 の鍵交換を入れた。これが 2026-09-06 に単一ホストのネイティブ受入を通過した。2026-09-07 には零関係の開封証明（値の部分が 0 であることの証明）の修正を取り込んで、再び通過した。同日、スタック側の crate を zkPI へ移して DeFMI ⇄ QOMM の循環依存を断った。各リポジトリは不変の rev で固定され、8 つすべてが main にある。オーバーヘッドは 2026-09-08 に、配置済みの OCLOB イメージ 2 つで計測した。runner の常駐化と、受領証の検査をプロセスごとに 1 回にする変更の後、ハイブリッド版のイメージは古典版より注文 1 件あたり 177 ms および 202 ms 速い。<a href="post-quantum.html">耐量子化への移行</a>を参照。</p></li>
+  <li class="done"><h4>耐量子化の統合を main に載せる</h4><p>Ed25519 + ML-DSA-65 ハイブリッド署名と X25519 + ML-KEM-768 鍵交換は 2026-09-06・2026-09-07 に単一ホストのネイティブ受入を通過した。さらに 2026-12-12〜13 にかけて、VOLE-in-the-Head ハッシュベース証明、耐量子通信路、非連結コホート Merkle DeKYX、DeCCP 耐量子保存則証明、Umbraind の ML-DSA-65 TLS＋SAN/IPv6 強化を含む全 9 リポジトリの耐量子実装を main に統合した。<a href="post-quantum.html">耐量子化への移行</a>を参照。</p></li>
+  <li class="done"><h4>Phase 1 非カストディ・Zero-TVL EVM ステーブルコイン決済レール</h4><p>不変ルーター <code>StablecoinNettingRouter.sol</code>（Mode 1 EIP-3009、Mode 2 EIP-712、Mode 3 Circle <code>FiatTokenV2_2</code> ERC-1271/Safe、<code>routerBalanceAfter == routerBalanceBefore</code>）、<code>deccp-evm-settlement</code>（<code>ZeroTransferOffsetSettlement</code>、並列マルチ RPC M-of-N <code>finalized</code> 検証器）、<code>aethel-rail-evm-stablecoin</code>（ハイブリッド耐量子認証、2 段階コミット、クラッシュ復旧）を実装。Circle 公式 7 コントラクトのオンチェーン <code>DOMAIN_SEPARATOR()</code> とのバイト完全一致とライブ Anvil E2E を確認し、内部セキュリティ・不変条件レビュー 15 件を全件修正した（2026-12-13）。<a href="deccp.html#evm-stablecoin">DeCCP EVM レール</a>を参照。</p></li>
 </ul>
 
 <h2 id="next">次にやること、依存関係の順に</h2>
@@ -43,7 +44,7 @@ section: docs
   <li class="blocked"><h4>WAN 上の独立した運営者</h4><p>7 つの MPC 運営者、5 以上の検証者、それぞれ別の管理者、鍵保管、障害領域。残っている最大の未知であり、リスク登録簿が最も難しいとしている項目である。</p></li>
   <li class="blocked"><h4>実用 note の秘密計算関係と安全性</h4><p>限定した 4 口座の協調証明と正規台帳への反映には研究実証がある。未解決なのは、実用 note の秘密の所属、支出権限、出力暗号化、数量・資産保存と市場の全ライフサイクルを一つの正しい関係へ結び付けること、および構成全体の外部安全性検証である。</p></li>
   <li class="blocked"><h4>法的 finality と登録簿への接続</h4><p>振替口座簿、CSD、中央銀行または指定された資金脚、監督当局の開示手続き。EU と英国では非株式の RFQ が自然な置き場所であり、スイスでは台帳の記録がそのまま権利になり得る。</p></li>
-  <li class="blocked"><h4>独立した監査</h4><p>第三者による、暗号、Rust の状態機械、ホスト VM、統合の監査。内部レビュー 2 回はこれに当たらない。</p></li>
+  <li class="blocked"><h4>独立した監査</h4><p>本番顧客資金を扱う前の、第三者による暗号、Solidity スマートコントラクト、Rust の状態機械、ホスト VM、統合の監査。内部レビューはこれに代わらない。</p></li>
 </ul>
 
 <h2 id="research">未解決の研究課題</h2>

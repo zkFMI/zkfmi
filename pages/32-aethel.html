@@ -6,7 +6,7 @@ section: docs
 ---
 <h1>Aethel: programmable payment-stream receivables</h1>
 <p class="lede">The payment stream itself becomes the receivable. Aethel does not hard-code a lender, a rating model, a guarantor or a marketplace: providers join through explicit capabilities, sign the artifacts they are responsible for, and can be replaced or combined without changing the stream's payment semantics. It records commercial meaning and lifecycle; authoritative assets and their settlement stay in DeFMI.</p>
-<p class="src">source: aethel/README.md · twelve crates, aethel-core at the centre · research implementation, not audited</p>
+<p class="src">source: aethel/README.md · fourteen crates, aethel-core at the centre, three settlement rails · research implementation, not audited</p>
 
 <h2 id="flow">End to end</h2>
 <pre class="mermaid">
@@ -47,18 +47,24 @@ flowchart LR
 <p>A series may require an anonymous DeKYX presentation before a credit decision or guarantee is accepted, bound to the exact Aethel domain, action, unsigned artifact statement, nonce and expiry; a proof for one decision cannot be replayed for another. Aethel stores only the verified subject-line binding. The guarantee amount may stay confidential: Aethel and DeCCP then exchange commitments, state digests, identifiers and verified transition receipts rather than a plaintext amount.</p>
 
 <h2 id="settlement">Settlement</h2>
-<p>When issuance or a claim moves assets, the host creates a typed zkPI and asks DeFMI to settle it. Aethel changes its final state only after the host has validated the settlement evidence. A deployment can reserve a DeCCP hold when a guarantee is accepted, bind it at issuance, and release or consume it when the obligation closes.</p>
+<p>When issuance or a claim moves assets, the host routes through Aethel's <code>SettlementRail</code> port. Three rails ship in the workspace: the <strong>zkFMI rail</strong> (<code>aethel-defmi-host</code>, <code>aethel-zkpi</code>, <code>aethel-deccp</code>, <code>aethel-dekyx</code>), the <strong>attested rail</strong> (<code>aethel-rail-attested</code>, operator-signed records with no zkFMI dependency), and the <strong>non-custodial EVM stablecoin rail</strong> (<code>aethel-rail-evm-stablecoin</code>, Circle USDC/EURC via <code>StablecoinNettingRouter.sol</code> with hybrid Ed25519+ML-DSA-65 authority binding, fault-atomic two-phase commit and <code>EvmStablecoinRailSnapshot</code> crash recovery). Aethel changes its final state only after the rail verifies the settlement evidence.</p>
 
 <h2 id="layout">Crates</h2>
 <pre><code>crates/
-├── aethel-types/              shared identifiers, digests, time and signature checks
-├── aethel-provider-sdk/       provider capabilities and signed artifacts
-├── aethel-core/               stream, receivable, guarantee and issuance semantics
-├── aethel-tokenization/       supply caps and external-ledger mint/burn intents
-├── aethel-distribution/       circulation admission, venue fills and settlement binding
-├── aethel-obligation-wallet/  bounded pre-authorisation and payment retry queue
-├── aethel-servicing/          payment evidence, delinquency, cure and default evidence
-└── aethel/                    composition boundary and end-to-end tests</code></pre>
+├── aethel-types/                shared identifiers, digests, time and signature checks
+├── aethel-provider-sdk/         provider capabilities and signed artifacts
+├── aethel-core/                 stream, receivable, guarantee and issuance semantics
+├── aethel-tokenization/         supply caps and external-ledger mint/burn intents
+├── aethel-distribution/         circulation admission, venue fills and settlement binding
+├── aethel-obligation-wallet/    bounded pre-authorisation and payment retry queue
+├── aethel-servicing/            payment evidence, delinquency, cure and default evidence
+├── aethel-rail-attested/        operator-signed settlement rail (no zkFMI crate deps)
+├── aethel-rail-evm-stablecoin/  non-custodial Circle USDC/EURC EVM rail + crash recovery
+├── aethel-deccp/                DeCCP guarantee hold / claim adapter
+├── aethel-dekyx/                DeKYX qualification port adapter
+├── aethel-zkpi/                 zkPI instruction adapter
+├── aethel-defmi-host/           zkFMI settlement host composition
+└── aethel/                      composition boundary and end-to-end tests</code></pre>
 <p><code>cargo metadata --locked --no-deps</code> is the authoritative inventory. A layout diagram is not evidence that a crate was shipped.</p>
 
 <h2 id="limits">Current limits</h2>

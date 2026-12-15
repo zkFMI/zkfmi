@@ -63,7 +63,9 @@ def check(ja_path):
     txt = text_only(ja_body)
     for w in BANNED:
         if w in txt: errs.append(f"banned word: {w}")
-    cjk = len(re.findall(r"[぀-ヿ一-鿿]", txt)); latin = len(re.findall(r"[A-Za-z]", txt))
+    prose = re.sub(r"<code\b[^>]*>.*?</code>", " ", ja_body, flags=re.S)
+    prose = text_only(prose)
+    cjk = len(re.findall(r"[぀-ヿ一-鿿]", prose)); latin = len(re.findall(r"[A-Za-z]", prose))
     if cjk < 0.6 * latin: errs.append(f"looks untranslated: {cjk} CJK vs {latin} Latin letters")
     for m in re.finditer(r"<pre class=\"mermaid\">(.*?)</pre>", ja_body, re.S):
         for line in m.group(1).splitlines():

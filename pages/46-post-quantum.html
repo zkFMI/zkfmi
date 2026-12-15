@@ -5,8 +5,20 @@ path: docs/post-quantum.html
 section: docs
 ---
 <h1>Post-quantum migration</h1>
-<p class="lede">As of 2026-09-12, hybrid signatures and key exchange are distinct from the research effort covering commitments, proofs and settlement state. Bounded proof and state-transition paths have run on fresh networks; operational notes and the complete venue path are not yet post-quantum. Existing ledgers and deployments are preserved; in-place ledger migration is outside the current scope.</p>
-<p class="src"><a href="https://github.com/zkFMI/zkfmi-crypto/blob/9f95ffc0bb3206517ffadb70223f2ebbcad5e908/docs/PQC_PROOF_SWITCH_STATUS.md">Proof and fresh-network implementation record</a> · <a href="https://github.com/zkFMI/defmi/blob/606224fc48fec93958c271ef899bdc6c306f1a67/docs/PQC_NOTES_RESEARCH.md">PQC note implementation boundary</a> · 2026-09-12</p>
+<p class="lede">As of 2026-12-15, full post-quantum paths—hybrid signatures/KEM, VOLE-in-the-Head hash-based proofs, PQ channel encryption, unlinkable cohort Merkle DeKYX presentations, PQC DeCCP conservation proofs, and Umbraind ML-DSA-65 TLS verification—are implemented on <code>main</code> across all 9 repositories. Classical ristretto255 paths remain preserved for existing ledgers, and independent third-party cryptographic audit remains mandatory before production deployment.</p>
+<p class="src">2026-12-15 · <code>zkfmi-crypto</code> (<code>a7b96a4</code>) · <code>dekyx</code> (<code>1989f76</code>) · <code>deccp</code> (<code>d7fc91b</code>) · <code>Umbraind</code> (<code>baa9b71</code>) · historical notes: <a href="https://github.com/zkFMI/zkfmi-crypto/blob/9f95ffc0bb3206517ffadb70223f2ebbcad5e908/docs/PQC_PROOF_SWITCH_STATUS.md">2026-09-12 proof record</a> · <a href="https://github.com/zkFMI/defmi/blob/606224fc48fec93958c271ef899bdc6c306f1a67/docs/PQC_NOTES_RESEARCH.md">2026-09-12 note boundary</a></p>
+
+<h2 id="full-pqc-2026-12">Update: 2026-12-13 — Full 9-repository PQC rollout</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Repository</th><th>Commit</th><th>Implemented post-quantum capability</th></tr></thead>
+<tbody>
+<tr><td><code>zkfmi-crypto</code></td><td><code>a7b96a4</code></td><td>VOLE-in-the-Head hash-based proofs, PQ authenticated channel cipher, distributed prover, hybrid <code>Ed25519+ML-DSA-65</code> and <code>X25519MLKEM768</code></td></tr>
+<tr><td><code>dekyx</code></td><td><code>1989f76</code></td><td>Unlinkable cohort Merkle VOLE-in-the-Head presentations and <code>PqcDeKyxVerifier</code></td></tr>
+<tr><td><code>deccp</code></td><td><code>d7fc91b</code></td><td>PQC collateral coverage and netting conservation proofs bound to canonical context, plus hybrid-PQ <code>ZeroTransferOffsetSettlement</code> on EVM rail</td></tr>
+<tr><td><code>zkpi</code> · <code>defmi</code> · <code>qomm</code> · <code>oclob</code></td><td><code>f690488</code> · <code>9fcba78</code> · <code>ddd4ade</code> · <code>f0bd55a</code></td><td>Unified pinned PQC dependencies, flock-verified nullifier journal, explicit fail-closed OCLOB <code>--mode peer|coordinator</code></td></tr>
+<tr><td><code>aethel</code></td><td><code>e671a28</code></td><td>Hybrid-PQ authority binding across zkFMI rail and <code>aethel-rail-evm-stablecoin</code></td></tr>
+<tr><td><code>Umbraind</code></td><td><code>baa9b71</code></td><td>Default HTTPS ML-DSA-65 verification, strict SAN hostname/IP verification, IPv6 bracket handling and safe cleanup</td></tr>
+</tbody></table></div>
 
 <h2 id="proof-switch">Prove the private computation instead of adding commitments</h2>
 <p>The PQC note direction commits private quantities and randomness with SHA-512, then proves the opening relations and settlement arithmetic. The hash is not additively homomorphic. In simplified notation, <code>C0 = H(v0 || r0)</code>, <code>C1 = H(v1 || r1)</code> and <code>C2 = H(v2 || r2)</code> are proved together with <code>v0 = v1 + v2</code> and quantity bounds. The actual format also binds domains, deployment policy, assets and ownership.</p>
