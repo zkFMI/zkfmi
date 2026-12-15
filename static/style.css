@@ -58,12 +58,13 @@ pre .copy:hover { color: var(--fg); }
 pre.mermaid { background: var(--bg-2); text-align: center; padding: 1rem; overflow-x: auto; }
 pre.mermaid svg { height: auto; }
 kbd { background: var(--bg-3); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.35em; font-size: 0.75em; color: var(--fg-2); }
-h1, h2, h3, h4 { line-height: 1.22; letter-spacing: -0.015em; margin: 0 0 0.6em; font-weight: 700; }
+h1, h2, h3, h4 { line-height: 1.22; letter-spacing: -0.015em; margin: 0 0 0.6em; font-weight: 700; text-wrap: balance; }
 h1 { font-size: 2.2rem; font-weight: 800; }
 h2 { font-size: 1.45rem; margin-top: 2.6rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
 h3 { font-size: 1.12rem; margin-top: 1.9rem; }
 h5 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-3); margin: 1.2rem 0 0.4rem; font-weight: 600; }
 p, ul, ol, table { margin: 0 0 1rem; }
+p, li, td { text-wrap: pretty; }
 li { margin: 0.28rem 0; }
 blockquote { margin: 1.2rem 0; padding: 0.7rem 1.1rem; border-left: 3px solid var(--accent); background: var(--bg-2); color: var(--fg-2); border-radius: 0 6px 6px 0; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
@@ -272,6 +273,7 @@ svg.chart .cg { stroke: var(--line); stroke-width: 1; }
 /* ja */
 body.ja { font-feature-settings: "palt"; }
 body.ja .hero h1 { letter-spacing: 0; line-height: 1.25; }
+body.ja h1, body.ja h2, body.ja h3, body.ja p, body.ja li, body.ja td, body.ja .stat span { word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
 @media print { .hdr, .side, .toc, .foot, .search-modal { display: none !important; } .doclayout { display: block; } body { background: #fff; color: #000; } }
 
 /* executive subpages */
