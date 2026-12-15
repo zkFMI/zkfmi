@@ -1,0 +1,177 @@
+---
+title: プログラマブル金融市場インフラ（FMI）エンジン
+description: 非カストディ・Zero-TVL・Zero-TEE・耐量子暗号対応の機関向け清算・ネッティング・DvP 基盤。既存カストディ Vault 間で Circle USDC/EURC を原子的に相殺決済。
+path: index.html
+section: top
+---
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">PROGRAMMABLE FINANCIAL MARKET INFRASTRUCTURE</div>
+      <h1>非カストディ・Zero-TVL・Zero-TEE の<em>機関向け清算・ネッティング・DvP</em>。</h1>
+      <p class="lede">zkFMI は、日銀ネット・JSCC・ほふりに代表される伝統的 FMI 機構を Zero-TEE・耐量子暗号の秘匿計算エンジンとしてモジュール化します。商業フェーズ 1 として、既存の機関カストディ Vault 間で Circle USDC/EURC を直接相殺する非カストディ決済レールを即座に導入できます。</p>
+      <div class="cta">
+        <a class="btn primary" href="pilot.html">60 日・実資金リスクゼロ実証 →</a>
+        <a class="btn" href="stablecoin-rail.html">ステーブルコイン決済レール</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg-3)"/></marker>
+        </defs>
+        <rect x="20" y="18" width="480" height="72" rx="10" fill="var(--bg-2)" stroke="var(--accent-3)" stroke-width="1.5"/>
+        <text x="38" y="42" fill="var(--accent-3)" font-size="9.5" letter-spacing="1.2">既存カストディ VAULT · 顧客署名鍵 100% 保持</text>
+        <text x="38" y="68" fill="var(--fg)" font-size="14" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">Taurus · Sygnum · Fireblocks · Safe (ERC-1271)</text>
+        <line x1="260" y1="90" x2="260" y2="128" stroke="var(--fg-3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="20" y="132" width="480" height="92" rx="10" fill="var(--bg-2)" stroke="var(--accent-2)" stroke-width="1.5"/>
+        <text x="38" y="156" fill="var(--accent-2)" font-size="9.5" letter-spacing="1.2">zkFMI エンジン · ZERO-TEE · 耐量子 · 秘密鍵不保持</text>
+        <text x="38" y="182" fill="var(--fg)" font-size="14" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">Umbraind MPC + ZK + DeCCP + ハイブリッド耐量子証明</text>
+        <text x="38" y="206" fill="var(--fg-3)" font-size="10">未署名純額計画と ML-DSA-65 保存則証明のみを出力</text>
+        <line x1="260" y1="224" x2="260" y2="262" stroke="var(--fg-3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="20" y="266" width="480" height="92" rx="10" fill="var(--bg-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="38" y="290" fill="var(--accent)" font-size="9.5" letter-spacing="1.2">原子決済 · ルーター TVL ゼロ</text>
+        <text x="38" y="316" fill="var(--fg)" font-size="14" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">Phase 1: EVM USDC/EURC · Phase 2: 秘匿 FMI L1</text>
+        <text x="38" y="340" fill="var(--fg-3)" font-size="10">Vault 間 EIP-3009 / ERC-1271 · 0-tx 100% 相殺 · M-of-N 確定検証</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><b>0 Custody / 0 TVL</b><span>不変 Vault 間ルーター・管理者特権なし</span></div>
+    <div class="stat"><b>Zero-TEE</b><span>Umbraind 3PC/7PC MPC + ZK・SGX/TDX 非依存</span></div>
+    <div class="stat"><b>Post-Quantum</b><span>ML-DSA-65 + ML-KEM-768 + VOLE-in-the-Head（全 9 リポ）</span></div>
+    <div class="stat"><b>7.0 ms</b><span>1 コアでの証明付き DvP 決済検証</span></div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <h2>単一エンジンによる二段階の商業展開</h2>
+    <p>既存 EVM 上のステーブルコイン流動性から台帳移行なしで開始し、同一の暗号中核のまま多資産の秘匿清算・DvP へと拡張できます。</p>
+    <div class="grid two">
+      <a class="card proved" href="stablecoin-rail.html">
+        <div class="tag">Phase 1 · 即時商業導入</div>
+        <h3>非カストディ多者間ステーブルコイン決済</h3>
+        <p>Ethereum・Avalanche・Base 上の Circle USDC/EURC 債務を、既存の Taurus・Sygnum・Fireblocks・Safe Vault 間で直接相殺。Zero-TVL、0-tx 100% 相殺確定、マルチ RPC finalized 検証を備えます。</p>
+      </a>
+      <a class="card checked" href="architecture.html">
+        <div class="tag">Phase 2 · フル FMI スタック</div>
+        <h3>秘匿清算・証拠金管理・多資産 DvP</h3>
+        <p>中央銀行・CCP・CSD の中核機能をモジュール提供。BIS DvP 1〜3、更改（novation）、IM/VM 証拠金、担保ヘアカット、決定的デフォルト・ウォーターフォール、秘匿 RFQ・連続指値板、宣言的ワークフロー DSL を統合します。</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>主要方式との比較</h2>
+    <p>カストディ要件、秘匿性の信頼起点、耐量子対応、規制境界の 6 軸で、既存の機関向け決済・清算基盤との違いを整理します。</p>
+    <div class="table-wrap"><table class="compare">
+      <thead>
+        <tr>
+          <th>比較軸</th>
+          <th>zkFMI</th>
+          <th>Cycles Prime</th>
+          <th>Canton Network</th>
+          <th>Circle CPN</th>
+          <th>Copper ClearLoop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>カストディ・TVL</strong></td>
+          <td class="yes">非カストディ・Zero-TVL（Vault 間原子移転）</td>
+          <td>運営者協調型の相殺基盤</td>
+          <td>参加者・検証者ドメイン構成</td>
+          <td>二者間／ハブ経由パートナー決済</td>
+          <td>オフエクスチェンジ信託カストディ</td>
+        </tr>
+        <tr>
+          <td><strong>秘匿性の信頼起点</strong></td>
+          <td class="yes">Zero-TEE（Umbraind 3PC/7PC MPC + ZK）</td>
+          <td>ハードウェア TEE（SGX/TDX）依存</td>
+          <td>サブトランザクション秘匿＋参加者ノード信頼</td>
+          <td>ハブ・提携金融機関へ開示</td>
+          <td>中央運営者・カストディアンへ開示</td>
+        </tr>
+        <tr>
+          <td><strong>既存 Vault 直接実行</strong></td>
+          <td class="yes">EIP-3009 / EIP-712 / ERC-1271（Taurus・Sygnum・Fireblocks・Safe）</td>
+          <td>専用ソルバー／Circle Arc 向け構成</td>
+          <td>Canton 台帳への資産移行が必要</td>
+          <td>CPN 提携金融機関の接続が必要</td>
+          <td>Copper カストディ統合が必要</td>
+        </tr>
+        <tr>
+          <td><strong>100% 相殺時の処理</strong></td>
+          <td class="yes">0-tx 正式確定 ZeroTransferOffsetSettlement（PQC 定足数受領証）</td>
+          <td>ソルバー媒介の相殺</td>
+          <td>Canton 上の資産表現が必要</td>
+          <td>二者間グロス資金の都度手当</td>
+          <td>カストディ内帳簿振替</td>
+        </tr>
+        <tr>
+          <td><strong>耐量子暗号（PQC）</strong></td>
+          <td class="yes">標準実装（Ed25519+ML-DSA-65、X25519MLKEM768、VOLEitH）</td>
+          <td>古典楕円曲線（ECC）</td>
+          <td>古典楕円曲線（ECC）</td>
+          <td>古典 TLS / ECC</td>
+          <td>古典 TLS / ECC</td>
+        </tr>
+        <tr>
+          <td><strong>規制上の位置付け</strong></td>
+          <td class="yes">純粋な技術サービス提供者（TSP・鍵と資金を不保持）</td>
+          <td>市場ごとの清算・運営ライセンス検討</td>
+          <td>ネットワーク統治・ノード運営境界</td>
+          <td>規制金融機関・VASP・EMI ネットワーク</td>
+          <td>カストディ・清算契約の規制境界</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>伝統的 FMI 機構のモジュール化</h2>
+    <p>日本の基幹金融インフラで実証されたリスク管理・決済メカニズムを、構成可能な暗号プリミティブとして再構築しています。</p>
+    <div class="three">
+      <div class="col c">
+        <h3>日銀ネット（BOJ-NET）モデル</h3>
+        <ul>
+          <li>即時グロス決済（RTGS）と流動性節約型多者間ネッティング</li>
+          <li>共通担保管理と日中流動性の圧縮</li>
+        </ul>
+      </div>
+      <div class="col m">
+        <h3>JSCC モデル</h3>
+        <ul>
+          <li>更改（novation）、当初・変動証拠金（IM/VM）、担保ヘアカット</li>
+          <li>決定的デフォルト・ウォーターフォールと相互保証層</li>
+        </ul>
+      </div>
+      <div class="col h">
+        <h3>ほふり（JASDEC）モデル</h3>
+        <ul>
+          <li>取引金額や価格を開示しない原子的 BIS DvP 1・2・3</li>
+          <li>外部の振替口座簿正本に対する暗号学的整合照合</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gate-box">
+      <h3>ガバナンス・非カストディ原則・本番監査ゲート</h3>
+      <p>本ソフトウェア群は独自トークンを持たず、顧客資金および署名鍵を一切預からない非カストディ型のオープンソース（Rust / Solidity）として公開されています。実資金を用いた本番稼働にあたっては、独立第三者機関によるスマートコントラクト監査および暗号監査、HSM 鍵管理連携、ならびに各法域における決済ファイナリティの法的確認を必須ゲートとしています。60 日間の共同実証（パイロット）はすべて匿名化済みの過去取引データおよびテストネット上の非カストディ Vault のみで実施され、実資金リスクは一切発生しません。</p>
+    </div>
+    <div class="cta-band">
+      <div>
+        <h3>60 日間で USDC/EURC の流動性圧縮効果を定量検証</h3>
+        <p>過去 30 日分の匿名化データ診断から開始できます。実資金リスク・Vault 鍵アクセスは一切ありません。</p>
+      </div>
+      <a class="btn primary" href="pilot.html">60 日パイロット計画を見る →</a>
+    </div>
+  </div>
+</section>

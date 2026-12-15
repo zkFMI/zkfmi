@@ -1,0 +1,69 @@
+---
+title: Non-Custodial EVM Stablecoin Settlement Rail
+description: Multilateral liquidity compression for Circle USDC and EURC across Ethereum, Avalanche, and Base directly between existing institutional custody vaults—with zero TVL and zero admin keys.
+path: stablecoin-rail.html
+section: page
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">PHASE 1 · COMMERCIAL ENTRY</div>
+    <h1>Multilateral Liquidity Compression Across Existing Custody Vaults—With Zero TVL.</h1>
+    <p class="lede">Built for Swiss digital asset custodians, Geneva commodity treasuries, and EEA payment service providers settling Circle USDC and EURC on Ethereum, Avalanche, and Base—without moving funds into escrow pools or granting signing authority.</p>
+  </div>
+</section>
+
+<div class="wrap page-body">
+  <h2 id="execution">Atomic vault-to-vault execution</h2>
+  <p>Phase 1 excludes order-book matching and processes strictly pre-agreed bilateral obligations and confirmed invoices. Confidential cycle compression runs off-chain in Rust and Umbraind MPC; only pre-authorized net legs touch the public chain.</p>
+  {{chart:vault_netting_flow}}
+
+  <h2 id="modes">Three native institutional signing modes</h2>
+  <div class="three">
+    <div class="card proved">
+      <div class="tag">Mode 1 · Circle EIP-3009</div>
+      <h3>Gasless <code>v/r/s</code> Authorization</h3>
+      <p>Zero prior ERC-20 <code>approve</code> required. Each net payer signs a single transfer authorization bound to <code>nonce == legContextDigest</code>—native to EOA, Fireblocks, and Taurus ECDSA MPC vaults.</p>
+    </div>
+    <div class="card checked">
+      <div class="tag">Mode 2 · EIP-712 + ERC-20</div>
+      <h3>Scoped <code>RouterLegAuth</code></h3>
+      <p>Supports standard institutional allowance workflows via EIP-712 typed settlement authorization paired with atomic <code>transferFrom</code> execution.</p>
+    </div>
+    <div class="card hidden">
+      <div class="tag">Mode 3 · Circle FiatTokenV2_2</div>
+      <h3>Native ERC-1271 / Safe Multisig</h3>
+      <p>Variable-length <code>bytes signature</code> path calling Circle's <code>FiatTokenV2_2</code> EIP-3009 entrypoint directly—supporting Safe smart-contract treasuries without wrapper tokens.</p>
+    </div>
+  </div>
+
+  <h2 id="zero-offset">Formal 100% offset discharge (<code>ZeroTransferOffsetSettlement</code>)</h2>
+  <p>When multilateral payables form a balanced loop with zero net outbound transfers, zkFMI never emits dummy on-chain transactions. The cycle settles formally off-chain via <code>ZeroTransferOffsetSettlement</code>—combining hybrid post-quantum quorum signatures (<code>Ed25519 + ML-DSA-65</code>) and a post-quantum value-conservation proof into a deterministic discharge receipt for ERP and audit reconciliation.</p>
+
+  <h2 id="hardening">Finality, contract verification, and crash safety</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Immutable Zero-TVL Contract</h3>
+      <ul>
+        <li><code>StablecoinNettingRouter.sol</code> has zero owner, admin, pause, or upgrade keys.</li>
+        <li>Enforces <code>routerBalanceAfter == routerBalanceBefore</code> and atomic all-or-nothing revert.</li>
+        <li>Byte-for-byte EIP-712 <code>DOMAIN_SEPARATOR()</code> verified against all 7 live official Circle USDC/EURC contracts (Ethereum, Avalanche, Base mainnets + Fuji and Sepolia testnets).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Multi-RPC Finality &amp; Crash Recovery</h3>
+      <ul>
+        <li>Parallel M-of-N RPC quorum verification requires 2-epoch <code>finalized</code> blocks and dual-checks both <code>CycleSettled</code> and official token <code>Transfer</code> logs.</li>
+        <li>Fault-atomic two-phase commit with persisted snapshot reconciliation (<code>AppliedToRailPendingBook</code> → <code>ReconciledWithBook</code>).</li>
+        <li>Automated Fuji and Sepolia E2E deployment runner via official Circle Faucet API (<code>CIRCLE_API_KEY</code>) or funded deployer key.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div>
+      <h3>Quantify your exact USDC/EURC netting compression in 30 days</h3>
+      <p>Run an offline diagnostic on anonymized historical payables, then execute a sandbox vault dry-run on Fuji or Sepolia.</p>
+    </div>
+    <a class="btn primary" href="pilot.html">Start a 60-Day Pilot →</a>
+  </div>
+</div>

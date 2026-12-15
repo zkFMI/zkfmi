@@ -1,0 +1,177 @@
+---
+title: Programmable Financial Market Infrastructure Engine
+description: Institutional clearing, multilateral netting, and DvP—without custody, TVL, or hardware enclaves. Zero-TEE MPC, post-quantum cryptography, and non-custodial Circle USDC/EURC settlement.
+path: index.html
+section: top
+---
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">PROGRAMMABLE FINANCIAL MARKET INFRASTRUCTURE</div>
+      <h1>Institutional Clearing, Netting, and DvP—<em>Without Custody, TVL, or Enclaves</em>.</h1>
+      <p class="lede">zkFMI modularizes core FMI mechanics (BOJ-NET, JSCC, JASDEC) into a Zero-TEE, post-quantum confidential compute engine. Deployable today as non-custodial multilateral stablecoin settlement (Circle USDC &amp; EURC) directly between existing institutional vaults.</p>
+      <div class="cta">
+        <a class="btn primary" href="pilot.html">60-Day Zero-Risk Pilot →</a>
+        <a class="btn" href="stablecoin-rail.html">Explore Stablecoin Rail</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg-3)"/></marker>
+        </defs>
+        <rect x="20" y="18" width="480" height="72" rx="10" fill="var(--bg-2)" stroke="var(--accent-3)" stroke-width="1.5"/>
+        <text x="38" y="42" fill="var(--accent-3)" font-size="9.5" letter-spacing="1.4">EXISTING CUSTODY VAULTS · 100% CLIENT KEYS</text>
+        <text x="38" y="68" fill="var(--fg)" font-size="14" font-family="Inter, sans-serif" font-weight="600">Taurus · Sygnum · Fireblocks · Safe (ERC-1271)</text>
+        <line x1="260" y1="90" x2="260" y2="128" stroke="var(--fg-3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="20" y="132" width="480" height="92" rx="10" fill="var(--bg-2)" stroke="var(--accent-2)" stroke-width="1.5"/>
+        <text x="38" y="156" fill="var(--accent-2)" font-size="9.5" letter-spacing="1.4">zkFMI ENGINE · ZERO-TEE · POST-QUANTUM · ZERO KEYS</text>
+        <text x="38" y="182" fill="var(--fg)" font-size="14" font-family="Inter, sans-serif" font-weight="600">Umbraind MPC + ZK + DeCCP + Hybrid PQC Proofs</text>
+        <text x="38" y="206" fill="var(--fg-3)" font-size="10">Outputs unsigned net schedule + ML-DSA-65 conservation proof</text>
+        <line x1="260" y1="224" x2="260" y2="262" stroke="var(--fg-3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="20" y="266" width="480" height="92" rx="10" fill="var(--bg-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="38" y="290" fill="var(--accent)" font-size="9.5" letter-spacing="1.4">ATOMIC SETTLEMENT · ZERO ROUTER TVL</text>
+        <text x="38" y="316" fill="var(--fg)" font-size="14" font-family="Inter, sans-serif" font-weight="600">Phase 1: EVM USDC/EURC · Phase 2: Confidential FMI L1</text>
+        <text x="38" y="340" fill="var(--fg-3)" font-size="10">Vault-to-vault EIP-3009 / ERC-1271 · 0-tx 100% Offset · M-of-N Finality</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><b>0 Custody / 0 TVL</b><span>Immutable vault-to-vault router; zero admin keys</span></div>
+    <div class="stat"><b>Zero-TEE</b><span>Umbraind 3PC/7PC MPC + ZK; zero SGX/TDX enclaves</span></div>
+    <div class="stat"><b>Post-Quantum</b><span>ML-DSA-65 + ML-KEM-768 + VOLE-in-the-Head across 9 repos</span></div>
+    <div class="stat"><b>7.0 ms</b><span>Single-core proof-gated DvP verification</span></div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Two commercial horizons, one unified engine</h2>
+    <p>Start immediately on existing EVM stablecoin liquidity with zero ledger migration, then expand into full confidential multi-asset clearing and DvP on the same cryptographic core.</p>
+    <div class="grid two">
+      <a class="card proved" href="stablecoin-rail.html">
+        <div class="tag">Phase 1 · Immediate Commercial Entry</div>
+        <h3>Non-Custodial Multilateral Stablecoin Settlement</h3>
+        <p>Compress intraday Circle USDC and EURC obligations across Ethereum, Avalanche, and Base directly between existing Taurus, Sygnum, Fireblocks, and Safe vaults—with zero router TVL, formal 0-tx 100% offsets, and multi-RPC finalized verification.</p>
+      </a>
+      <a class="card checked" href="architecture.html">
+        <div class="tag">Phase 2 · Full Programmable FMI Stack</div>
+        <h3>Confidential Clearing, Margin &amp; Multi-Asset DvP</h3>
+        <p>Modular central-bank, CCP, and CSD primitives: BIS DvP Models 1–3, novation, initial/variation margin, collateral haircuts, deterministic default waterfalls, oblivious RFQ/CLOB venues, and declarative workflow DSL.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>How zkFMI compares</h2>
+    <p>Positioned directly against institutional settlement, clearing, and stablecoin networks on custody, confidentiality, post-quantum readiness, and regulatory perimeter.</p>
+    <div class="table-wrap"><table class="compare">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>zkFMI</th>
+          <th>Cycles Prime</th>
+          <th>Canton Network</th>
+          <th>Circle CPN</th>
+          <th>Copper ClearLoop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Custody &amp; TVL</strong></td>
+          <td class="yes">Zero custody, Zero router TVL (atomic vault-to-vault)</td>
+          <td>Operator-coordinated solver flow</td>
+          <td>Participant &amp; validator domain topology</td>
+          <td>Bilateral / hub-routed partner rails</td>
+          <td>Off-exchange custodial collateral delegation</td>
+        </tr>
+        <tr>
+          <td><strong>Confidentiality Root</strong></td>
+          <td class="yes">Zero-TEE (Umbraind 3PC/7PC MPC + ZK)</td>
+          <td>Hardware TEE (SGX/TDX) enclave trust</td>
+          <td>Sub-transaction privacy + participant node trust</td>
+          <td>Hub &amp; FI partner visibility</td>
+          <td>Central operator / custodian visibility</td>
+        </tr>
+        <tr>
+          <td><strong>Existing Vault Execution</strong></td>
+          <td class="yes">Native EIP-3009 / EIP-712 / ERC-1271 (Taurus, Sygnum, Fireblocks, Safe)</td>
+          <td>Specialized solver / Circle Arc onboarding</td>
+          <td>Requires Canton ledger migration</td>
+          <td>CPN partner FI onboarding</td>
+          <td>Copper custody integration required</td>
+        </tr>
+        <tr>
+          <td><strong>100% Closed-Loop Offset</strong></td>
+          <td class="yes">Formal 0-tx ZeroTransferOffsetSettlement (PQC quorum receipt)</td>
+          <td>Solver-mediated offset</td>
+          <td>Requires Canton asset representation</td>
+          <td>Gross bilateral leg funding</td>
+          <td>Custodial internal book transfer</td>
+        </tr>
+        <tr>
+          <td><strong>Post-Quantum Security</strong></td>
+          <td class="yes">Day-1 Hybrid (Ed25519+ML-DSA-65, X25519MLKEM768, VOLEitH)</td>
+          <td>Classical ECC</td>
+          <td>Classical ECC</td>
+          <td>Classical TLS / ECC</td>
+          <td>Classical TLS / ECC</td>
+        </tr>
+        <tr>
+          <td><strong>Regulatory Perimeter</strong></td>
+          <td class="yes">Pure TSP safe harbor (zero keys, zero funds possession)</td>
+          <td>Clearing / operator analysis per venue</td>
+          <td>Network governance &amp; operator perimeter</td>
+          <td>Regulated FI / VASP / EMI network</td>
+          <td>Custodial / clearing agreement perimeter</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Traditional FMI heritage, modularized</h2>
+    <p>Core risk and settlement mechanics proven across Japan's systemic financial market infrastructures, expressed as composable cryptographic primitives.</p>
+    <div class="three">
+      <div class="col c">
+        <h3>BOJ-NET Model</h3>
+        <ul>
+          <li>Real-time gross settlement (RTGS) &amp; liquidity-saving multilateral netting</li>
+          <li>Pooled collateral and intraday liquidity management</li>
+        </ul>
+      </div>
+      <div class="col m">
+        <h3>JSCC Model</h3>
+        <ul>
+          <li>Novation, initial/variation margin (IM/VM), and collateral haircuts</li>
+          <li>Deterministic default waterfall and mutualized risk layers</li>
+        </ul>
+      </div>
+      <div class="col h">
+        <h3>JASDEC Model</h3>
+        <ul>
+          <li>Atomic BIS DvP Models 1, 2, and 3 without exposing trade size or price</li>
+          <li>Cryptographic reconciliation against external book-entry registers</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gate-box">
+      <h3>Governance, Custody &amp; Pre-Production Audit Gate</h3>
+      <p>Released as open-source Rust and Solidity with no protocol token and zero custody of client funds or signing keys. Production routing of live client capital is strictly gated on independent third-party smart-contract and cryptographic audits, HSM key-management integration, and jurisdiction-specific legal finality sign-off. All 60-day institutional pilots execute exclusively on anonymized historical datasets and non-custodial testnet vaults with zero live capital exposure.</p>
+    </div>
+    <div class="cta-band">
+      <div>
+        <h3>Quantify your USDC/EURC netting compression in 60 days</h3>
+        <p>Start with 30 days of anonymized historical invoice logs—zero live funds, zero vault key access.</p>
+      </div>
+      <a class="btn primary" href="pilot.html">View 60-Day Pilot Plan →</a>
+    </div>
+  </div>
+</section>

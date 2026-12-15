@@ -1,0 +1,71 @@
+---
+title: 規制・信頼境界 — 非カストディ TSP 設計
+description: スイス FINMA GwV 第 4 条 1 項 (b)、2026 年 3 月以降の EU MiCA・PSD2・AMLR・DORA、エストニア官民実証、および BIS-IOSCO PFMI に整合する非カストディ技術サービス提供者（TSP）設計。
+path: trust-regulatory.html
+section: page
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">REGULATORY &amp; TRUST BOUNDARY</div>
+    <h1>設計段階から貫く、非カストディ技術サービス提供者（TSP）境界。</h1>
+    <p class="lede">zkFMI はコントラクトのバイトコード水準から、ソフトウェア計算が規制対象のカストディ業務・決済仲介・市場運営へ踏み込まない構造を強制しています。</p>
+  </div>
+</section>
+
+<div class="wrap page-body">
+  <h2 id="invariants">検証可能な 4 つの非カストディ不変条件</h2>
+  <div class="grid two">
+    <div class="card proved">
+      <div class="tag">不変条件 01</div>
+      <h3>顧客署名鍵の不保持</h3>
+      <p>zkFMI は秘密鍵・MPC 署名シェア・委任実行権限を一切保持しません。出力するのは未署名の純額決済計画と耐量子保存則証明のみです。</p>
+    </div>
+    <div class="card proved">
+      <div class="tag">不変条件 02</div>
+      <h3>オムニバス口座・ルーター TVL ゼロ</h3>
+      <p>顧客の USDC/EURC は原子的決済の瞬間まで自社規制 Vault 内にとどまり、<code>StablecoinNettingRouter.sol</code> は <code>routerBalanceAfter == routerBalanceBefore</code>（常時 0.00）を強制します。</p>
+    </div>
+    <div class="card proved">
+      <div class="tag">不変条件 03</div>
+      <h3>運営者の単独介入不可</h3>
+      <p>決済ルーターはオーナー・管理者・停止・アップグレード鍵ゼロの不変コントラクトとして配備され、Phase 1 は注文板照合を除外し確定済み請求書のみを処理します。</p>
+    </div>
+    <div class="card proved">
+      <div class="tag">不変条件 04</div>
+      <h3>顧客独立署名による原子的ファイナリティ</h3>
+      <p>各参加者の規制カストディアン（Taurus・Sygnum・Fireblocks・Safe）が自社ポリシー検証のうえ純額送金脚に独立署名し、全件同時確定または全件不成立を保証します。</p>
+    </div>
+  </div>
+
+  <h2 id="jurisdictions">主要法域・国際基準との整合</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>制度・法域</th><th>アーキテクチャ上の整合性</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>スイス — FINMA AMLA・GwV 第 4 条 1 項 (b)</strong></td>
+        <td>zkFMI および <code>StablecoinNettingRouter.sol</code> は顧客資産の処分支配権（<em>Verfügungsmacht</em>）を一切取得しません。FINMA 規制下の銀行・カストディアン（Sygnum・Taurus 基盤）を支援する純粋な補助技術基盤として <strong>GwV（AMLO）第 4 条 1 項 (b)</strong> に整合します。</td>
+      </tr>
+      <tr>
+        <td><strong>EU — 2026 年 3 月 2 日以降の MiCA・PSD2 第 3 条 (j)/(n)</strong></td>
+        <td>2026 年 3 月 2 日の EBA 猶予終了後、EEA で EMT（USDC/EURC）移転を仲介するには MiCA CASP と PSD2 PI/EMI の二重認可が必要です。zkFMI は資金を占有せず支払指図の代行も行わないため、<strong>PSD2 第 3 条 (j) の技術サービス提供者（TSP）除外</strong>（グループ内財務相殺はさらに <strong>第 3 条 (n)</strong>）の境界内に収まります。</td>
+      </tr>
+      <tr>
+        <td><strong>EU — AMLR 第 75 条・第 79 条・DORA</strong></td>
+        <td><strong>AMLR 第 79 条</strong>（匿名口座・匿名暗号資産の禁止）に完全適合し、KYB 検証済みの機関ウォレット間で公式 Circle USDC/EURC を決済。<strong>第 75 条</strong> に整合する決定的な監査証跡と選択的監督開示を備え、Zero-TEE 分散性・M-of-N RPC 確定検証・NIST ハイブリッド PQC により <strong>DORA</strong> の ICT レジリエンス要件にも対応します。</td>
+      </tr>
+      <tr>
+        <td><strong>エストニア・EEA イノベーショントラック</strong></td>
+        <td><strong>Finantsinspektsioon Innovation Hub</strong> での監督境界確認、ならびに <strong>Accelerate Estonia</strong>・<strong>EIS 応用研究プログラム（RUP）</strong> を通じた越境企業財務・PSP 流動性圧縮の官民共同実証に適合する構成です。</td>
+      </tr>
+      <tr>
+        <td><strong>BIS-IOSCO PFMI</strong></td>
+        <td><strong>原則 4・7</strong>（信用・流動性リスク圧縮）、<strong>原則 12</strong>（価値交換の原子的 DvP）、<strong>原則 17</strong>（オペレーショナルリスクおよび Zero-TEE・耐量子レジリエンス）へ直接対応します。</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="gate-box">
+    <h3>ガバナンス・非カストディ原則・本番監査ゲート</h3>
+    <p>本ソフトウェア群は独自トークンを持たず、顧客資金および署名鍵を一切預からない非カストディ型のオープンソース（Rust / Solidity）として公開されています。実資金を用いた本番稼働にあたっては、独立第三者機関によるスマートコントラクト監査および暗号監査、HSM 鍵管理連携、ならびに各法域における決済ファイナリティの法的確認を必須ゲートとしています。60 日間の共同実証（パイロット）はすべて匿名化済みの過去取引データおよびテストネット上の非カストディ Vault のみで実施され、実資金リスクは一切発生しません。</p>
+  </div>
+</div>

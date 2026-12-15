@@ -22,7 +22,11 @@ def skeleton(body):
         kept = []
         for a in KEEP_ATTRS:
             am = re.search(r'\b%s="([^"]*)"' % a, attrs)
-            if am: kept.append(f'{a}={am.group(1)}')
+            if am:
+                val = am.group(1)
+                if a == "href" and val.startswith(("https://aethel.fi/ja/", "https://aemeth.fi/ja/")):
+                    val = val.replace("/ja/", "/", 1)
+                kept.append(f'{a}={val}')
         out.append(("/" if closing else "") + tag + (" " + " ".join(kept) if kept else ""))
     return out
 

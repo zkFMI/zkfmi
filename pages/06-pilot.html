@@ -1,0 +1,75 @@
+---
+title: 60-Day Zero-Capital-Risk Institutional Pilot
+description: Prove multilateral USDC/EURC liquidity savings in 60 days—30-day anonymized historical diagnostic followed by a 30-day testnet custody vault dry-run with zero live capital at risk.
+path: pilot.html
+section: page
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">60-DAY INSTITUTIONAL PILOT</div>
+    <h1>Prove Multilateral Liquidity Savings in 60 Days—With Zero Live Capital at Risk.</h1>
+    <p class="lede">Designed for regulated custodians, corporate and commodity treasuries, and EEA payment service providers to verify exact netting compression, vault signing ergonomics, and regulatory boundaries before any production commitment.</p>
+  </div>
+</section>
+
+<div class="wrap page-body">
+  <h2 id="plan">Two-stage 60-day execution plan</h2>
+  <div class="grid two">
+    <div class="card proved">
+      <div class="tag">Days 1–30 · Zero Live Funds</div>
+      <h3>Stage 1: Anonymized Historical Netting Diagnostic</h3>
+      <p>Share a single CSV extract of 30 days of anonymized bilateral obligations—zero PII, zero wallet keys, zero live funds. Within 10 business days, zkFMI returns a board-ready report quantifying:</p>
+      <ul>
+        <li>Exact gross-to-net USDC/EURC working-capital compression ratio</li>
+        <li>Frequency of 100% closed-loop <code>ZeroTransferOffsetSettlement</code> cycles</li>
+        <li>Intraday peak liquidity savings and regulatory TSP scoping checklist</li>
+      </ul>
+    </div>
+    <div class="card checked">
+      <div class="tag">Days 31–60 · Testnet Vaults Only</div>
+      <h3>Stage 2: Sandbox Custody Vault Dry-Run</h3>
+      <p>Connect sandbox Taurus, Sygnum, Fireblocks, or Safe (<code>ERC-1271</code>) vaults on Avalanche Fuji or Ethereum Sepolia testnets to verify operational execution end to end:</p>
+      <ul>
+        <li><code>Umbraind</code> MPC confidential cycle solving &amp; hybrid PQC conservation proofs</li>
+        <li>Vault-side EIP-3009 / EIP-712 / ERC-1271 signing &amp; atomic Zero-TVL settlement</li>
+        <li>Multi-RPC <code>finalized</code> receipts and crash-recovery reconciliation runbooks</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="audience">Who this pilot is built for</h2>
+  <div class="three">
+    <div class="card">
+      <div class="tag">Custody</div>
+      <h3>Swiss &amp; EEA Digital Asset Custodians</h3>
+      <p>Offer confidential multilateral USDC/EURC netting directly across existing client vaults without moving assets out of custody or assuming balance-sheet risk.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Treasury</div>
+      <h3>Commodity &amp; Multinational Treasuries</h3>
+      <p>Compress cyclic intercompany and supplier USD/EUR payables intraday while shielding counterparty graphs and trade sizes from public-chain competitors.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Payments</div>
+      <h3>EEA Payment Service Providers (PSPs)</h3>
+      <p>Net cross-corridor USDC/EURC treasury obligations intraday without pre-funded nostro pools, aligned with post-March 2026 MiCA/PSD2 TSP boundaries.</p>
+    </div>
+  </div>
+
+  <h2 id="start">Day-1 minimal inputs</h2>
+  <div class="card">
+    <h3>Zero production secrets, zero custody approval</h3>
+    <p>To initiate Stage 1 immediately, only an anonymized CSV schema is required:</p>
+    <pre><code>hashed_party_id,counterparty_hash,timestamp_utc,currency,gross_amount</code></pre>
+    <p>For Stage 2, teams can run the open-source Fuji/Sepolia E2E runner directly using either an official Circle Developer Testnet API key (<code>CIRCLE_API_KEY</code>) or a single funded testnet address—zero manual CAPTCHA setup required.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/zkFMI/deccp/blob/main/contracts/scripts/deploy_and_run_testnet.sh" rel="noopener">Testnet E2E Runner on GitHub ↗</a>
+      <a class="btn" href="https://github.com/zkFMI" rel="noopener">Initiate via zkFMI GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="gate-box">
+    <h3>Governance, Custody &amp; Pre-Production Audit Gate</h3>
+    <p>Released as open-source Rust and Solidity with no protocol token and zero custody of client funds or signing keys. Production routing of live client capital is strictly gated on independent third-party smart-contract and cryptographic audits, HSM key-management integration, and jurisdiction-specific legal finality sign-off. All 60-day institutional pilots execute exclusively on anonymized historical datasets and non-custodial testnet vaults with zero live capital exposure.</p>
+  </div>
+</div>

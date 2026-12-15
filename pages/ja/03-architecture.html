@@ -1,0 +1,58 @@
+---
+title: アーキテクチャ — プログラマブル FMI エンジン
+description: 中央銀行・CCP・CSD の中核市場機構を、4 層の暗号証明アーキテクチャと 9 つのオープンソースリポジトリとして構成。
+path: architecture.html
+section: page
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">ARCHITECTURE · プログラマブル FMI エンジン</div>
+    <h1>中央銀行・CCP・CSD の市場機構を、証明付きプリミティブへ。</h1>
+    <p class="lede">zkFMI は価格発見・清算・適格性確認・決済を明示的な暗号ポートで分離し、各層がその責務に必要な最小限の秘密のみを扱う構造を徹底します。</p>
+  </div>
+</section>
+
+<div class="wrap page-body">
+  <h2 id="heritage">伝統的 FMI プリミティブとの対応</h2>
+  <p>単一の業務フローを固定実装するのではなく、実績ある基幹金融インフラの仕組みを宣言的・検証可能なモジュールへ分解しています。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>伝統的 FMI モデル</th><th>zkFMI 構成プリミティブ</th><th>暗号学的保証</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RTGS・流動性節約型相殺</strong>（日銀ネットモデル）</td><td>原子的多脚コミットメント決済とサイクル相殺圧縮</td><td>価値の無断生成・消滅を防止、多資産の完全保存</td></tr>
+      <tr><td><strong>中央清算・リスクウォーターフォール</strong>（JSCC モデル）</td><td>更改（novation）、IM/VM 証拠金、担保ヘアカット、共通清算基金、決定的損失負担順序</td><td>定足数承認とコミットメント上でのトランシェ順序証明</td></tr>
+      <tr><td><strong>振替証券決済</strong>（ほふりモデル）</td><td>原子的 BIS DvP 1・2・3 および外部口座簿正本との整合照合</td><td>両脚同時確定または不成立、96 バイトでの登録簿一致証明</td></tr>
+      <tr><td><strong>プログラマブル業務 DSL</strong></td><td>承認権限・証拠金・決済条件を静的検証する宣言的業務定義</td><td>独自チェーン分岐なしで制度・業務ルールを構成可能</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="spine">平文を開かない 4 層コミットメント構造</h2>
+  <p>取引金額や価格は暗号コミットメントとして入力され、適格性確認・秘匿市場／業務判断・清算・決済の 4 層を平文開示なしで貫通します。</p>
+  {{chart:fmi_spine}}
+
+  <h2 id="application">zkFMI 上の旗艦アプリケーション</h2>
+  <div class="spotlight">
+    <div>
+      <div class="tag">APPLICATION · 支払ストリーム債権</div>
+      <h3>Aethel — プログラム可能な支払ストリーム債権基盤</h3>
+      <p>組成・与信審査・秘匿保証・資金供給・回収管理を独立した規制事業者の限定権限へ分離し、資金を保有せず EVM ステーブルコイン・zkFMI L1・銀行 attested レールで決済します。</p>
+    </div>
+    <a class="btn primary" href="https://aethel.fi/ja/" rel="noopener">aethel.fi を見る ↗</a>
+  </div>
+
+  <h2 id="repos">オープンソースリポジトリ一覧（9 リポジトリ）</h2>
+  <p>詳細な wire 仕様、クレート構成、Solidity コントラクト、再現可能なベンチマーク一式は MIT ライセンスで GitHub 上に公開しています。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>リポジトリ</th><th>役割</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener"><code>zkfmi-crypto</code></a></td><td>ハイブリッド NIST PQC（<code>Ed25519+ML-DSA-65</code>、<code>X25519MLKEM768</code>）、VOLE-in-the-Head ハッシュベース証明、耐量子通信路</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/Umbraind" rel="noopener"><code>Umbraind</code></a></td><td>Zero-TEE 分散 3PC/7PC MPC ランタイム（既定 ML-DSA-65 TLS・SAN 検証つき）</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/zkpi" rel="noopener"><code>zkpi</code></a></td><td>ゼロ知識証明付き決済指図、閾値範囲証明、共通委員会サービス・業務 DSL</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/defmi" rel="noopener"><code>defmi</code></a></td><td>秘匿コミットメント決済台帳、DvP/PvP、外部登録簿照合、専用非 EVM Avalanche L1 VM</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/deccp" rel="noopener"><code>deccp</code></a></td><td>分散型 CCP 清算簿＋不変 Zero-TVL EVM <code>StablecoinNettingRouter.sol</code>・マルチ RPC 確定検証器</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/dekyx" rel="noopener"><code>dekyx</code></a></td><td>非連結コホート Merkle VOLE-in-the-Head 耐量子提示を備えた匿名 KYB・適格性検証</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/qomm" rel="noopener"><code>qomm</code></a></td><td>最良執行を外部検証可能な秘匿 RFQ 市場（見積依頼を秘匿したまま値付け）</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/oclob" rel="noopener"><code>oclob</code></a></td><td>注文分割・暗号配送・MPC 価格時間優先照合による秘匿連続指値板</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/aethel" rel="noopener"><code>aethel</code></a></td><td>zkFMI・EVM USDC/EURC・attested レールに対応する支払ストリーム債権状態機械</td></tr>
+    </tbody>
+  </table></div>
+</div>

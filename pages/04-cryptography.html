@@ -1,0 +1,53 @@
+---
+title: Cryptography — Zero-TEE & Post-Quantum Stack
+description: Why financial market infrastructure cannot depend on single-vendor hardware enclaves or classical elliptic curves. Umbraind MPC, VOLE-in-the-Head ZK, hybrid NIST PQC, and reproducible headline benchmarks.
+path: cryptography.html
+section: page
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">CRYPTOGRAPHY · ZERO-TEE &amp; POST-QUANTUM</div>
+    <h1>Why Market Infrastructure Cannot Depend on Hardware Enclaves or Classical Curves.</h1>
+    <p class="lede">Single-vendor TEE enclaves concentrate every participant's plaintext trade graph inside one silicon attestation chain, while classical-only ledgers expose multi-year clearing records to harvest-now, decrypt-later threats. zkFMI replaces hardware trust with distributed cryptography and NIST-standardized post-quantum primitives.</p>
+  </div>
+</section>
+
+<div class="wrap page-body">
+  <h2 id="pillars">Three cryptographic pillars</h2>
+  <div class="three">
+    <div class="card hidden">
+      <div class="tag">Pillar 01 · Zero-TEE Compute</div>
+      <h3><code>Umbraind</code> Distributed MPC</h3>
+      <p>3-party honest-majority and 7-party malicious-secure MPC evaluate multilateral netting and oblivious matching without ever reconstructing plaintext on one host. Cryptographic binding ties MPC outputs directly to ledger commitments over ML-DSA-65 TLS with strict SAN/IP verification.</p>
+    </div>
+    <div class="card proved">
+      <div class="tag">Pillar 02 · Dual-Track Zero Knowledge</div>
+      <h3>Bulletproofs &amp; Post-Quantum VOLEitH</h3>
+      <p>Pairs high-throughput Pedersen + Bulletproofs DvP verification with hash-based <strong>VOLE-in-the-Head (VOLEitH)</strong> post-quantum proofs, unlinkable cohort Merkle eligibility presentations (<code>DeKYX</code>), and canonical PQC conservation proofs (<code>DeCCP</code>).</p>
+    </div>
+    <div class="card checked">
+      <div class="tag">Pillar 03 · Hybrid NIST FIPS PQC</div>
+      <h3><code>ML-DSA-65</code> &amp; <code>ML-KEM-768</code></h3>
+      <p>Enforces <code>X25519MLKEM768</code> hybrid key exchange (FIPS 203) and <code>Ed25519 + ML-DSA-65</code> hybrid dual signatures (FIPS 204) across all 9 repositories—requiring both halves to verify and refusing downgrade to classical-only suites.</p>
+    </div>
+  </div>
+
+  <h2 id="benchmarks">Headline reproducible benchmarks</h2>
+  <p>Every figure below is produced by an open-source Rust benchmark binary on stated hardware. Full JSON artifacts and reproduction scripts live in the <a href="https://github.com/zkFMI/zkpi" rel="noopener">zkpi</a> and <a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener">zkfmi-crypto</a> repositories.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Metric</th><th class="num">Measured Value</th><th>Scope &amp; Construction</th></tr></thead>
+    <tbody>
+      <tr><td>Single-core DvP verification</td><td class="num">7.0 ms</td><td>64-bit Bulletproof settlement rail, single CPU core</td></tr>
+      <tr><td>DvP settlement wire package</td><td class="num">3,424 B</td><td>Complete proof-carrying settlement package at 64-bit width</td></tr>
+      <tr><td>Single-node verification throughput</td><td class="num">217 / s</td><td>One verification node running 8 worker threads</td></tr>
+      <tr><td>External register consistency proof</td><td class="num">96 B</td><td>Constant-size reconciliation proof against external book of record</td></tr>
+      <tr><td>CCP novation cost</td><td class="num">0.53 µs</td><td>Arithmetic novation per trade on committed clearing positions</td></tr>
+      <tr><td>Hybrid PQC signature (<code>Ed25519+ML-DSA-65</code>)</td><td class="num">0.36 ms sign / 0.17 ms verify</td><td>Single x86-64 core; hybrid KEM encapsulate 88.1 µs / decapsulate 79.6 µs</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="gate-box">
+    <h3>Cryptographic Assurance Scope</h3>
+    <p>All cryptographic primitives use pure-Rust, <code>#![forbid(unsafe_code)]</code> implementations with zeroized secrets behind swappable byte-oriented traits for future FIPS-validated backends. Independent third-party cryptographic and smart-contract audits are mandatory prior to routing live client capital.</p>
+  </div>
+</div>

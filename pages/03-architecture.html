@@ -1,0 +1,58 @@
+---
+title: Architecture — Programmable FMI Engine
+description: Central-bank, CCP, and CSD market mechanics expressed as composable proof-gated primitives across four layers and nine open-source repositories.
+path: architecture.html
+section: page
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">ARCHITECTURE · PROGRAMMABLE FMI ENGINE</div>
+    <h1>Central-Bank, CCP, and CSD Market Mechanics as Proof-Gated Primitives.</h1>
+    <p class="lede">zkFMI separates price discovery, clearing, eligibility, and settlement across explicit cryptographic ports—so each layer holds only the minimum secret required for its job.</p>
+  </div>
+</section>
+
+<div class="wrap page-body">
+  <h2 id="heritage">Systemic FMI primitives</h2>
+  <p>Rather than hard-coding a single financial workflow, zkFMI turns proven institutional market infrastructure components into declarative, verifiable modules.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Traditional FMI Model</th><th>Composable zkFMI Primitive</th><th>Cryptographic Guarantee</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RTGS &amp; Liquidity-Saving Netting</strong> (BOJ-NET model)</td><td>Atomic multi-leg commitment settlement and cycle compression</td><td>Zero value creation; exact multi-asset balance conservation</td></tr>
+      <tr><td><strong>Central Clearing &amp; Risk Waterfall</strong> (JSCC model)</td><td>Novation, initial/variation margin (IM/VM), collateral haircuts, pooled default fund, deterministic loss waterfall</td><td>Threshold quorum approval; tranche ordering proved on commitments</td></tr>
+      <tr><td><strong>Book-Entry Securities Settlement</strong> (JASDEC model)</td><td>Atomic BIS DvP Models 1, 2, and 3 plus external register reconciliation</td><td>Both legs move or neither; 96-byte consistency proof against register</td></tr>
+      <tr><td><strong>Programmable Workflow DSL</strong></td><td>Declarative domain rules compiling authority, margin, and settlement policies</td><td>Static policy enforcement without bespoke chain forks</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="spine">Four-layer unopened commitment spine</h2>
+  <p>Values enter as cryptographic commitments and traverse eligibility, oblivious venue or application logic, clearing, and settlement without any intermediary reading plaintext sizes or prices.</p>
+  {{chart:fmi_spine}}
+
+  <h2 id="application">Flagship application built on zkFMI</h2>
+  <div class="spotlight">
+    <div>
+      <div class="tag">APPLICATION · PAYMENT-STREAM RECEIVABLES</div>
+      <h3>Aethel — Programmable Payment-Stream Receivables</h3>
+      <p>Separates origination, credit underwriting, confidential guarantees, funding, and servicing across independent regulated providers via scoped cryptographic authority—settling across the EVM stablecoin rail, zkFMI L1, or attested bank ledgers without holding cash.</p>
+    </div>
+    <a class="btn primary" href="https://aethel.fi/" rel="noopener">Explore aethel.fi ↗</a>
+  </div>
+
+  <h2 id="repos">Open-source repository directory (9 repositories)</h2>
+  <p>Full wire layouts, crate trees, Solidity contracts, and reproducible benchmark harnesses live in the public GitHub organization under MIT license.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Repository</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener"><code>zkfmi-crypto</code></a></td><td>Hybrid NIST PQC (<code>Ed25519+ML-DSA-65</code>, <code>X25519MLKEM768</code>), VOLE-in-the-Head hash-based proofs, PQ channel cipher</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/Umbraind" rel="noopener"><code>Umbraind</code></a></td><td>Zero-TEE distributed 3PC/7PC MPC runtime with default ML-DSA-65 TLS &amp; SAN verification</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/zkpi" rel="noopener"><code>zkpi</code></a></td><td>Proof-carrying payment instructions, threshold range proofs, shared committee &amp; workflow DSL</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/defmi" rel="noopener"><code>defmi</code></a></td><td>Confidential commitment settlement ledger, DvP/PvP, register reconciliation, dedicated non-EVM Avalanche L1 VM</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/deccp" rel="noopener"><code>deccp</code></a></td><td>Decentralized CCP clearing book + immutable Zero-TVL EVM <code>StablecoinNettingRouter.sol</code> &amp; multi-RPC finality verifier</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/dekyx" rel="noopener"><code>dekyx</code></a></td><td>Anonymous KYB/eligibility verification with unlinkable cohort Merkle VOLE-in-the-Head PQC presentations</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/qomm" rel="noopener"><code>qomm</code></a></td><td>Oblivious RFQ market-making venue with publicly verifiable best-execution quote proofs</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/oclob" rel="noopener"><code>oclob</code></a></td><td>Oblivious continuous limit order book with encrypted order splitting and MPC price-time matching</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/aethel" rel="noopener"><code>aethel</code></a></td><td>Programmable payment-stream receivables state machine across zkFMI, EVM USDC/EURC, and attested rails</td></tr>
+    </tbody>
+  </table></div>
+</div>

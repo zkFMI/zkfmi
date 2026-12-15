@@ -279,6 +279,24 @@ body.ja { font-feature-settings: "palt"; }
 body.ja .hero h1 { letter-spacing: 0; line-height: 1.25; }
 @media print { .hdr, .side, .toc, .foot, .search-modal { display: none !important; } .doclayout { display: block; } body { background: #fff; color: #000; } }
 
+/* executive subpages */
+.page-hero { padding: 4rem 0 2.2rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+.page-hero .eyebrow { font-family: var(--mono); color: var(--accent); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.9rem; }
+.page-hero h1 { font-size: clamp(1.95rem, 3.8vw, 3rem); letter-spacing: -0.025em; margin-bottom: 0.9rem; max-width: 24ch; }
+.page-hero .lede { font-size: 1.08rem; color: var(--fg-2); max-width: 68ch; margin: 0; }
+.page-body { padding: 2.5rem 0 2.5rem; }
+.page-body h2:first-child { margin-top: 0.4rem; border-top: 0; padding-top: 0; }
+.gate-box { border: 1px solid var(--line-2); border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: var(--radius); padding: 1.35rem 1.5rem; margin: 2rem 0 0; }
+.gate-box h3 { margin: 0 0 0.55rem; font-size: 1.02rem; color: var(--fg); }
+.gate-box p { margin: 0; color: var(--fg-2); font-size: 0.94rem; }
+.cta-band { margin-top: 2.4rem; padding: 1.6rem 1.8rem; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+.cta-band h3 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+.cta-band p { margin: 0; color: var(--fg-2); font-size: 0.95rem; }
+.spotlight { border: 1px solid var(--line-2); border-top: 3px solid var(--accent-3); border-radius: var(--radius); background: var(--bg-2); padding: 1.5rem 1.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; margin: 1.5rem 0; }
+.spotlight p { margin: 0.35rem 0 0; color: var(--fg-2); max-width: 66ch; }
+.compare td, .compare th { font-size: 0.88rem; }
+.compare th:nth-child(2), .compare td:nth-child(2) { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
 /* Long technical relations retain readable text and locally scrollable math. */
 .technical-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:1rem 0}
 .technical-equation .katex-display{margin:.5rem 0;text-align:left}
