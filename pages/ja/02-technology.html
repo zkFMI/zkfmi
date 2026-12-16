@@ -7,13 +7,13 @@ section: page
 <section class="page-hero">
   <div class="wrap">
     <div class="eyebrow">TECHNOLOGY · アーキテクチャ &amp; 暗号技術</div>
-    <h1>4 層モジュール型の中核 FMI 基盤。TEE 非必須・ハイブリッド耐量子対応。</h1>
-    <p class="lede">4 つの中核 FMI 層を明示的なポートで結合。取引市場や応用アプリは上位層として分離しています。</p>
+    <h1>4&nbsp;層モジュール型の<wbr>中核&nbsp;FMI&nbsp;基盤。<br>TEE&nbsp;非必須・<wbr>ハイブリッド<wbr>耐量子対応。</h1>
+    <p class="lede">4&nbsp;つの<wbr>中核&nbsp;FMI&nbsp;層を<wbr>明示的な<wbr>ポートで結合。<wbr>取引市場や<wbr>応用アプリは<wbr>上位層として<wbr>分離しています。</p>
   </div>
 </section>
 
 <div class="wrap page-body">
-  <h2 id="heritage">中核 FMI 機能と参考モデル</h2>
+  <h2 id="heritage">中核&nbsp;FMI&nbsp;機能と<wbr>参考モデル</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>機能と参考モデル</th><th>実装範囲</th><th>検証境界・前提条件</th></tr></thead>
     <tbody>
@@ -25,30 +25,30 @@ section: page
     </tbody>
   </table></div>
 
-  <h2 id="spine">4 つの中核層と秘匿範囲の前提条件</h2>
+  <h2 id="spine">4&nbsp;つの<wbr>中核層と<wbr>秘匿範囲の<wbr>前提条件</h2>
   <p>秘匿範囲はモジュールと決済方式によって異なります。DeFMI 標準ノートは金額とウォレット鍵を保護しますが資産 ID と決済メタデータは公開されます（資産 ID を秘匿する研究拡張あり）。通常 DeCCP 清算や公開 EVM 網では追加情報が見える場合があります。DeCSD は独立した設計構想、QOMM・OCLOB・Aethel・Umbraind は中核外の上位・独立システムです。</p>
   {{chart:fmi_spine}}
 
-  <h2 id="crypto">暗号・計算基盤の構成要素</h2>
+  <h2 id="crypto">暗号・計算基盤の<wbr>構成要素</h2>
   <div class="three">
     <div class="card hidden">
       <div class="tag">01 · TEE 非必須</div>
-      <h3>MP-SPDZ 構成</h3>
+      <h3>MP-SPDZ&nbsp;構成</h3>
       <p>QOMM・OCLOB は 7 者構成の MP-SPDZ、Umbraind は独立した 3 者研究構成を利用。単一ホスト検証は独立事業者運用を実証しません。</p>
     </div>
     <div class="card proved">
       <div class="tag">02 · コミットメント &amp; 証明</div>
-      <h3>従来方式と耐量子証明</h3>
+      <h3>従来方式と<wbr>耐量子証明</h3>
       <p>従来経路は Pedersen・Bulletproofs・閾値証明、耐量子経路はソルト付き SHA-512 と VOLE-in-the-Head。標準ノート支出は実験段階の Triptych。</p>
     </div>
     <div class="card checked">
       <div class="tag">03 · ハイブリッド耐量子</div>
-      <h3>ML-DSA-65 &amp; ML-KEM-768</h3>
+      <h3>ML-DSA-65&nbsp;&amp;&nbsp;<wbr>ML-KEM-768</h3>
       <p>対応構成で Ed25519 + ML-DSA-65 と X25519 + ML-KEM-768 を併用。証明方式と署名要件は設定依存で、従来暗号部分も残ります。</p>
     </div>
   </div>
 
-  <h2 id="benchmarks">研究ベンチマーク抜粋</h2>
+  <h2 id="benchmarks">研究ベンチマーク<wbr>抜粋</h2>
   <p><a href="https://github.com/zkFMI/defmi" rel="noopener">defmi</a>・<a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener">zkfmi-crypto</a> の研究測定値。測定ごとに処理内容・暗号構成が異なり、ネットワーク確定時間は含みません。EVM アダプターは 5 ネットワーク・7 件の Circle USDC/EURC ドメイン設定を照合済みで、各カストディ接続は個別検証が必要です。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>処理項目</th><th class="num">実測値</th><th>測定条件</th></tr></thead>
@@ -63,17 +63,17 @@ section: page
     </tbody>
   </table></div>
 
-  <h2 id="application">上位アプリケーション紹介</h2>
+  <h2 id="application">上位アプリケーション<wbr>紹介</h2>
   <div class="spotlight">
     <div>
       <div class="tag">継続支払ストリーム債権</div>
-      <h3>Aethel：継続支払ストリーム債権とリスク構造化</h3>
+      <h3>Aethel：<wbr>継続支払<wbr>ストリーム債権と<wbr>リスク構造化</h3>
       <p>署名済み支払ストリーム、小口単位、選択可能な損失区分、保証契約を管理。zkFMI または署名証跡方式で決済します。</p>
     </div>
     <a class="btn primary" href="https://aethel.fi/ja/" rel="noopener">aethel.fi を見る ↗</a>
   </div>
 
-  <h2 id="repos">実装リポジトリ構成</h2>
+  <h2 id="repos">実装リポジトリ<wbr>構成</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>リポジトリ</th><th>位置付け</th><th>役割</th></tr></thead>
     <tbody>

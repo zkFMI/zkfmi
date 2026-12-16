@@ -18,7 +18,7 @@ def skeleton(body):
     out = []
     for m in re.finditer(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", body):
         closing, tag, attrs = m.groups()
-        if tag in ("br",) : continue
+        if tag in ("br", "wbr"): continue
         kept = []
         for a in KEEP_ATTRS:
             am = re.search(r'\b%s="([^"]*)"' % a, attrs)
@@ -31,6 +31,7 @@ def skeleton(body):
     return out
 
 def text_only(body):
+    body = body.replace("<wbr>", "")
     body = re.sub(r"<pre class=\"mermaid\">.*?</pre>", " ", body, flags=re.S)
     return re.sub(r"<[^>]+>", " ", body)
 

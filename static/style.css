@@ -272,8 +272,9 @@ svg.chart .cg { stroke: var(--line); stroke-width: 1; }
 
 /* ja */
 body.ja { font-feature-settings: "palt"; }
-body.ja .hero h1 { letter-spacing: 0; line-height: 1.25; }
-body.ja h1, body.ja h2, body.ja h3, body.ja p, body.ja li, body.ja td, body.ja .stat span { word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
+body.ja .hero h1 { font-size: clamp(1.85rem, 3.7vw, 3.2rem); letter-spacing: 0; line-height: 1.25; }
+body.ja p, body.ja li, body.ja td, body.ja .stat span { word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
+body.ja h1, body.ja h2, body.ja h3, body.ja .lede, body.ja .stat b { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
 @media print { .hdr, .side, .toc, .foot, .search-modal { display: none !important; } .doclayout { display: block; } body { background: #fff; color: #000; } }
 
 /* executive subpages */

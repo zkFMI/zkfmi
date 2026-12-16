@@ -7,37 +7,37 @@ section: page
 <section class="page-hero">
   <div class="wrap">
     <div class="eyebrow">ARCHITECTURE &amp; REGULATORY CONSIDERATIONS</div>
-    <h1>ソフトウェアの設計と規制上の検討事項。</h1>
-    <p class="lede">zkFMI は参加者自身が管理する運用構成に対応します。規制上の位置付けは提供業務、運用体制、適用法令によって異なります。</p>
+    <h1>ソフトウェアの設計と<wbr>規制上の<wbr>検討事項。</h1>
+    <p class="lede">zkFMI&nbsp;は<wbr>参加者自身が<wbr>管理する<wbr>運用構成に<wbr>対応します。<wbr>規制上の位置付けは<wbr>提供業務、<wbr>運用体制、<wbr>適用法令によって<wbr>異なります。</p>
   </div>
 </section>
 
 <div class="wrap page-body">
-  <h2 id="safeguards">4 つの設計境界</h2>
+  <h2 id="safeguards">4&nbsp;つの<wbr>設計境界</h2>
   <div class="grid two">
     <div class="card proved">
       <div class="tag">設計境界 01</div>
-      <h3>参加者による鍵管理</h3>
+      <h3>参加者による<wbr>鍵管理</h3>
       <p>参加者が資産移転用の署名鍵を管理します。委員会ノードは別途プロトコル鍵と MPC シェアを管理し、外部署名装置や範囲限定の事前承認にも対応します。</p>
     </div>
     <div class="card proved">
       <div class="tag">設計境界 02</div>
-      <h3>残高不変型ルーター</h3>
+      <h3>残高不変型<wbr>ルーター</h3>
       <p>EVM アダプターでは資金が支払元から受取先へ直接移転し、<code>StablecoinNettingRouter.sol</code> は各決済処理の前後で対象トークン残高が不変であることを検証します。</p>
     </div>
     <div class="card proved">
       <div class="tag">設計境界 03</div>
-      <h3>管理者バックドアなし</h3>
+      <h3>管理者<wbr>バックドアなし</h3>
       <p>決済ルーターは管理者キー・凍結スイッチ・書換プロキシなしで展開され、中央運営型の市場ではなく参加者主体の構成を想定しています。</p>
     </div>
     <div class="card proved">
       <div class="tag">設計境界 04</div>
-      <h3>明示的な送金承認</h3>
+      <h3>明示的な<wbr>送金承認</h3>
       <p>EVM 側の各支払元が EIP&#8209;3009、EIP&#8209;712 transferFrom、対応トークンの ERC&#8209;1271 で差引送金を承認し、全脚同時成立または全取消で確定します。</p>
     </div>
   </div>
 
-  <h2 id="jurisdictions">主要法域・国際基準での確認観点</h2>
+  <h2 id="jurisdictions">主要法域・<wbr>国際基準での<wbr>確認観点</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>法域・フレームワーク</th><th>導入時の確認観点</th></tr></thead>
     <tbody>
@@ -65,13 +65,13 @@ section: page
   </table></div>
 
   <div class="gate-box">
-    <h3>研究段階のステータスと留意事項</h3>
+    <h3>研究段階の<wbr>ステータスと<wbr>留意事項</h3>
     <p>検証環境向けの研究段階のソフトウェアです。実資産を投入しないでください。本番利用に向けた独立セキュリティ監査は未完了であり、本番導入には法域ごとの法的確認と運用体制の評価が必要です。</p>
   </div>
 
   <div class="cta-band">
     <div>
-      <h3>法務・リスク管理・技術チームと検証を検討する</h3>
+      <h3>法務・リスク管理・<wbr>技術チームと<wbr>検証を検討する</h3>
       <p>管理されたサンドボックス検証とアーキテクチャ確認から開始できます。</p>
     </div>
     <a class="btn primary" href="index.html#pilot">パイロットを見る →</a>

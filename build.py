@@ -194,6 +194,7 @@ def build_nav(L, current, lang):
 
 
 def strip_tags(s):
+    s = s.replace("<wbr>", "")
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
 
 

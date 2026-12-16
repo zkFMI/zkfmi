@@ -8,8 +8,8 @@ section: top
   <div class="wrap">
     <div>
       <div class="eyebrow">MODULAR FINANCIAL MARKET INFRASTRUCTURE</div>
-      <h1>清算・決済を秘匿化。<em>組み合わせて使える基盤。</em></h1>
-      <p class="lede">同時受渡 DvP、アダプタ署名 PvP ライブラリ、分散型中央清算、選択開示型適格性確認、証明付き支払指図をモジュール提供。TEE 非必須・ハイブリッド耐量子暗号対応。</p>
+      <h1>清算・決済を<wbr>秘匿化。<br><em>組み合わせて<wbr>使える<wbr>基盤。</em></h1>
+      <p class="lede">同時受渡&nbsp;DvP、<wbr>アダプタ署名&nbsp;PvP&nbsp;ライブラリ、<wbr>分散型中央清算、<wbr>選択開示型<wbr>適格性確認、<wbr>証明付き支払指図を<wbr>モジュール提供。<wbr>TEE&nbsp;非必須・<wbr>ハイブリッド<wbr>耐量子暗号対応。</p>
       <div class="cta">
         <a class="btn primary" href="technology.html">技術・アーキテクチャを見る →</a>
         <a class="btn" href="#pilot">パイロット検証を始める ↓</a>
@@ -42,36 +42,36 @@ section: top
 
 <div class="strip">
   <div class="wrap">
-    <div class="stat"><b>4 つの基盤層</b><span>単体モジュールから全層まで自在に構成</span></div>
-    <div class="stat"><b>DvP・PvP 対応</b><span>単一台帳 DvP とアダプタ署名 PvP</span></div>
-    <div class="stat"><b>TEE 非必須設計</b><span>コミットメント・ZK・MP-SPDZ（SGX/TDX 不要）</span></div>
-    <div class="stat"><b>ハイブリッド耐量子</b><span>Ed25519+ML-DSA-65・X25519+ML-KEM-768</span></div>
+    <div class="stat"><b>4&nbsp;つの基盤層</b><span>単体モジュールから全層まで自在に構成</span></div>
+    <div class="stat"><b>DvP・PvP&nbsp;対応</b><span>単一台帳 DvP とアダプタ署名 PvP</span></div>
+    <div class="stat"><b>TEE&nbsp;非必須設計</b><span>コミットメント・ZK・MP-SPDZ（SGX/TDX 不要）</span></div>
+    <div class="stat"><b>ハイブリッド<wbr>耐量子</b><span>Ed25519+ML-DSA-65・X25519+ML-KEM-768</span></div>
   </div>
 </div>
 
 <section class="block" id="modules">
   <div class="wrap">
-    <h2>単体でも連携でも使える、4 つの中核 FMI 層</h2>
+    <h2>単体でも<wbr>連携でも使える、<wbr>4&nbsp;つの<wbr>中核&nbsp;FMI&nbsp;層</h2>
     <p>CPMI-IOSCO PFMI や日銀ネット・JSCC・ほふりの業務モデルを参考に設計。取引市場や応用アプリは上位層として独立接続します。</p>
     <div class="grid">
       <div class="card checked">
         <div class="tag">01 · 適格性確認 · DeKYX</div>
-        <h3>秘匿 KYx 認証</h3>
+        <h3>秘匿&nbsp;KYx&nbsp;認証</h3>
         <p>選択的開示、用途別の仮名識別子、失効リスト、再利用防止に加え、コホート型耐量子提示方式に対応します。</p>
       </div>
       <div class="card hidden">
         <div class="tag">02 · 支払指図 · zkPI</div>
-        <h3>証明付き支払指図</h3>
+        <h3>証明付き<wbr>支払指図</h3>
         <p>コミットメント・範囲証明・再利用防止情報を含む閾値署名付き指図。保存則や業務ルールは決済・アプリ側で検証します。</p>
       </div>
       <div class="card proved">
         <div class="tag">03 · 清算 · DeCCP</div>
-        <h3>分散型中央清算（CCP）</h3>
+        <h3>分散型<wbr>中央清算（CCP）</h3>
         <p>閾値承認による証拠金管理、3 種類のグロス・ネット清算、公開/秘匿保証枠、確定的な破綻処理を実行します。</p>
       </div>
       <div class="card proved">
         <div class="tag">04 · 決済 · DeFMI</div>
-        <h3>DvP・PvP・原簿照合</h3>
+        <h3>DvP・PvP・<wbr>原簿照合</h3>
         <p>専用非 EVM Avalanche L1 上の単一台帳 DvP と相手台帳確定エスクローに加え、BIS DvP モデル 1–3・アダプタ PvP・96 B 原簿照合ライブラリを実装。</p>
       </div>
     </div>
@@ -80,23 +80,23 @@ section: top
 
 <section class="block" id="netting">
   <div class="wrap">
-    <h2>導入モジュールの一例：多者間ネッティングと決済レール</h2>
+    <h2>導入モジュールの<wbr>一例：<wbr>多者間ネッティングと<wbr>決済レール</h2>
     <p>DeCCP の代表的なモジュール例。A→B $10M、B→C $10M、C→A $8M の送金総額 <strong>$28M</strong> を、A→C <strong>$2M</strong> の 1 回（完全相殺時は <strong>$0</strong>）へ圧縮します。</p>
     {{chart:netting_example}}
     <div class="three">
       <div class="card checked">
         <div class="tag">中核台帳 · DeFMI</div>
-        <h3>DvP・PvP・原簿照合</h3>
+        <h3>DvP・PvP・<wbr>原簿照合</h3>
         <p>Avalanche L1 上の単一台帳 DvP、委員会署名付きクロス台帳エスクロー、アダプタ PvP ライブラリ、合計残高一致証明（DeCSD は設計段階）。</p>
       </div>
       <div class="card proved">
         <div class="tag">EVM アダプター · DeCCP</div>
-        <h3>残高不変型ルーター</h3>
+        <h3>残高不変型<wbr>ルーター</h3>
         <p>5 ネットワーク・7 件の Circle 公式 USDC/EURC ドメイン設定を収録。EIP&#8209;3009、EIP&#8209;712 transferFrom、対応トークンでの ERC&#8209;1271 を利用可能。</p>
       </div>
       <div class="card hidden">
         <div class="tag">上位市場・応用アプリ</div>
-        <h3>QOMM・OCLOB・Aethel</h3>
+        <h3>QOMM・OCLOB・<wbr>Aethel</h3>
         <p>中核基盤の上位で動く独立システム：秘匿 RFQ（QOMM）、暗号化板（OCLOB）、<a href="https://aethel.fi/ja/" rel="noopener">Aethel</a> ストリーム債権。</p>
       </div>
     </div>
@@ -105,7 +105,7 @@ section: top
 
 <section class="block" id="compare">
   <div class="wrap">
-    <h2>関連インフラとの位置付け</h2>
+    <h2>関連インフラとの<wbr>位置付け</h2>
     <div class="table-wrap"><table class="compare">
       <thead>
         <tr>
@@ -151,12 +151,12 @@ section: top
     <div class="grid two" style="margin-top:1.5rem">
       <a class="card checked" href="technology.html" style="text-decoration:none;color:inherit">
         <div class="tag">技術詳細 · Technology</div>
-        <h3>中核 FMI・上位市場・研究ベンチマーク →</h3>
+        <h3>中核&nbsp;FMI・<wbr>上位市場・<wbr>研究ベンチマーク&nbsp;→</h3>
         <p>4 つの中核層、秘匿範囲の前提条件、ハイブリッド耐量子暗号、測定条件付き実測値、実装リポジトリ。</p>
       </a>
       <a class="card proved" href="regulatory.html" style="text-decoration:none;color:inherit">
         <div class="tag">規制・安全設計 · Regulatory</div>
-        <h3>ソフトウェア設計と規制上の検討事項 →</h3>
+        <h3>ソフトウェア設計と<wbr>規制上の<wbr>検討事項&nbsp;→</h3>
         <p>鍵管理の境界と、FINMA・MiCA/PSD2・AMLR/DORA・CPMI-IOSCO PFMI における導入確認観点。</p>
       </a>
     </div>
@@ -165,12 +165,12 @@ section: top
 
 <section class="block" id="pilot">
   <div class="wrap">
-    <h2>管理されたサンドボックス検証</h2>
+    <h2>管理された<wbr>サンドボックス検証</h2>
     <p>すべての検証は匿名化データ、テスト資産、検証専用の署名鍵のみで行います。</p>
     <div class="grid two">
       <div class="card checked">
         <div class="tag">コース A · 中核 FMI 基盤</div>
-        <h3>DvP・PvP・中央清算サンドボックス</h3>
+        <h3>DvP・PvP・<wbr>中央清算<wbr>サンドボックス</h3>
         <ul>
           <li>DeFMI L1 上の単一台帳 DvP およびクロス台帳エスクロー</li>
           <li>DeCCP の証拠金・グロス/ネット相殺・保証枠・破綻処理</li>
@@ -179,7 +179,7 @@ section: top
       </div>
       <div class="card proved">
         <div class="tag">コース B · 60 日 EVM 検証</div>
-        <h3>USDC・EURC ネッティング検証</h3>
+        <h3>USDC・EURC&nbsp;<wbr>ネッティング検証</h3>
         <ul>
           <li>1〜30 日目：30 日分の匿名 CSV から 10 営業日以内に削減試算を提示</li>
           <li>31〜60 日目：Fuji・Sepolia の USDC テストネットとテストウォレットで検証</li>
@@ -196,7 +196,7 @@ section: top
       </div>
     </div>
     <div class="gate-box" style="margin-top:1.4rem">
-      <h3>研究段階・監査方針</h3>
+      <h3>研究段階・<wbr>監査方針</h3>
       <p>検証環境向けの研究段階のソフトウェアです。実資産を投入しないでください。本番利用に向けた独立セキュリティ監査は未完了であり、本番導入には法域ごとの法的・運用評価が必要です。</p>
     </div>
   </div>
