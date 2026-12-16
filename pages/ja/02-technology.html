@@ -1,89 +1,91 @@
 ---
-title: 技術・仕組み：モジュール FMI 基盤と耐量子暗号設計
-description: 日銀ネット・JSCC・ほふりの機能を 4 層の秘匿モジュールへ分解し、TEE 不使用の分散 MPC と NIST 耐量子暗号で保護する zkFMI の技術構成。
+title: 技術・仕組み：中核 FMI 構成と研究ベンチマーク
+description: 4 層の中核 FMI（zkfmi-crypto・DeKYX/zkPI・DeCCP・DeFMI）、秘匿範囲の前提条件、ハイブリッド耐量子暗号対応、測定条件付き研究ベンチマーク、上位市場・アプリ群。
 path: technology.html
 section: page
 ---
 <section class="page-hero">
   <div class="wrap">
     <div class="eyebrow">TECHNOLOGY · アーキテクチャ &amp; 暗号技術</div>
-    <h1>モジュール構造の秘匿金融インフラで、特定チップ不要・耐量子暗号を実現。</h1>
-    <p class="lede">4 つの独立層を暗号証明で結合。単一チップ（TEE）依存と将来の量子解読リスクを排除します。</p>
+    <h1>4 層モジュール型の中核 FMI 基盤。TEE 非必須・ハイブリッド耐量子対応。</h1>
+    <p class="lede">4 つの中核 FMI 層を明示的なポートで結合。取引市場や応用アプリは上位層として分離しています。</p>
   </div>
 </section>
 
 <div class="wrap page-body">
-  <h2 id="heritage">基幹金融インフラ機能のモジュール化</h2>
+  <h2 id="heritage">中核 FMI 機能と参考モデル</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>モジュールと参照モデル</th><th>機能</th><th>暗号による保証</th></tr></thead>
+    <thead><tr><th>機能と参考モデル</th><th>実装範囲</th><th>検証境界・前提条件</th></tr></thead>
     <tbody>
-      <tr><td><strong>流動性節約型ネッティング</strong>（日銀ネット）</td><td>多者間の支払ループ相殺・差引決済</td><td>資産ごとの総支払＝総受取を証明</td></tr>
-      <tr><td><strong>中央清算</strong>（JSCC）</td><td>債務引受・証拠金・ヘアカット・破綻処理</td><td>建玉を伏せたまま証拠金充足を検証</td></tr>
-      <tr><td><strong>同時受渡決済</strong>（ほふり）</td><td>BIS DvP（モデル 1・2・3）・外部原簿照合</td><td>証券と資金の同時移転（96 B 証明）</td></tr>
-      <tr><td><strong>業務ルール DSL</strong></td><td>承認・証拠金・決済条件の定義ファイル</td><td>チェーン改修なしで実行前ルール検証</td></tr>
+      <tr><td><strong>同時受渡 DvP</strong>（参考：ほふり · DeFMI）</td><td>Avalanche L1 上の単一台帳 DvP。BIS モデル 1–3・96 B 原簿照合をライブラリ実装</td><td>両脚検証後に状態更新。DeCSD は設計段階</td></tr>
+      <tr><td><strong>クロス台帳 PvP</strong>（DeFMI）</td><td>アダプタ署名 PvP ライブラリ。VM のクロス台帳エスクローは相手台帳確定受領証を使用</td><td>アダプタは観測時間差に依存。VM は委員会受領証が必須</td></tr>
+      <tr><td><strong>中央清算</strong>（参考：JSCC · DeCCP）</td><td>証拠金、公開/秘匿保証枠、確定的な破綻時損失処理</td><td>閾値承認と決済証跡の一致を確認（免許清算機関ではない）</td></tr>
+      <tr><td><strong>多者間ネッティング</strong>（参考：日銀ネット · DeCCP）</td><td>Gross-Gross / Gross-Net / Net-Net の 3 方式</td><td>資産別の保存則を検証。残高不変型 EVM アダプター併用可</td></tr>
+      <tr><td><strong>適格性・zkPI</strong>（DeKYX / zkPI）</td><td>用途限定 KYx 認証と閾値署名付き支払指図</td><td>選択開示・失効リスト・再利用防止。コホート型耐量子方式あり</td></tr>
     </tbody>
   </table></div>
 
-  <h2 id="spine">4 つの独立層と一貫した秘匿連携</h2>
-  <p>金額・価格は入口で暗号化され、各層は中身を開かず証明のみを検証します。</p>
+  <h2 id="spine">4 つの中核層と秘匿範囲の前提条件</h2>
+  <p>秘匿範囲はモジュールと決済方式によって異なります。DeFMI 標準ノートは金額とウォレット鍵を保護しますが資産 ID と決済メタデータは公開されます（資産 ID を秘匿する研究拡張あり）。通常 DeCCP 清算や公開 EVM 網では追加情報が見える場合があります。DeCSD は独立した設計構想、QOMM・OCLOB・Aethel・Umbraind は中核外の上位・独立システムです。</p>
   {{chart:fmi_spine}}
 
-  <h2 id="crypto">安全性を支える 3 つの暗号技術</h2>
+  <h2 id="crypto">暗号・計算基盤の構成要素</h2>
   <div class="three">
     <div class="card hidden">
-      <div class="tag">01 · TEE 不使用</div>
-      <h3>Umbraind MPC</h3>
-      <p>暗号化データを 3 台または 7 台の独立サーバーで分散計算。SGX/TDX チップ上で復号しません。</p>
+      <div class="tag">01 · TEE 非必須</div>
+      <h3>MP-SPDZ 構成</h3>
+      <p>QOMM・OCLOB は 7 者構成の MP-SPDZ、Umbraind は独立した 3 者研究構成を利用。単一ホスト検証は独立事業者運用を実証しません。</p>
     </div>
     <div class="card proved">
-      <div class="tag">02 · 秘匿検証</div>
-      <h3>Bulletproofs &amp; VOLEitH</h3>
-      <p>高速 DvP 検証用の Bulletproofs と、耐量子ハッシュ証明（VOLE-in-the-Head）を併用します。</p>
+      <div class="tag">02 · コミットメント &amp; 証明</div>
+      <h3>従来方式と耐量子証明</h3>
+      <p>従来経路は Pedersen・Bulletproofs・閾値証明、耐量子経路はソルト付き SHA-512 と VOLE-in-the-Head。標準ノート支出は実験段階の Triptych。</p>
     </div>
     <div class="card checked">
-      <div class="tag">03 · 耐量子暗号</div>
+      <div class="tag">03 · ハイブリッド耐量子</div>
       <h3>ML-DSA-65 &amp; ML-KEM-768</h3>
-      <p>NIST FIPS 204 署名（Ed25519 + ML-DSA-65）と FIPS 203 鍵交換（X25519 + ML-KEM-768）を全 9 リポジトリに標準搭載。</p>
+      <p>対応構成で Ed25519 + ML-DSA-65 と X25519 + ML-KEM-768 を併用。証明方式と署名要件は設定依存で、従来暗号部分も残ります。</p>
     </div>
   </div>
 
-  <h2 id="benchmarks">実測パフォーマンス</h2>
-  <p><a href="https://github.com/zkFMI/zkpi" rel="noopener">zkpi</a>・<a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener">zkfmi-crypto</a> の公開ベンチマーク実測値。EVM レールは Ethereum・Avalanche・Base・Fuji・Sepolia の公式 Circle USDC/EURC 全 7 コントラクトで検証済みです。</p>
+  <h2 id="benchmarks">研究ベンチマーク抜粋</h2>
+  <p><a href="https://github.com/zkFMI/defmi" rel="noopener">defmi</a>・<a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener">zkfmi-crypto</a> の研究測定値。測定ごとに処理内容・暗号構成が異なり、ネットワーク確定時間は含みません。EVM アダプターは 5 ネットワーク・7 件の Circle USDC/EURC ドメイン設定を照合済みで、各カストディ接続は個別検証が必要です。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>処理項目</th><th class="num">実測値</th><th>内容</th></tr></thead>
+    <thead><tr><th>処理項目</th><th class="num">実測値</th><th>測定条件</th></tr></thead>
     <tbody>
-      <tr><td>DvP 証明検証</td><td class="num">7.0 ms</td><td>64 ビット秘匿 DvP 証明（CPU 1 コア）</td></tr>
-      <tr><td>決済メッセージ</td><td class="num">3,424 B</td><td>暗号証明付き決済指図の全体サイズ</td></tr>
-      <tr><td>検証スループット</td><td class="num">217 / s</td><td>単一サーバー（8 スレッド）での検証件数</td></tr>
-      <tr><td>外部原簿照合</td><td class="num">96 B</td><td>外部証券原簿との残高一致証明</td></tr>
-      <tr><td>清算債務引受</td><td class="num">0.53 µs</td><td>暗号化建玉の 1 約定あたり更新時間</td></tr>
-      <tr><td>耐量子ハイブリッド署名</td><td class="num">0.36 ms / 0.17 ms</td><td>Ed25519 + ML-DSA-65 署名/検証（KEM: 88.1 / 79.6 µs）</td></tr>
+      <tr><td>ローカル DvP 決済</td><td class="num">7.0 ms</td><td>64 ビット Bulletproofs ローカル settle()、25 回中央値</td></tr>
+      <tr><td>DvP パッケージサイズ</td><td class="num">3,424 B</td><td>同 64 ビットベンチマークの算定パッケージサイズ</td></tr>
+      <tr><td>検証スループット</td><td class="num">217 / s</td><td>別測定の 40 ビット検証のみ、8 ワーカープロセス</td></tr>
+      <tr><td>外部原簿照合</td><td class="num">96 B</td><td>外部原簿との合計残高一致証明（16〜4,096 ポジション）</td></tr>
+      <tr><td>清算債務引受</td><td class="num">0.53 µs</td><td>256 取引一括処理における 1 取引あたりのコミットメント更新</td></tr>
+      <tr><td>ハイブリッド署名</td><td class="num">0.36 ms / 0.17 ms</td><td>Ed25519 + ML-DSA-65 署名生成／検証、単一コア中央値</td></tr>
+      <tr><td>ハイブリッド KEM</td><td class="num">88.1 µs / 79.6 µs</td><td>X25519 + ML-KEM-768 カプセル化／復号、単一コア中央値</td></tr>
     </tbody>
   </table></div>
 
-  <h2 id="application">zkFMI 採用プロダクト</h2>
+  <h2 id="application">上位アプリケーション紹介</h2>
   <div class="spotlight">
     <div>
-      <div class="tag">継続支払・債権ファイナンス</div>
-      <h3>Aethel：継続的な支払契約の債権化基盤</h3>
-      <p>B2B・給与・B2C の継続支払契約を独立した役割で資金化し、USDC/EURC 口座・zkFMI・銀行口座間で直接決済。</p>
+      <div class="tag">継続支払ストリーム債権</div>
+      <h3>Aethel：継続支払ストリーム債権とリスク構造化</h3>
+      <p>署名済み支払ストリーム、小口単位、選択可能な損失区分、保証契約を管理。zkFMI または署名証跡方式で決済します。</p>
     </div>
     <a class="btn primary" href="https://aethel.fi/ja/" rel="noopener">aethel.fi を見る ↗</a>
   </div>
 
-  <h2 id="repos">オープンソース（全 9 リポジトリ）</h2>
+  <h2 id="repos">実装リポジトリ構成</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>リポジトリ</th><th>役割</th></tr></thead>
+    <thead><tr><th>リポジトリ</th><th>位置付け</th><th>役割</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener"><code>zkfmi-crypto</code></a></td><td>耐量子ハイブリッド署名・鍵交換・暗号通信・ハッシュ ZK 証明。</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/Umbraind" rel="noopener"><code>Umbraind</code></a></td><td>TEE 不使用の分散秘密計算（MPC）実行基盤。</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/zkpi" rel="noopener"><code>zkpi</code></a></td><td>秘匿支払指図・残高証明・承認管理・業務ルール DSL。</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/defmi" rel="noopener"><code>defmi</code></a></td><td>多資産 DvP 決済台帳・外部原簿照合・Avalanche L1 VM。</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/deccp" rel="noopener"><code>deccp</code></a></td><td>多者間清算・証拠金エンジン・残高ゼロ USDC/EURC ルーター。</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/dekyx" rel="noopener"><code>dekyx</code></a></td><td>名寄せを防ぐ法人確認（KYB）・参加資格証明。</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/qomm" rel="noopener"><code>qomm</code></a></td><td>最良執行を証明できる秘匿 RFQ 市場。</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/oclob" rel="noopener"><code>oclob</code></a></td><td>MPC による暗号化価格・時間優先の板取引（CLOB）。</td></tr>
-      <tr><td><a href="https://github.com/zkFMI/aethel" rel="noopener"><code>aethel</code></a></td><td>B2B・給与・B2C の継続支払債権化オーケストレーション。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/zkfmi-crypto" rel="noopener"><code>zkfmi-crypto</code></a></td><td>中核 FMI</td><td>共通暗号、ハイブリッド署名/KEM、ソルト付き SHA-512・VOLE-in-the-Head 証明。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/dekyx" rel="noopener"><code>dekyx</code></a></td><td>中核 FMI</td><td>用途別適格性認証（KYx）、失効リスト、再利用防止台帳、コホート型耐量子方式。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/zkpi" rel="noopener"><code>zkpi</code></a></td><td>中核 FMI</td><td>支払指図、閾値委員会、共有証明、MP-SPDZ 連携、業務ルール DSL。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/deccp" rel="noopener"><code>deccp</code></a></td><td>中核 FMI</td><td>分散型 CCP：証拠金、グロス/ネット清算、保証枠、破綻処理、残高不変型 EVM アダプター。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/defmi" rel="noopener"><code>defmi</code></a></td><td>中核 FMI</td><td>決済台帳、Avalanche L1 VM、SDK、BIS DvP・アダプタ PvP ライブラリ、原簿一致証明。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/qomm" rel="noopener"><code>qomm</code></a></td><td>上位市場</td><td>zkPI を介して DeFMI で決済する秘匿 RFQ 市場。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/oclob" rel="noopener"><code>oclob</code></a></td><td>上位市場</td><td>照合前に注文順序を確定し、注文内容に基づく先回りを抑える暗号化継続指値板。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/aethel" rel="noopener"><code>aethel</code></a></td><td>上位アプリ</td><td>継続支払ストリーム債権、小口単位、損失区分、保証管理、譲渡引き渡し。</td></tr>
+      <tr><td><a href="https://github.com/zkFMI/Umbraind" rel="noopener"><code>Umbraind</code></a></td><td>研究アプリ</td><td>合成銀行データと zkFMI 系 3 者構成 MP-SPDZ を再利用する独立した与信審査研究。</td></tr>
     </tbody>
   </table></div>
 </div>

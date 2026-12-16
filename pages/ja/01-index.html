@@ -1,6 +1,6 @@
 ---
 title: モジュール型の秘匿金融市場インフラ基盤
-description: 秘匿取引・中央清算・多資産 DvP・流動性節約型ネッティングを自在に組み合わせるオープンソース金融インフラ。資産預託ゼロ・TEE 不使用・NIST 耐量子暗号。
+description: 単一台帳 DvP、アダプタ署名 PvP ライブラリ、分散型中央清算（DeCCP）、秘匿適格性確認（DeKYX）、証明付き支払指図（zkPI）を提供する研究段階のオープンソース FMI 基盤。
 path: index.html
 section: top
 ---
@@ -8,8 +8,8 @@ section: top
   <div class="wrap">
     <div>
       <div class="eyebrow">MODULAR FINANCIAL MARKET INFRASTRUCTURE</div>
-      <h1>取引・清算・決済を秘匿化。<em>組み合わせて使える基盤。</em></h1>
-      <p class="lede">秘匿取引・中央清算・多資産 DvP・流動性節約型ネッティングをモジュール提供。資金預託ゼロ、特定チップ（TEE）不使用、NIST 耐量子暗号標準。</p>
+      <h1>清算・決済を秘匿化。<em>組み合わせて使える基盤。</em></h1>
+      <p class="lede">同時受渡 DvP、アダプタ署名 PvP ライブラリ、分散型中央清算、選択開示型適格性確認、証明付き支払指図をモジュール提供。TEE 非必須・ハイブリッド耐量子暗号対応。</p>
       <div class="cta">
         <a class="btn primary" href="technology.html">技術・アーキテクチャを見る →</a>
         <a class="btn" href="#pilot">パイロット検証を始める ↓</a>
@@ -21,20 +21,20 @@ section: top
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg-3)"/></marker>
         </defs>
         <rect x="20" y="14" width="480" height="72" rx="10" fill="var(--bg-2)" stroke="var(--line-2)" stroke-width="1.2"/>
-        <text x="38" y="36" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.2">1. 参加資格・業務ルール DSL · DeKYX / zkPI</text>
-        <text x="38" y="62" fill="var(--fg)" font-size="13.5" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">身元を伏せた適格性検証と柔軟なルール定義</text>
+        <text x="38" y="36" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.2">1. 共通暗号基盤 · zkfmi-crypto</text>
+        <text x="38" y="62" fill="var(--fg)" font-size="13.5" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">ハイブリッド ML-DSA-65 / ML-KEM-768・ハッシュ証明</text>
         <line x1="260" y1="86" x2="260" y2="108" stroke="var(--fg-3)" stroke-width="1.3" marker-end="url(#arr)"/>
         <rect x="20" y="110" width="480" height="72" rx="10" fill="var(--bg-2)" stroke="var(--line-2)" stroke-width="1.2"/>
-        <text x="38" y="132" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.2">2. 秘匿取引市場 · QOMM / OCLOB</text>
-        <text x="38" y="158" fill="var(--fg)" font-size="13.5" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">注文を外部に明かさない RFQ 見積・板取引</text>
+        <text x="38" y="132" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.2">2. 適格性・支払指図・MPC 連携 · DeKYX / zkPI</text>
+        <text x="38" y="158" fill="var(--fg)" font-size="13.5" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">用途限定 KYx・証明付き支払指図・MP-SPDZ</text>
         <line x1="260" y1="182" x2="260" y2="204" stroke="var(--fg-3)" stroke-width="1.3" marker-end="url(#arr)"/>
         <rect x="20" y="206" width="480" height="72" rx="10" fill="var(--bg-2)" stroke="var(--line-2)" stroke-width="1.2"/>
-        <text x="38" y="228" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.2">3. 清算・証拠金・ネッティング · DeCCP / EVM</text>
-        <text x="38" y="254" fill="var(--fg)" font-size="13.5" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">債務引受・ヘアカット・破綻損失処理・多者間相殺</text>
+        <text x="38" y="228" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.2">3. 清算・リスク管理 · DeCCP</text>
+        <text x="38" y="254" fill="var(--fg)" font-size="13.5" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">証拠金・グロス/ネット相殺・保証枠・破綻処理</text>
         <line x1="260" y1="278" x2="260" y2="300" stroke="var(--fg-3)" stroke-width="1.3" marker-end="url(#arr)"/>
         <rect x="20" y="302" width="480" height="68" rx="10" fill="var(--bg-2)" stroke="var(--accent)" stroke-width="1.4"/>
-        <text x="38" y="324" fill="var(--accent)" font-size="9.5" letter-spacing="1.2">4. 同時受渡・口座決済 · DeFMI / 既存口座</text>
-        <text x="38" y="349" fill="var(--fg)" font-size="13.5" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">BIS 準拠 DvP（モデル 1–3）・原簿照合・カストディ連携</text>
+        <text x="38" y="324" fill="var(--accent)" font-size="9.5" letter-spacing="1.2">4. 決済・原簿照合 · DeFMI</text>
+        <text x="38" y="349" fill="var(--fg)" font-size="13.5" font-family="Inter, Hiragino Sans, sans-serif" font-weight="600">単一台帳 DvP・PvP ライブラリ・原簿一致証明</text>
       </svg>
     </div>
   </div>
@@ -42,37 +42,37 @@ section: top
 
 <div class="strip">
   <div class="wrap">
-    <div class="stat"><b>4 つの FMI 層</b><span>単体から全層まで自在に構成</span></div>
-    <div class="stat"><b>資産預託ゼロ</b><span>資産と鍵は常に自社口座で管理</span></div>
-    <div class="stat"><b>特定チップ非依存</b><span>分散 MPC で SGX/TEE 不使用</span></div>
-    <div class="stat"><b>耐量子暗号標準</b><span>ML-DSA-65・ML-KEM-768 · 7.0 ms</span></div>
+    <div class="stat"><b>4 つの基盤層</b><span>単体モジュールから全層まで自在に構成</span></div>
+    <div class="stat"><b>DvP・PvP 対応</b><span>単一台帳 DvP とアダプタ署名 PvP</span></div>
+    <div class="stat"><b>TEE 非必須設計</b><span>コミットメント・ZK・MP-SPDZ（SGX/TDX 不要）</span></div>
+    <div class="stat"><b>ハイブリッド耐量子</b><span>Ed25519+ML-DSA-65・X25519+ML-KEM-768</span></div>
   </div>
 </div>
 
 <section class="block" id="modules">
   <div class="wrap">
-    <h2>単体でも連携でも使える、4 つの中核モジュール</h2>
-    <p>日銀ネット・JSCC・ほふりの実務ルールを、暗号証明でつながる独立モジュールとして実装しています。</p>
+    <h2>単体でも連携でも使える、4 つの中核 FMI 層</h2>
+    <p>CPMI-IOSCO PFMI や日銀ネット・JSCC・ほふりの業務モデルを参考に設計。取引市場や応用アプリは上位層として独立接続します。</p>
     <div class="grid">
       <div class="card checked">
-        <div class="tag">01 · 適格性 &amp; DSL</div>
-        <h3>参加資格とルール定義</h3>
-        <p>名寄せを防ぐ法人確認（DeKYX）と、上限・決済条件を記述できる業務ルール DSL（zkPI）。</p>
+        <div class="tag">01 · 適格性確認 · DeKYX</div>
+        <h3>秘匿 KYx 認証</h3>
+        <p>選択的開示、用途別の仮名識別子、失効リスト、再利用防止に加え、コホート型耐量子提示方式に対応します。</p>
       </div>
       <div class="card hidden">
-        <div class="tag">02 · 秘匿取引市場</div>
-        <h3>秘匿 RFQ・板取引</h3>
-        <p>最良執行を証明できる秘匿 RFQ（QOMM）と、注文を暗号化したまま照合する板取引（OCLOB）。</p>
+        <div class="tag">02 · 支払指図 · zkPI</div>
+        <h3>証明付き支払指図</h3>
+        <p>コミットメント・範囲証明・再利用防止情報を含む閾値署名付き指図。保存則や業務ルールは決済・アプリ側で検証します。</p>
       </div>
       <div class="card proved">
-        <div class="tag">03 · 清算・相殺</div>
-        <h3>中央清算とネッティング</h3>
-        <p>債務引受・証拠金・破綻損失処理（JSCC）に加え、流動性節約型ネッティング（日銀ネット）に対応。</p>
+        <div class="tag">03 · 清算 · DeCCP</div>
+        <h3>分散型中央清算（CCP）</h3>
+        <p>閾値承認による証拠金管理、3 種類のグロス・ネット清算、公開/秘匿保証枠、確定的な破綻処理を実行します。</p>
       </div>
       <div class="card proved">
-        <div class="tag">04 · 最終決済</div>
-        <h3>多資産 DvP・口座決済</h3>
-        <p>BIS DvP（モデル 1・2・3）、96 バイト外部原簿照合、既存カストディ口座間の直接決済を完結。</p>
+        <div class="tag">04 · 決済 · DeFMI</div>
+        <h3>DvP・PvP・原簿照合</h3>
+        <p>専用非 EVM Avalanche L1 上の単一台帳 DvP と相手台帳確定エスクローに加え、BIS DvP モデル 1–3・アダプタ PvP・96 B 原簿照合ライブラリを実装。</p>
       </div>
     </div>
   </div>
@@ -80,24 +80,24 @@ section: top
 
 <section class="block" id="netting">
   <div class="wrap">
-    <h2>導入モジュールの一例：ネッティングと口座間決済</h2>
-    <p>事業会社財務・PSP 向けの代表例。A→B $10M、B→C $10M、C→A $8M の総額 <strong>$28M</strong> を、A→C <strong>$2M</strong> の 1 回（完全相殺時は <strong>$0</strong>）へ圧縮します。</p>
+    <h2>導入モジュールの一例：多者間ネッティングと決済レール</h2>
+    <p>DeCCP の代表的なモジュール例。A→B $10M、B→C $10M、C→A $8M の送金総額 <strong>$28M</strong> を、A→C <strong>$2M</strong> の 1 回（完全相殺時は <strong>$0</strong>）へ圧縮します。</p>
     {{chart:netting_example}}
     <div class="three">
-      <div class="card proved">
-        <div class="tag">口座連携 · USDC / EURC</div>
-        <h3>既存カストディ直接決済</h3>
-        <p>Taurus・Sygnum・Fireblocks・Safe から EIP&#8209;3009・EIP&#8209;712・ERC&#8209;1271 で公式 USDC/EURC を決済。</p>
-      </div>
       <div class="card checked">
-        <div class="tag">台帳連携 · DeFMI</div>
-        <h3>多資産 DvP と原簿照合</h3>
-        <p>専用 Avalanche L1 仮想マシンで秘匿清算・同時受渡（DvP）・外部証券原簿照合を実行。</p>
+        <div class="tag">中核台帳 · DeFMI</div>
+        <h3>DvP・PvP・原簿照合</h3>
+        <p>Avalanche L1 上の単一台帳 DvP、委員会署名付きクロス台帳エスクロー、アダプタ PvP ライブラリ、合計残高一致証明（DeCSD は設計段階）。</p>
+      </div>
+      <div class="card proved">
+        <div class="tag">EVM アダプター · DeCCP</div>
+        <h3>残高不変型ルーター</h3>
+        <p>5 ネットワーク・7 件の Circle 公式 USDC/EURC ドメイン設定を収録。EIP&#8209;3009、EIP&#8209;712 transferFrom、対応トークンでの ERC&#8209;1271 を利用可能。</p>
       </div>
       <div class="card hidden">
-        <div class="tag">応用基盤 · Aethel</div>
-        <h3>B2B・給与・B2C 債権化</h3>
-        <p><a href="https://aethel.fi/ja/" rel="noopener">Aethel</a> と連携し、B2B・給与・B2C 支払契約を口座や銀行間で直接決済。</p>
+        <div class="tag">上位市場・応用アプリ</div>
+        <h3>QOMM・OCLOB・Aethel</h3>
+        <p>中核基盤の上位で動く独立システム：秘匿 RFQ（QOMM）、暗号化板（OCLOB）、<a href="https://aethel.fi/ja/" rel="noopener">Aethel</a> ストリーム債権。</p>
       </div>
     </div>
   </div>
@@ -105,79 +105,59 @@ section: top
 
 <section class="block" id="compare">
   <div class="wrap">
-    <h2>主要ネットワークとの比較</h2>
+    <h2>関連インフラとの位置付け</h2>
     <div class="table-wrap"><table class="compare">
       <thead>
         <tr>
-          <th>比較項目</th>
-          <th>zkFMI</th>
-          <th>Canton Network</th>
-          <th>Cycles Prime</th>
-          <th>Circle CPN</th>
-          <th>Copper ClearLoop</th>
+          <th>システム</th>
+          <th>主な機能範囲</th>
+          <th>秘匿アプローチ</th>
+          <th>運用・接続形態</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>機能範囲</strong></td>
-          <td class="yes">RFQ/板・CCP 清算・DvP・相殺・DSL</td>
-          <td>トークン化資産台帳</td>
-          <td>多者間ネッティング特化</td>
-          <td>2 者間支払ルーティング</td>
-          <td>カストディ市場外決済</td>
+          <td><strong>zkFMI</strong></td>
+          <td class="yes">中核 FMI：DvP・PvP ライブラリ・CCP 清算・相殺・KYx・zkPI</td>
+          <td class="yes">コミットメント・ZK・MP-SPDZ（TEE 非必須・可視範囲は構成依存）</td>
+          <td class="yes">参加者管理の Avalanche L1、Rust ライブラリ、残高不変型 EVM アダプター</td>
         </tr>
         <tr>
-          <td><strong>資産保管</strong></td>
-          <td class="yes">自社銀行・原簿・カストディ（中継 $0）</td>
-          <td>Canton ノード台帳</td>
-          <td>運営者ソルバー</td>
-          <td>提携銀行経由</td>
-          <td>Copper 口座預託</td>
+          <td><strong>Canton Network</strong></td>
+          <td>アプリワークフロー対応の分散台帳</td>
+          <td>参加者別の取引可視性</td>
+          <td>Canton 参加ノード・バリデータ網</td>
         </tr>
         <tr>
-          <td><strong>秘匿方式</strong></td>
-          <td class="yes">分散 MPC＋ゼロ知識証明（TEE 不使用）</td>
-          <td>サブ取引分割</td>
-          <td>Intel SGX/TDX 依存</td>
-          <td>ハブ・提携行に可視</td>
-          <td>カストディアンに可視</td>
+          <td><strong>Cycles Prime</strong></td>
+          <td>多者間債務圧縮</td>
+          <td>秘匿計算</td>
+          <td>専用クリアリング網との連携</td>
         </tr>
         <tr>
-          <td><strong>既存接続</strong></td>
-          <td class="yes">既存口座の直接署名＋外部原簿照合</td>
-          <td>Canton への資産移行</td>
-          <td>専用ソルバー / Arc</td>
-          <td>CPN 提携行経由</td>
-          <td>Copper 口座統合</td>
+          <td><strong>Circle CPN</strong></td>
+          <td>法定通貨・ステーブルコイン支払ネットワーク</td>
+          <td>ネットワーク・提携機関可視</td>
+          <td>認可金融機関ネットワーク</td>
         </tr>
         <tr>
-          <td><strong>耐量子性</strong></td>
-          <td class="yes">NIST ハイブリッド耐量子暗号</td>
-          <td>従来 ECC</td>
-          <td>従来 ECC</td>
-          <td>従来 TLS / ECC</td>
-          <td>従来 TLS / ECC</td>
-        </tr>
-        <tr>
-          <td><strong>規制立場</strong></td>
-          <td class="yes">純粋ソフトウェア（資金・鍵不保持）</td>
-          <td>バリデータ運営枠組み</td>
-          <td>市場別ライセンス検討</td>
-          <td>認可金融機関網</td>
-          <td>カストディ規制業務</td>
+          <td><strong>Copper ClearLoop</strong></td>
+          <td>市場外決済・担保管理インフラ</td>
+          <td>カストディ網内での可視性</td>
+          <td>カストディ決済ネットワーク連携</td>
         </tr>
       </tbody>
     </table></div>
     <div class="grid two" style="margin-top:1.5rem">
       <a class="card checked" href="technology.html" style="text-decoration:none;color:inherit">
         <div class="tag">技術詳細 · Technology</div>
-        <h3>4 層アーキテクチャ・暗号・実測値 →</h3>
-        <p>TEE 不使用の Umbraind MPC、NIST 耐量子証明、全 9 リポジトリの構成。</p>
+        <h3>中核 FMI・上位市場・研究ベンチマーク →</h3>
+        <p>4 つの中核層、秘匿範囲の前提条件、ハイブリッド耐量子暗号、測定条件付き実測値、実装リポジトリ。</p>
       </a>
       <a class="card proved" href="regulatory.html" style="text-decoration:none;color:inherit">
         <div class="tag">規制・安全設計 · Regulatory</div>
-        <h3>非預託の安全設計と主要法域の整合性 →</h3>
-        <p>FINMA GwV 第 4 条 1 項 (b)、EU MiCA・PSD2 第 3 条 (j)/(n)、AMLR、DORA、PFMI。</p>
+        <h3>ソフトウェア設計と規制上の検討事項 →</h3>
+        <p>鍵管理の境界と、FINMA・MiCA/PSD2・AMLR/DORA・CPMI-IOSCO PFMI における導入確認観点。</p>
       </a>
     </div>
   </div>
@@ -185,39 +165,39 @@ section: top
 
 <section class="block" id="pilot">
   <div class="wrap">
-    <h2>モジュール単位のサンドボックス検証</h2>
-    <p>すべて匿名化データとテストネット限定で実施し、本番資金や秘密鍵には触れません。</p>
+    <h2>管理されたサンドボックス検証</h2>
+    <p>すべての検証は匿名化データ、テスト資産、検証専用の署名鍵のみで行います。</p>
     <div class="grid two">
       <div class="card checked">
-        <div class="tag">コース A · 市場・清算基盤</div>
-        <h3>秘匿取引・中央清算・DvP 検証</h3>
+        <div class="tag">コース A · 中核 FMI 基盤</div>
+        <h3>DvP・PvP・中央清算サンドボックス</h3>
         <ul>
-          <li>秘匿 RFQ（QOMM）および暗号化板取引（OCLOB）の試行</li>
-          <li>JSCC 型ノベーション・証拠金・破綻時損失処理の検証</li>
-          <li>多資産 DvP・96 バイト原簿照合・業務ルール DSL の確認</li>
+          <li>DeFMI L1 上の単一台帳 DvP およびクロス台帳エスクロー</li>
+          <li>DeCCP の証拠金・グロス/ネット相殺・保証枠・破綻処理</li>
+          <li>DeKYX の用途限定適格性確認と 96 B 外部原簿照合</li>
         </ul>
       </div>
       <div class="card proved">
-        <div class="tag">コース B · 60 日口座連携</div>
-        <h3>流動性節約型ネッティング検証</h3>
+        <div class="tag">コース B · 60 日 EVM 検証</div>
+        <h3>USDC・EURC ネッティング検証</h3>
         <ul>
-          <li>1〜30 日目：30 日分の匿名 CSV から 10 営業日以内に試算提示</li>
-          <li>31〜60 日目：Taurus・Sygnum・Fireblocks・Safe のテストネット検証</li>
-          <li>会計確認データ・複数 RPC 確定確認・障害リカバリの確認</li>
+          <li>1〜30 日目：30 日分の匿名 CSV から 10 営業日以内に削減試算を提示</li>
+          <li>31〜60 日目：Fuji・Sepolia の USDC テストネットとテストウォレットで検証</li>
+          <li>ウォレット互換性、会計照合、複数 RPC 確定確認、障害復旧を検証項目に設定</li>
         </ul>
       </div>
     </div>
     <div class="note" style="margin-top:1.4rem">
-      <div style="font-weight:600;margin-bottom:.4rem">オープンソースコードと自動テストネット実行</div>
-      <p style="margin:0 0 .8rem;font-size:.92rem">全 9 つの MIT ライセンス Rust・Solidity リポジトリと Fuji・Sepolia 自動検証スクリプトを GitHub に公開しています。</p>
+      <div style="font-weight:600;margin-bottom:.4rem">実装リポジトリとテストネット実行スクリプト</div>
+      <p style="margin:0 0 .8rem;font-size:.92rem">中核 FMI クレート群、上位市場、研究ベンチマーク、Fuji・Sepolia 実行スクリプトを GitHub に公開しています。</p>
       <div style="display:flex;gap:.75rem;flex-wrap:wrap">
-        <a class="btn primary" href="https://github.com/zkFMI" rel="noopener">zkFMI の GitHub を見る ↗</a>
-        <a class="btn" href="https://github.com/zkFMI/deccp/blob/main/docs/testnet-quickstart.md" rel="noopener">テストネット実行手順（GitHub） ↗</a>
+        <a class="btn primary" href="https://github.com/zkFMI" rel="noopener">実装リポジトリを見る ↗</a>
+        <a class="btn" href="https://github.com/zkFMI/deccp/blob/main/contracts/scripts/deploy_and_run_testnet.sh" rel="noopener">テストネット実行スクリプト（GitHub） ↗</a>
       </div>
     </div>
     <div class="gate-box" style="margin-top:1.4rem">
-      <h3>オープンソース公開と第三者監査</h3>
-      <p>独自トークンなし・資金不保持のオープンソースソフトウェアです。検証は匿名データとテストネット限定で、本番運用前に第三者セキュリティ監査と法的確認を実施します。</p>
+      <h3>研究段階・監査方針</h3>
+      <p>検証環境向けの研究段階のソフトウェアです。実資産を投入しないでください。本番利用に向けた独立セキュリティ監査は未完了であり、本番導入には法域ごとの法的・運用評価が必要です。</p>
     </div>
   </div>
 </section>

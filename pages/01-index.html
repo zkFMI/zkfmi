@@ -1,6 +1,6 @@
 ---
 title: Modular, Privacy-Preserving Financial Market Infrastructure
-description: Composable open-source modules for private trading, central clearing, atomic DvP settlement, and liquidity-saving netting. Zero custody, zero enclaves, NIST post-quantum.
+description: Composable open-source FMI core: atomic DvP, cross-ledger PvP libraries, decentralized CCP clearing, privacy-preserving eligibility (DeKYX), and proof-carrying instructions (zkPI). Research software.
 path: index.html
 section: top
 ---
@@ -9,7 +9,7 @@ section: top
     <div>
       <div class="eyebrow">MODULAR FINANCIAL MARKET INFRASTRUCTURE</div>
       <h1>Private market infrastructure. <em>Modular by design.</em></h1>
-      <p class="lede">Composable open-source modules for private trading, central clearing, atomic multi-asset DvP, and liquidity-saving netting. Zero custody, zero hardware enclaves, NIST post-quantum.</p>
+      <p class="lede">Composable open-source FMI core for atomic DvP, cross-ledger PvP libraries, decentralized CCP clearing, scoped eligibility, and proof-carrying instructions. No TEE required; hybrid PQC supported.</p>
       <div class="cta">
         <a class="btn primary" href="technology.html">Explore Architecture &amp; Crypto →</a>
         <a class="btn" href="#pilot">Start a Sandbox Pilot ↓</a>
@@ -21,20 +21,20 @@ section: top
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg-3)"/></marker>
         </defs>
         <rect x="20" y="14" width="480" height="72" rx="10" fill="var(--bg-2)" stroke="var(--line-2)" stroke-width="1.2"/>
-        <text x="38" y="36" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.4">1. ELIGIBILITY &amp; POLICY DSL · DeKYX / zkPI</text>
-        <text x="38" y="62" fill="var(--fg)" font-size="13.5" font-family="Inter, sans-serif" font-weight="600">Private KYB &amp; Institutional Market Rules</text>
+        <text x="38" y="36" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.4">1. CRYPTOGRAPHIC FOUNDATION · zkfmi-crypto</text>
+        <text x="38" y="62" fill="var(--fg)" font-size="13.5" font-family="Inter, sans-serif" font-weight="600">Hybrid ML-DSA-65 / ML-KEM-768 &amp; Hash Proofs</text>
         <line x1="260" y1="86" x2="260" y2="108" stroke="var(--fg-3)" stroke-width="1.3" marker-end="url(#arr)"/>
         <rect x="20" y="110" width="480" height="72" rx="10" fill="var(--bg-2)" stroke="var(--line-2)" stroke-width="1.2"/>
-        <text x="38" y="132" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.4">2. CONFIDENTIAL TRADING · QOMM / OCLOB</text>
-        <text x="38" y="158" fill="var(--fg)" font-size="13.5" font-family="Inter, sans-serif" font-weight="600">Private RFQ Venues &amp; Encrypted Order Books</text>
+        <text x="38" y="132" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.4">2. ELIGIBILITY, INSTRUCTIONS &amp; MPC · DeKYX / zkPI</text>
+        <text x="38" y="158" fill="var(--fg)" font-size="13.5" font-family="Inter, sans-serif" font-weight="600">Scoped KYx, Proof Instructions &amp; MP-SPDZ</text>
         <line x1="260" y1="182" x2="260" y2="204" stroke="var(--fg-3)" stroke-width="1.3" marker-end="url(#arr)"/>
         <rect x="20" y="206" width="480" height="72" rx="10" fill="var(--bg-2)" stroke="var(--line-2)" stroke-width="1.2"/>
-        <text x="38" y="228" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.4">3. CLEARING, MARGIN &amp; NETTING · DeCCP / EVM</text>
-        <text x="38" y="254" fill="var(--fg)" font-size="13.5" font-family="Inter, sans-serif" font-weight="600">Novation, Haircuts, Default Waterfall &amp; Netting</text>
+        <text x="38" y="228" fill="var(--fg-3)" font-size="9.5" letter-spacing="1.4">3. CLEARING &amp; RISK · DeCCP</text>
+        <text x="38" y="254" fill="var(--fg)" font-size="13.5" font-family="Inter, sans-serif" font-weight="600">Margin, Gross/Net Clearing, Guarantees &amp; Waterfall</text>
         <line x1="260" y1="278" x2="260" y2="300" stroke="var(--fg-3)" stroke-width="1.3" marker-end="url(#arr)"/>
         <rect x="20" y="302" width="480" height="68" rx="10" fill="var(--bg-2)" stroke="var(--accent)" stroke-width="1.4"/>
-        <text x="38" y="324" fill="var(--accent)" font-size="9.5" letter-spacing="1.4">4. ATOMIC SETTLEMENT · DeFMI / VAULTS</text>
-        <text x="38" y="349" fill="var(--fg)" font-size="13.5" font-family="Inter, sans-serif" font-weight="600">BIS DvP (Models 1–3), Register Sync &amp; Vaults</text>
+        <text x="38" y="324" fill="var(--accent)" font-size="9.5" letter-spacing="1.4">4. SETTLEMENT &amp; RECONCILIATION · DeFMI</text>
+        <text x="38" y="349" fill="var(--fg)" font-size="13.5" font-family="Inter, sans-serif" font-weight="600">Atomic DvP, PvP Libraries &amp; Register Proofs</text>
       </svg>
     </div>
   </div>
@@ -42,37 +42,37 @@ section: top
 
 <div class="strip">
   <div class="wrap">
-    <div class="stat"><b>4 FMI Layers</b><span>Deploy one module or the full stack</span></div>
-    <div class="stat"><b>Zero Custody</b><span>Assets and keys stay in your vault</span></div>
-    <div class="stat"><b>Zero Enclaves</b><span>Distributed MPC, no SGX/TEE chips</span></div>
-    <div class="stat"><b>Post-Quantum</b><span>ML-DSA-65 &amp; ML-KEM-768 · 7.0 ms DvP</span></div>
+    <div class="stat"><b>4 Core Layers</b><span>Deploy one FMI module or compose the stack</span></div>
+    <div class="stat"><b>DvP &amp; PvP</b><span>Single-ledger DvP &amp; adaptor-signature PvP</span></div>
+    <div class="stat"><b>No TEE Required</b><span>Commitments, ZK &amp; MP-SPDZ (no SGX/TDX)</span></div>
+    <div class="stat"><b>Hybrid PQC</b><span>Ed25519+ML-DSA-65 &amp; X25519+ML-KEM-768</span></div>
   </div>
 </div>
 
 <section class="block" id="modules">
   <div class="wrap">
-    <h2>Four core FMI modules, standalone or composed</h2>
-    <p>Modeled on Japan's systemic infrastructure (BOJ-NET, JSCC, JASDEC) and linked by mathematical proofs.</p>
+    <h2>Four core FMI layers, standalone or composed</h2>
+    <p>Inspired by CPMI-IOSCO PFMI and reference models (BOJ-NET, JSCC, JASDEC). Trading venues and applications sit cleanly above the core.</p>
     <div class="grid">
       <div class="card checked">
-        <div class="tag">01 · Eligibility &amp; DSL</div>
-        <h3>Compliance &amp; Rules</h3>
-        <p>Unlinkable institutional KYB (DeKYX) and readable policy DSL for limits and schedules (zkPI).</p>
+        <div class="tag">01 · Eligibility · DeKYX</div>
+        <h3>Privacy-Preserving KYx</h3>
+        <p>Selective disclosure, scoped pseudonyms, revocation lists, and replay protection, plus a cohort-based PQC mode.</p>
       </div>
       <div class="card hidden">
-        <div class="tag">02 · Private Markets</div>
-        <h3>RFQ &amp; Order Books</h3>
-        <p>Confidential RFQ with verifiable best execution (QOMM) and encrypted price-time order books (OCLOB).</p>
+        <div class="tag">02 · Instructions · zkPI</div>
+        <h3>Proof-Carrying Instructions</h3>
+        <p>Threshold-signed payment instructions carrying commitments, range evidence, and replay protection; settlement modules verify conservation and policy.</p>
       </div>
       <div class="card proved">
-        <div class="tag">03 · Clearing &amp; Netting</div>
-        <h3>CCP Margin &amp; Netting</h3>
-        <p>Private novation, margin, haircuts, default waterfalls (JSCC), and multilateral netting (BOJ-NET).</p>
+        <div class="tag">03 · Clearing · DeCCP</div>
+        <h3>Decentralized CCP</h3>
+        <p>Threshold-governed margin, three gross/net clearing modes, public or confidential guarantee holds, and a deterministic default waterfall.</p>
       </div>
       <div class="card proved">
-        <div class="tag">04 · Final Settlement</div>
-        <h3>Multi-Asset DvP</h3>
-        <p>BIS DvP (Models 1, 2, 3), 96-byte external register checks, and direct custody vault settlement.</p>
+        <div class="tag">04 · Settlement · DeFMI</div>
+        <h3>DvP, PvP &amp; Reconciliation</h3>
+        <p>Dedicated non-EVM Avalanche L1 for atomic DvP and peer-finality escrow, plus libraries for BIS DvP Models 1–3, adaptor PvP, and 96 B register proofs.</p>
       </div>
     </div>
   </div>
@@ -80,24 +80,24 @@ section: top
 
 <section class="block" id="netting">
   <div class="wrap">
-    <h2>Example module: Liquidity-saving netting &amp; vault rails</h2>
-    <p>One deployable module for treasuries and PSPs: A owes B $10M, B owes C $10M, C owes A $8M. Instead of <strong>$28M</strong> gross, zkFMI settles <strong>$2M</strong> from A to C (or <strong>$0 on-chain</strong> when balanced).</p>
+    <h2>Example module: Multilateral netting &amp; settlement rails</h2>
+    <p>One deployable DeCCP module: A owes B $10M, B owes C $10M, C owes A $8M. Instead of <strong>$28M</strong> gross volume, netting reduces transfers to <strong>$2M</strong> from A to C (or <strong>$0 on-chain</strong> when balanced).</p>
     {{chart:netting_example}}
     <div class="three">
-      <div class="card proved">
-        <div class="tag">Vault Rail · USDC / EURC</div>
-        <h3>Direct Custody Vaults</h3>
-        <p>Settles official Circle USDC/EURC across Taurus, Sygnum, Fireblocks, and Safe via EIP&#8209;3009, EIP&#8209;712, or ERC&#8209;1271.</p>
-      </div>
       <div class="card checked">
-        <div class="tag">Ledger Rail · DeFMI</div>
-        <h3>Multi-Asset DvP &amp; Registers</h3>
-        <p>Avalanche L1 VM for private multi-asset clearing, atomic DvP, and external securities register sync.</p>
+        <div class="tag">Core Rail · DeFMI</div>
+        <h3>DvP, PvP &amp; Register Proofs</h3>
+        <p>Atomic single-ledger DvP on Avalanche L1, cross-ledger peer-finality escrow, adaptor PvP library, and aggregate register proofs (DeCSD is design-only).</p>
+      </div>
+      <div class="card proved">
+        <div class="tag">EVM Adapter · DeCCP</div>
+        <h3>Balance-Neutral Stablecoin Router</h3>
+        <p>Includes 7 Circle USDC/EURC domain-separator presets across 5 networks, supporting EIP&#8209;3009, EIP&#8209;712 transferFrom, and ERC&#8209;1271 wallets.</p>
       </div>
       <div class="card hidden">
-        <div class="tag">Application · Aethel</div>
-        <h3>B2B, Payroll &amp; B2C</h3>
-        <p>Powers <a href="https://aethel.fi/" rel="noopener">Aethel</a> for financing recurring B2B, payroll, and B2C contracts across vaults or banks.</p>
+        <div class="tag">Upstream Venues &amp; Apps</div>
+        <h3>QOMM, OCLOB &amp; Aethel</h3>
+        <p>Independent systems above the core: private RFQ (QOMM), confidential CLOB (OCLOB), and <a href="https://aethel.fi/" rel="noopener">Aethel</a> payment-stream receivables.</p>
       </div>
     </div>
   </div>
@@ -105,79 +105,59 @@ section: top
 
 <section class="block" id="compare">
   <div class="wrap">
-    <h2>How zkFMI compares</h2>
+    <h2>Landscape positioning</h2>
     <div class="table-wrap"><table class="compare">
       <thead>
         <tr>
-          <th>Dimension</th>
-          <th>zkFMI</th>
-          <th>Canton Network</th>
-          <th>Cycles Prime</th>
-          <th>Circle CPN</th>
-          <th>Copper ClearLoop</th>
+          <th>System</th>
+          <th>Primary Scope</th>
+          <th>Confidentiality Approach</th>
+          <th>Deployment &amp; Integration</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Scope</strong></td>
-          <td class="yes">Full FMI stack: RFQ/CLOB, CCP, DvP, netting, DSL</td>
-          <td>Tokenized asset ledger</td>
-          <td>Multilateral netting only</td>
-          <td>Bilateral payment routing</td>
-          <td>Custodial settlement</td>
+          <td><strong>zkFMI</strong></td>
+          <td class="yes">Core FMI stack: DvP, PvP libraries, CCP clearing, netting, KYx, zkPI</td>
+          <td class="yes">Commitments, ZK &amp; MP-SPDZ (no TEE required; visibility varies by rail)</td>
+          <td class="yes">Participant-controlled Avalanche L1, Rust libraries &amp; balance-neutral EVM adapter</td>
         </tr>
         <tr>
-          <td><strong>Custody</strong></td>
-          <td class="yes">Your bank, CSD, or vault ($0 router)</td>
-          <td>Canton nodes</td>
-          <td>Operator solver</td>
-          <td>Partner banks</td>
-          <td>Copper custody</td>
+          <td><strong>Canton Network</strong></td>
+          <td>Privacy-enabled distributed ledger with app workflows</td>
+          <td>Participant-specific sub-transaction views</td>
+          <td>Canton participant and validator network</td>
         </tr>
         <tr>
-          <td><strong>Privacy</strong></td>
-          <td class="yes">Distributed MPC + ZK (no TEEs)</td>
-          <td>Sub-transaction</td>
-          <td>Intel SGX/TDX enclaves</td>
-          <td>Hub &amp; partner visible</td>
-          <td>Custodian visible</td>
+          <td><strong>Cycles Prime</strong></td>
+          <td>Multilateral obligation reduction</td>
+          <td>Confidential computation</td>
+          <td>Dedicated clearing network integration</td>
         </tr>
         <tr>
-          <td><strong>Integration</strong></td>
-          <td class="yes">Direct vault signing + register sync</td>
-          <td>Asset migration to Canton</td>
-          <td>Dedicated solver / Arc</td>
-          <td>CPN partner onboarding</td>
-          <td>Copper integration</td>
+          <td><strong>Circle CPN</strong></td>
+          <td>Fiat and stablecoin payment network</td>
+          <td>Network and partner visibility</td>
+          <td>Licensed financial institution network</td>
         </tr>
         <tr>
-          <td><strong>Quantum</strong></td>
-          <td class="yes">NIST post-quantum hybrid</td>
-          <td>Classical ECC</td>
-          <td>Classical ECC</td>
-          <td>Classical TLS / ECC</td>
-          <td>Classical TLS / ECC</td>
-        </tr>
-        <tr>
-          <td><strong>Role</strong></td>
-          <td class="yes">Pure software (no keys/funds)</td>
-          <td>Validator governance</td>
-          <td>Venue clearing review</td>
-          <td>Licensed PSP / EMI network</td>
-          <td>Custodial clearing</td>
+          <td><strong>Copper ClearLoop</strong></td>
+          <td>Off-exchange settlement and collateral management</td>
+          <td>Custodian network visibility</td>
+          <td>Custodial settlement network integration</td>
         </tr>
       </tbody>
     </table></div>
     <div class="grid two" style="margin-top:1.5rem">
       <a class="card checked" href="technology.html" style="text-decoration:none;color:inherit">
         <div class="tag">Deep Dive · Technology</div>
-        <h3>Architecture, Crypto &amp; Benchmarks →</h3>
-        <p>4-layer FMI design, Zero-TEE Umbraind MPC, NIST post-quantum proofs, and 9 open-source repos.</p>
+        <h3>Core FMI, Upstream Venues &amp; Benchmarks →</h3>
+        <p>4 core layers, confidentiality caveats, hybrid PQC details, scoped benchmarks, and implementation repos.</p>
       </a>
       <a class="card proved" href="regulatory.html" style="text-decoration:none;color:inherit">
         <div class="tag">Deep Dive · Regulatory</div>
-        <h3>Non-Custodial Safeguards &amp; Compliance →</h3>
-        <p>FINMA GwV Art. 4(1)(b), EU MiCA &amp; PSD2 Art. 3(j)/3(n), AMLR, DORA, and BIS-IOSCO PFMI.</p>
+        <h3>Architecture &amp; Regulatory Considerations →</h3>
+        <p>Key-control boundaries and deployment review points across FINMA, MiCA/PSD2, AMLR/DORA, and CPMI-IOSCO PFMI.</p>
       </a>
     </div>
   </div>
@@ -185,39 +165,39 @@ section: top
 
 <section class="block" id="pilot">
   <div class="wrap">
-    <h2>Start with a modular sandbox pilot</h2>
-    <p>Every pilot runs on anonymized data and testnets, never live funds or keys.</p>
+    <h2>Start with a controlled sandbox pilot</h2>
+    <p>Every pilot uses anonymized data, test assets, and test-only signing keys.</p>
     <div class="grid two">
       <div class="card checked">
-        <div class="tag">Track A · Market &amp; Clearing</div>
-        <h3>Trading, Clearing &amp; DvP Sandbox</h3>
+        <div class="tag">Track A · Core FMI Stack</div>
+        <h3>DvP, PvP &amp; Clearing Sandbox</h3>
         <ul>
-          <li>Private RFQ (QOMM) &amp; encrypted order books (OCLOB)</li>
-          <li>JSCC-style novation, margin haircuts &amp; default waterfall</li>
-          <li>Atomic DvP, 96-byte register checks &amp; policy DSL</li>
+          <li>Atomic single-ledger DvP &amp; cross-ledger escrow on DeFMI L1</li>
+          <li>DeCCP margin, Gross/Net netting, guarantees &amp; waterfall</li>
+          <li>DeKYX scoped eligibility &amp; 96 B register reconciliation</li>
         </ul>
       </div>
       <div class="card proved">
-        <div class="tag">Track B · 60-Day Vault Rail</div>
-        <h3>Liquidity-Saving Netting Pilot</h3>
+        <div class="tag">Track B · 60-Day EVM Sandbox</div>
+        <h3>USDC/EURC Netting Sandbox Pilot</h3>
         <ul>
-          <li>Days 1–30: Cash-savings report from one 30-day CSV (within 10 days)</li>
-          <li>Days 31–60: Taurus, Sygnum, Fireblocks &amp; Safe testnet rehearsal</li>
-          <li>Accounting exports, multi-RPC finality &amp; crash recovery</li>
+          <li>Days 1–30: Transfer-reduction report from one 30-day CSV (within 10 business days)</li>
+          <li>Days 31–60: Fuji &amp; Sepolia USDC testnet rehearsal with test wallets</li>
+          <li>Evaluate wallet compatibility, accounting reconciliation, multi-RPC finality &amp; recovery</li>
         </ul>
       </div>
     </div>
     <div class="note" style="margin-top:1.4rem">
-      <div style="font-weight:600;margin-bottom:.4rem">Open-source code &amp; automated testnet runner</div>
-      <p style="margin:0 0 .8rem;font-size:.92rem">All 9 MIT-licensed Rust and Solidity repositories, benchmarks, and Fuji/Sepolia testnet scripts are on GitHub.</p>
+      <div style="font-weight:600;margin-bottom:.4rem">Implementation repositories &amp; testnet script</div>
+      <p style="margin:0 0 .8rem;font-size:.92rem">Core FMI crates, upstream venues, research benchmarks, and the Fuji/Sepolia testnet script are on GitHub.</p>
       <div style="display:flex;gap:.75rem;flex-wrap:wrap">
-        <a class="btn primary" href="https://github.com/zkFMI" rel="noopener">Explore zkFMI on GitHub ↗</a>
-        <a class="btn" href="https://github.com/zkFMI/deccp/blob/main/docs/testnet-quickstart.md" rel="noopener">Testnet Runner (GitHub) ↗</a>
+        <a class="btn primary" href="https://github.com/zkFMI" rel="noopener">Explore Implementation Repos ↗</a>
+        <a class="btn" href="https://github.com/zkFMI/deccp/blob/main/contracts/scripts/deploy_and_run_testnet.sh" rel="noopener">Testnet Script (GitHub) ↗</a>
       </div>
     </div>
     <div class="gate-box" style="margin-top:1.4rem">
-      <h3>Open-Source &amp; Pre-Audit Transparency</h3>
-      <p>Open-source software with no token and zero custody. Pilots use anonymized data and testnets; independent third-party audits and legal review precede live funds.</p>
+      <h3>Research Status &amp; Audit Scope</h3>
+      <p>Research software for controlled evaluation; do not use real assets. Independent production-security audits are pending, and live deployment requires jurisdiction-specific legal and operational review.</p>
     </div>
   </div>
 </section>

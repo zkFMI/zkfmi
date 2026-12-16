@@ -5,19 +5,19 @@ from html import escape
 def netting_example(lang):
     ja = lang == "ja"
     t = {
-        "title": "総額 2,800 万ドルの 3 社間支払を 200 万ドルの 1 回送金へ圧縮する例" if ja else "Example: Compressing $28M in gross payables into one $2M net transfer",
-        "before_k": "従来の個別決済（グロス決済）" if ja else "WITHOUT NETTING (GROSS SETTLEMENT)",
-        "before_tot": "必要キャッシュ総額: $28M（3 回送金）" if ja else "Total cash needed: $28M across 3 transfers",
-        "mid_k": "zkFMI 秘匿ネッティング" if ja else "zkFMI PRIVATE NETTING",
-        "mid_s": "93% 圧縮" if ja else "93% less cash",
-        "after_k": "zkFMI 一括同時決済（ネット決済）" if ja else "WITH zkFMI (ATOMIC NET SETTLEMENT)",
-        "after_tot": "実移動額: わずか $2M（1 回送金）" if ja else "Actual cash moved: just $2M in 1 transfer",
+        "title": "相殺前送金総額 $28M を差引決済額 $2M へ圧縮する例" if ja else "Example: Compressing $28M gross payment volume into one $2M net transfer",
+        "before_k": "相殺前の個別送金（グロス）" if ja else "WITHOUT NETTING (GROSS VOLUME)",
+        "before_tot": "相殺前の送金総額: $28M（3 回送金）" if ja else "Gross payment volume: $28M across 3 transfers",
+        "mid_k": "DeCCP 多者間ネッティング" if ja else "DeCCP MULTILATERAL NETTING",
+        "mid_s": "送金総額 約93%削減" if ja else "93% lower transfer volume",
+        "after_k": "相殺後の差引決済（ネット）" if ja else "WITH DeCCP (NET SETTLEMENT)",
+        "after_tot": "差引決済額: $2M（1 回送金）" if ja else "Net settlement amount: $2M in 1 transfer",
         "a": "A 社" if ja else "Company A",
         "b": "B 社" if ja else "Company B",
         "c": "C 社" if ja else "Company C",
         "b_zero": "B 社: 差引 $0（送金不要）" if ja else "Company B: $0 net (no transfer)",
         "a_to_c": "A 社 → C 社: $2M のみ" if ja else "Company A → Company C: $2M only",
-        "cap": "各社の個別請求書や取引相手関係は外部に公開されず、完全に釣り合う場合はオンチェーン送金 $0 で確定します。" if ja else "Individual invoices and counterparty links stay private. If a loop balances 100%, zero on-chain transfers are needed.",
+        "cap": "決済側には差引送金額を渡します。元の債務情報の可視範囲は清算構成によって異なり、完全相殺時はオンチェーン送金 $0 です。" if ja else "The settlement rail receives net transfers. Visibility of underlying obligations depends on clearing configuration; 100% balanced loops settle with $0 on-chain.",
     }
     return f'''<figure class="fig"><svg class="chart" viewBox="0 0 1050 226" role="img" aria-label="{escape(t['title'])}">
   <!-- Left box: Gross (muted monochrome) -->
@@ -39,9 +39,9 @@ def netting_example(lang):
 
   <!-- Center pill -->
   <path d="M446 98 H598 m-7 -6 l7 6 l-7 6" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-  <rect x="458" y="64" width="128" height="24" rx="12" fill="var(--bg)" stroke="var(--accent)"/>
-  <text x="522" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)" font-family="var(--sans)">{escape(t['mid_s'])}</text>
-  <text x="522" y="122" text-anchor="middle" font-size="10" fill="var(--fg-3)" letter-spacing="0.8">{escape(t['mid_k'])}</text>
+  <rect x="438" y="64" width="168" height="24" rx="12" fill="var(--bg)" stroke="var(--accent)"/>
+  <text x="522" y="79.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)" font-family="var(--sans)">{escape(t['mid_s'])}</text>
+  <text x="522" y="122" text-anchor="middle" font-size="9.5" fill="var(--fg-3)" letter-spacing="0.6">{escape(t['mid_k'])}</text>
 
   <!-- Right box: Net (single accent emphasis) -->
   <rect x="614" y="10" width="436" height="176" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
@@ -60,57 +60,15 @@ def netting_example(lang):
 </svg></figure>'''
 
 
-def vault_netting_flow(lang):
-    ja = lang == "ja"
-    t = {
-        "title": "既存カストディ口座間で完結する 3 ステップの USDC・EURC 多者間ネッティング" if ja else "Three-Step Multilateral USDC and EURC Netting Across Custody Vaults",
-        "s1_k": "1. 秘匿ネッティング" if ja else "1. PRIVATE NETTING",
-        "s1_t": "取引を伏せたまま差引額を算出" if ja else "Calculate Net Balances Privately",
-        "s1_l1": "確定済みの支払予定を暗号化して入力" if ja else "Submit encrypted confirmed payables",
-        "s1_l2": "相手先や個別金額を明かさず多者間相殺" if ja else "Offset loops without revealing trades",
-        "s1_l3": "貸借一致の暗号証明を添えて出力" if ja else "Attach mathematical proof of balance",
-        "s2_k": "2. 自社カストディで署名" if ja else "2. YOUR VAULT SIGNS",
-        "s2_t": "Taurus / Sygnum / Fireblocks / Safe",
-        "s2_l1": "自社の管理ルールで差引支払額を確認" if ja else "Your vault checks policy and net total",
-        "s2_l2": "自社が支払う差引純額のみを個別承認" if ja else "Approve only your single net payment",
-        "s2_l3": "EIP-3009・EIP-712・ERC-1271 対応" if ja else "Supports EIP-3009, EIP-712 & ERC-1271",
-        "s3_k": "3. 一括同時決済" if ja else "3. ONE ATOMIC TRANSFER",
-        "s3_t": "口座間で直接・同時に決済完了" if ja else "Direct Vault-to-Vault Settlement",
-        "s3_l1": "ETH・Avalanche・Base で一括送金" if ja else "All net payments settle in one step",
-        "s3_l2": "中継コントラクトの保管残高は常時ゼロ" if ja else "Router holds 0.00 balance & zero keys",
-        "s3_l3": "複数の独立ノードでブロック確定を確認" if ja else "Confirmed across independent RPC nodes",
-        "cap": "貸借が 100% 相殺される場合はオンチェーン送金を行わず、耐量子署名付きの決済完了確認書を発行して会計・監査照合を完結します。" if ja else "When a loop cancels out 100%, no blockchain transfer is sent. Participants receive a signed post-quantum confirmation for audit.",
-    }
-    boxes = [
-        (0, "var(--fg-3)", t["s1_k"], t["s1_t"], [t["s1_l1"], t["s1_l2"], t["s1_l3"]]),
-        (360, "var(--fg-3)", t["s2_k"], t["s2_t"], [t["s2_l1"], t["s2_l2"], t["s2_l3"]]),
-        (720, "var(--accent)", t["s3_k"], t["s3_t"], [t["s3_l1"], t["s3_l2"], t["s3_l3"]]),
-    ]
-    parts = [f'<figure class="fig"><svg class="chart" viewBox="0 0 1050 232" role="img" aria-label="{escape(t["title"])}">']
-    for i, (x, color, k, ttl, lines) in enumerate(boxes):
-        stroke = "var(--accent)" if i == 2 else "var(--line-2)"
-        parts.append(f'<rect x="{x}" y="12" width="330" height="176" rx="12" fill="var(--bg)" stroke="{stroke}" stroke-width="1.2"/>')
-        parts.append(f'<text x="{x+20}" y="44" font-size="10.5" fill="{color}" letter-spacing="1.2">{escape(k)}</text>')
-        parts.append(f'<text x="{x+20}" y="74" font-size="15" font-weight="700" fill="var(--fg)" font-family="var(--sans)">{escape(ttl)}</text>')
-        for j, ln in enumerate(lines):
-            parts.append(f'<text x="{x+20}" y="{108 + j*24}" font-size="12" fill="var(--fg-2)" font-family="var(--sans)">• {escape(ln)}</text>')
-        if i < 2:
-            ax = x + 334
-            parts.append(f'<path d="M{ax} 100 H{ax+20} m-6 -5 l6 5 l-6 5" fill="none" stroke="var(--fg-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
-    parts.append(f'<text x="0" y="216" font-size="11.5" fill="var(--fg-3)" font-family="var(--sans)">{escape(t["cap"])}</text>')
-    parts.append('</svg></figure>')
-    return "".join(parts)
-
-
 def fmi_spine(lang):
     ja = lang == "ja"
     layers = [
-        ("1. 参加適格性" if ja else "1. ELIGIBILITY", "DeKYX", "身元を秘匿した適格性確認" if ja else "Private KYB & Rule Checks"),
-        ("2. 秘匿取引市場" if ja else "2. PRIVATE MARKETS", "QOMM / OCLOB", "注文を伏せた見積・板照合" if ja else "Confidential Quotes & Orders"),
-        ("3. 清算・ネッティング" if ja else "3. CLEARING & NETTING", "DeCCP / EVM", "多者間相殺・証拠金・USDC" if ja else "Netting, Margin & USDC/EURC"),
-        ("4. 最終決済" if ja else "4. FINAL SETTLEMENT", "zkPI / DeFMI", "同時受渡（DvP）と原簿照合" if ja else "Atomic DvP & Register Sync"),
+        ("1. 共通暗号基盤" if ja else "1. CRYPTO FOUNDATION", "zkfmi-crypto", "ハイブリッド署名・KEM・ハッシュ証明" if ja else "Hybrid Sig · KEM · Hash Proofs"),
+        ("2. 適格性・指図・MPC" if ja else "2. ELIGIBILITY & zkPI", "DeKYX / zkPI", "選択開示 KYx・支払指図・MPC 連携" if ja else "Scoped KYx · Instructions · MPC"),
+        ("3. 清算・リスク管理" if ja else "3. CLEARING & RISK", "DeCCP", "証拠金・相殺・保証枠・破綻処理" if ja else "Margin · Netting · Guarantees"),
+        ("4. 決済・原簿照合" if ja else "4. SETTLEMENT", "DeFMI", "単一台帳 DvP・PvP・原簿照合" if ja else "DvP · PvP Libraries · Reconcile"),
     ]
-    spine = "4 つの層を暗号証明でつなぎ、どの工程でも取引金額・価格・相手先を外部に見せません" if ja else "Encrypted commitments and post-quantum proofs connect all four layers without exposing trade sizes or prices"
+    spine = "コミットメントと暗号証明で、各モジュールの対象取引情報を保護します" if ja else "Commitments and proofs protect selected transaction data across modules"
     parts = [f'<figure class="fig"><svg class="chart" viewBox="0 0 1050 205" role="img" aria-label="{escape(spine)}">']
     parts.append('<line x1="60" y1="30" x2="990" y2="30" stroke="var(--line-2)" stroke-width="1.5" stroke-dasharray="5 5"/>')
     parts.append(f'<text x="525" y="18" text-anchor="middle" font-size="11.5" fill="var(--fg-2)" font-family="var(--sans)">{escape(spine)}</text>')
@@ -135,6 +93,5 @@ def fmi_spine(lang):
 def all_charts(lang):
     return {
         "netting_example": netting_example(lang),
-        "vault_netting_flow": vault_netting_flow(lang),
         "fmi_spine": fmi_spine(lang),
     }

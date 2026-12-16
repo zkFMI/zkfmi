@@ -1,78 +1,78 @@
 ---
-title: 規制・安全設計：資産保管も資金仲介も行わない純粋なソフトウェア
-description: 資金も秘密鍵も預からない技術サービス提供者（TSP）として、FINMA GwV 第4条1項(b)、EU MiCA・PSD2 第3条(j)/(n)、AMLR、DORA、BIS-IOSCO PFMI に整合。
+title: ソフトウェアの設計と規制上の検討事項
+description: 参加者による鍵管理、残高不変型 EVM ルーター、およびスイス AML、EU MiCA/PSD2、AMLR/DORA、CPMI-IOSCO PFMI における導入時の確認観点。
 path: regulatory.html
 section: page
 ---
 <section class="page-hero">
   <div class="wrap">
-    <div class="eyebrow">REGULATORY &amp; COMPLIANCE ARCHITECTURE</div>
-    <h1>計算ソフトウェアに徹し、資産保管も資金仲介も一切行わない。</h1>
-    <p class="lede">zkFMI は計算と証明のみを担い、資産の保管と送金承認は常に 100% 規制下の金融機関・事業会社の手に残ります。</p>
+    <div class="eyebrow">ARCHITECTURE &amp; REGULATORY CONSIDERATIONS</div>
+    <h1>ソフトウェアの設計と規制上の検討事項。</h1>
+    <p class="lede">zkFMI は参加者自身が管理する運用構成に対応します。規制上の位置付けは提供業務、運用体制、適用法令によって異なります。</p>
   </div>
 </section>
 
 <div class="wrap page-body">
-  <h2 id="safeguards">検証できる 4 つの安全設計</h2>
+  <h2 id="safeguards">4 つの設計境界</h2>
   <div class="grid two">
     <div class="card proved">
-      <div class="tag">安全設計 01</div>
-      <h3>秘密鍵を一切預からない</h3>
-      <p>秘密鍵・MPC シェア・送金委任は一切不要。未署名の決済データと暗号証明のみを出力します。</p>
+      <div class="tag">設計境界 01</div>
+      <h3>参加者による鍵管理</h3>
+      <p>参加者が資産移転用の署名鍵を管理します。委員会ノードは別途プロトコル鍵と MPC シェアを管理し、外部署名装置や範囲限定の事前承認にも対応します。</p>
     </div>
     <div class="card proved">
-      <div class="tag">安全設計 02</div>
-      <h3>資金を滞留させない</h3>
-      <p>現金・証券・USDC/EURC は自社の銀行・原簿・カストディにとどまり、ルーター残高は常時ゼロです。</p>
+      <div class="tag">設計境界 02</div>
+      <h3>残高不変型ルーター</h3>
+      <p>EVM アダプターでは資金が支払元から受取先へ直接移転し、<code>StablecoinNettingRouter.sol</code> は各決済処理の前後で対象トークン残高が不変であることを検証します。</p>
     </div>
     <div class="card proved">
-      <div class="tag">安全設計 03</div>
-      <h3>介入・改変バックドアなし</h3>
-      <p>管理者キー・凍結スイッチ・書き換え権限を排した、金融機関自身が運用する純粋ソフトウェアです。</p>
+      <div class="tag">設計境界 03</div>
+      <h3>管理者バックドアなし</h3>
+      <p>決済ルーターは管理者キー・凍結スイッチ・書換プロキシなしで展開され、中央運営型の市場ではなく参加者主体の構成を想定しています。</p>
     </div>
     <div class="card proved">
-      <div class="tag">安全設計 04</div>
-      <h3>自社カストディが個別承認</h3>
-      <p>各口座（Taurus・Sygnum・Fireblocks・Safe）が社内ルールで個別署名し、全員同時または未実行で確定します。</p>
+      <div class="tag">設計境界 04</div>
+      <h3>明示的な送金承認</h3>
+      <p>EVM 側の各支払元が EIP&#8209;3009、EIP&#8209;712 transferFrom、対応トークンの ERC&#8209;1271 で差引送金を承認し、全脚同時成立または全取消で確定します。</p>
     </div>
   </div>
 
-  <h2 id="jurisdictions">主要法域・国際基準との整合性</h2>
+  <h2 id="jurisdictions">主要法域・国際基準での確認観点</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>規制フレームワーク</th><th>設計上の整合性</th></tr></thead>
+    <thead><tr><th>法域・フレームワーク</th><th>導入時の確認観点</th></tr></thead>
     <tbody>
       <tr>
-        <td><strong>スイス：FINMA GwV 第 4 条 1 項 (b)</strong></td>
-        <td>zkFMI も <code>StablecoinNettingRouter.sol</code> も処分支配権（<em>Verfügungsmacht</em>）を持たず、資産は FINMA 監督下の銀行・カストディ（Sygnum・Taurus）に帰属します。</td>
+        <td><strong>スイス：FINMA AMLA / GwV</strong></td>
+        <td>スイスのマネーロンダリング規制（GwV 第 4 条 1 項 (b) 等）に基づき、処分権（<em>Verfügungsmacht</em>）、継続的取引関係、送金関連サービスの提供先を確認します。</td>
       </tr>
       <tr>
         <td><strong>EU：MiCA・PSD2 第 3 条 (j) / (n)</strong></td>
-        <td>2026 年 3 月の EBA 移行後も資金占有・支払代行を行わず、<strong>PSD2 第 3 条 (j)</strong> の技術サービス提供者（TSP）適用除外（グループ財務は<strong>第 3 条 (n)</strong>）に整合します。</td>
+        <td>各導入形態について、支払開始業務の有無や第 3 条 (j)・(n) の法定要件を含め、MiCA・PSD2 の適用関係を確認します。</td>
       </tr>
       <tr>
-        <td><strong>EU：AMLR 第 75・79 条 · DORA</strong></td>
-        <td>KYB 済み口座間の公式 Circle USDC/EURC 決済と監査記録に対応（<strong>第 75・79 条</strong>）。TEE 不使用・複数 RPC 確定・耐量子暗号で <strong>DORA</strong> 要件を支援します。</td>
+        <td><strong>EU：AMLR・DORA</strong></td>
+        <td>適格性確認と決済記録をコンプライアンス業務に活用できます。運営者は AMLR 上の義務（2027 年 7 月一般適用）と DORA の ICT レジリエンスを別途評価する必要があります。</td>
       </tr>
       <tr>
-        <td><strong>エストニア・EEA 当局連携</strong></td>
-        <td><strong>Finantsinspektsioon Innovation Hub</strong> での監督範囲確認や、<strong>Accelerate Estonia</strong>・<strong>EIS 応用研究プログラム（RUP）</strong>との共同実証に適合します。</td>
+        <td><strong>エストニア・EEA 窓口候補</strong></td>
+        <td>相談・研究支援の候補として、<strong>Finantsinspektsioon Innovation Hub</strong> やエストニアの応用研究制度（EIS RUP）があります。</td>
       </tr>
       <tr>
-        <td><strong>国際基準：BIS-IOSCO PFMI</strong></td>
-        <td>信用・流動性リスク圧縮（<strong>原則 4・7</strong>）、同時受渡 DvP（<strong>原則 12</strong>）、単一チップ障害・量子リスク排除（<strong>原則 17</strong>）に対応します。</td>
+        <td><strong>国際基準：CPMI-IOSCO PFMI</strong></td>
+        <td><strong>原則 4・7・12・17</strong> が定める信用リスク、流動性リスク、交換価値決済、オペレーショナルリスクを設計上の検討対象としています。</td>
       </tr>
     </tbody>
   </table></div>
 
   <div class="gate-box">
-    <h3>透明性と本番稼働前の監査方針</h3>
-    <p>独自トークンなし・資金不保持のオープンソースソフトウェアです。検証は匿名データとテストネット限定で、本番運用前に第三者セキュリティ監査と法的確認を完了させます。</p>
+    <h3>研究段階のステータスと留意事項</h3>
+    <p>検証環境向けの研究段階のソフトウェアです。実資産を投入しないでください。本番利用に向けた独立セキュリティ監査は未完了であり、本番導入には法域ごとの法的確認と運用体制の評価が必要です。</p>
   </div>
 
   <div class="cta-band">
     <div>
-      <h3>法務・リスク管理・財務チームとパイロットを検討する</h3>
-      <p>モジュール単位のサンドボックス検証と規制チェックリストから開始できます。</p>
+      <h3>法務・リスク管理・技術チームと検証を検討する</h3>
+      <p>管理されたサンドボックス検証とアーキテクチャ確認から開始できます。</p>
     </div>
     <a class="btn primary" href="index.html#pilot">パイロットを見る →</a>
   </div>
